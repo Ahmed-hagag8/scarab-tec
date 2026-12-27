@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #06090f;
+  --color-foreground: #ffffff;
+  --color-accent: #00c2ff;
+  --color-accent-bright: #3ce7ff;
+  --color-accent-deep: #0066cc;
+  --color-surface: rgba(0, 194, 255, 0.03);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --font-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-sans: "Clash Display", system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg: #06090f;
+  --accent: #00c2ff;
+  --accent-bright: #3ce7ff;
+  --accent-deep: #0066cc;
+  --text-primary: #ffffff;
+  --text-eyebrow: rgba(255, 255, 255, 0.8);
+  --text-body: rgba(255, 255, 255, 0.72);
+  --text-dim: rgba(255, 255, 255, 0.38);
+  --glass-bg: rgba(6, 9, 15, 0.74);
+  --glass-border: rgba(0, 194, 255, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --pill-bg: rgba(0, 194, 255, 0.06);
+  --pill-border: rgba(0, 194, 255, 0.32);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Clash Display", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir="rtl"] body {
+  font-family: "Cairo", "Clash Display", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: "Cairo", "Clash Display", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+html[dir="rtl"] .pill-btn {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] [dir="ltr"] {
+  font-family: "Clash Display", system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: rgba(0, 194, 255, 0.32);
+  color: #ffffff;
+}
+
+/* Signature logo gradient text */
+.text-brand-gradient {
+  background: linear-gradient(135deg, #3ce7ff 0%, #00b8ff 52%, #0077ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee animation with center-focused edge fade */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 18%,
+    rgba(0, 0, 0, 1) 45%,
+    rgba(0, 0, 0, 1) 55%,
+    rgba(0, 0, 0, 0.25) 82%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 18%,
+    rgba(0, 0, 0, 1) 45%,
+    rgba(0, 0, 0, 1) 55%,
+    rgba(0, 0, 0, 0.25) 82%,
+    transparent 100%
+  );
+}
+
+/* Glowing electric-cyan dot matching Scarab Tec logo */
+.blue-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3ce7ff, #0099ff);
+  box-shadow: 0 0 10px 1px rgba(0, 194, 255, 0.85), 0 0 2px rgba(60, 231, 255, 1);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Pill ghost button tuned to Scarab Tec cyan/blue palette */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 100px;
+  background: rgba(0, 194, 255, 0.08);
+  border: 1px solid rgba(0, 194, 255, 0.36);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 240ms ease, border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+
+.pill-btn:hover {
+  background: rgba(0, 194, 255, 0.18);
+  border-color: rgba(60, 231, 255, 0.72);
+  box-shadow: 0 0 28px rgba(0, 194, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.022;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.6) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 194, 255, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 194, 255, 0.55);
 }
