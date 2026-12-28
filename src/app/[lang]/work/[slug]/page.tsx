@@ -9,6 +9,7 @@ import {
   isLocale,
   localePath,
   DEFAULT_LOCALE,
+  LOCALES,
 } from "@/lib/i18n";
 
 interface PageProps {
@@ -16,11 +17,12 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  return LOCALES.flatMap((lang) =>
+    PROJECTS.map((project) => ({ lang, slug: project.slug }))
+  );
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  "use cache";
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";

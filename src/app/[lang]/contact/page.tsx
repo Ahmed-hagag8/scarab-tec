@@ -6,14 +6,18 @@ import {
   isLocale,
   localePath,
   DEFAULT_LOCALE,
+  LOCALES,
 } from "@/lib/i18n";
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  "use cache";
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";

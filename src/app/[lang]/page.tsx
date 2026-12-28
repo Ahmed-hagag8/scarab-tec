@@ -7,14 +7,17 @@ import { ApproachSection } from "@/components/home/ApproachSection";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { FinalCta } from "@/components/home/FinalCta";
-import { buildAlternates, isLocale, DEFAULT_LOCALE } from "@/lib/i18n";
+import { buildAlternates, isLocale, DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  "use cache";
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";
