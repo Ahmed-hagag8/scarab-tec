@@ -42,11 +42,11 @@ export function Navbar() {
         WebkitBackdropFilter: "blur(10px)",
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 md:px-10">
+      <div className="relative mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-10">
         <Link
           href={href("/")}
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-3 transition-opacity hover:opacity-85"
+          className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-85 sm:gap-3"
         >
           <div className="relative h-8 w-8 overflow-hidden">
             <Image
@@ -65,25 +65,29 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop nav + language toggle */}
-        <div className="hidden items-center gap-8 md:flex">
-          <nav className="flex items-center gap-7" aria-label="Main navigation">
-            {navLinks.map((link) => {
-              const active = isLinkActive(link.path);
-              return (
-                <Link
-                  key={link.path}
-                  href={href(link.path)}
-                  className={`text-[13px] font-medium tracking-[0.06em] transition-colors ${
-                    active ? "text-[#00c2ff]" : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+        {/* Centered desktop nav */}
+        <nav
+          className="hidden items-center gap-7 md:absolute md:left-1/2 md:flex md:-translate-x-1/2"
+          aria-label="Main navigation"
+        >
+          {navLinks.map((link) => {
+            const active = isLinkActive(link.path);
+            return (
+              <Link
+                key={link.path}
+                href={href(link.path)}
+                className={`text-[13px] font-medium tracking-[0.06em] transition-colors rtl:tracking-normal ${
+                  active ? "text-[#00c2ff]" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
 
+        {/* Desktop language toggle */}
+        <div className="hidden items-center md:flex">
           {/* Language Switcher Pill: EN | AR */}
           <div
             className="inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.03] p-1"

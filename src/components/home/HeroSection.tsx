@@ -120,10 +120,6 @@ export function HeroSection() {
           transition={{ duration: 0.85, delay: 0.56, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10"
         >
-          <Link href={href("/contact")} className="pill-btn group">
-            <span>{t.hero.primaryCta}</span>
-            <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
-          </Link>
         </motion.div>
       </div>
     </section>

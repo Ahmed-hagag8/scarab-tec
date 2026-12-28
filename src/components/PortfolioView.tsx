@@ -6,11 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Cpu,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Cpu } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PROJECTS, type Project } from "@/data/projects";
 import { SITE } from "@/data/site";
@@ -19,9 +15,9 @@ import "@/app/work/portfolio-ascend.css";
 const ScarabPlanetCanvas = dynamic(
   () =>
     import("@/components/ScarabPlanetCanvas").then(
-      (mod) => mod.ScarabPlanetCanvas
+      (mod) => mod.ScarabPlanetCanvas,
     ),
-  { ssr: false }
+  { ssr: false },
 );
 
 type CategoryId = "all" | "web" | "enterprise";
@@ -74,7 +70,7 @@ export function PortfolioView() {
     activeCat === "all"
       ? PROJECTS
       : PROJECTS.filter((p) =>
-          (PROJECT_CATEGORY[p.slug] ?? []).includes(activeCat)
+          (PROJECT_CATEGORY[p.slug] ?? []).includes(activeCat),
         );
 
   useEffect(() => {
@@ -83,7 +79,7 @@ export function PortfolioView() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>(".ascend-portfolio [data-reveal]")
+      document.querySelectorAll<HTMLElement>(".ascend-portfolio [data-reveal]"),
     );
 
     if (prefersReduced) {
@@ -100,7 +96,7 @@ export function PortfolioView() {
           }
         }
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
     );
 
     targets.forEach((el) => observer.observe(el));
@@ -142,21 +138,13 @@ export function PortfolioView() {
           <p className="asc-hero-sub" data-reveal="" style={rdStyle(180)}>
             {t.workPage.description}
           </p>
-          <div className="asc-hero-actions" data-reveal="" style={rdStyle(300)}>
-            <Link href={href("/contact")} className="asc-btn asc-btn-primary">
-              <span>{t.workPage.cta}</span>
-              <ArrowIcon />
-            </Link>
-            <a href={`mailto:${SITE.email}`} className="asc-btn asc-btn-outline" dir="ltr">
-              {SITE.email}
-            </a>
-          </div>
-
           <div className="asc-logos" data-reveal="" style={rdStyle(420)}>
             <p className="asc-logos-label">
-              {isAr ? "أنظمة ومنصات بنيناها لعملائنا" : "Featured client platforms"}
+              {isAr
+                ? "أنظمة ومنصات بنيناها لعملائنا"
+                : "Featured client platforms"}
             </p>
-            <div className="asc-logos-row" dir="ltr">
+            <div className="asc-logos-row " dir="ltr">
               {PROJECTS.map((project) => (
                 <Link
                   key={project.slug}
@@ -197,9 +185,7 @@ export function PortfolioView() {
                   type="button"
                   onClick={() => setActiveCat(cat.id)}
                   className={`relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                    active
-                      ? "text-[#3ce7ff]"
-                      : "text-white/60 hover:text-white"
+                    active ? "text-[#3ce7ff]" : "text-white/60 hover:text-white"
                   }`}
                 >
                   {active && (
@@ -321,11 +307,13 @@ export function PortfolioView() {
                 className="asc-dashboard scroll-mt-24 grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12"
               >
                 {/* Visual column */}
-                <div className={`lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}>
+                <div
+                  className={`lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}
+                >
                   <Link
                     href={href(`/work/${project.slug}`)}
                     className={`group relative block aspect-[16/10] overflow-hidden rounded-[18px] border border-[rgba(150,175,230,0.18)] ${
-                      project.lightLogoBg ? "bg-white/95" : "bg-[#04060f]/80"
+                      project.lightLogoBg ? "bg-white" : "bg-[#04060f]/80"
                     }`}
                   >
                     <Image
@@ -333,13 +321,17 @@ export function PortfolioView() {
                       alt={project.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-contain p-10 transition-transform duration-700 ease-out group-hover:scale-105"
+                      className={`object-contain p-10 transition-transform duration-700 ease-out group-hover:scale-105 ${
+                        project.lightLogoBg ? "mix-blend-multiply" : ""
+                      }`}
                     />
                   </Link>
                 </div>
 
                 {/* Narrative column */}
-                <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
+                <div
+                  className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}
+                >
                   <div className="flex flex-wrap items-center gap-3">
                     <span
                       className="text-[12px] font-semibold tracking-[0.2em] text-[#00c2ff]"
@@ -414,7 +406,9 @@ export function PortfolioView() {
             {isAr ? "التقنيات المستخدمة" : "TECHNOLOGY STACK BY PROJECT"}
           </span>
           <h2 data-reveal="" style={rdStyle(80)}>
-            {isAr ? "التقنيات المشغّلة لكل منصة" : "Verified stack behind every build"}
+            {isAr
+              ? "التقنيات المشغّلة لكل منصة"
+              : "Verified stack behind every build"}
           </h2>
         </div>
 
@@ -487,9 +481,6 @@ export function PortfolioView() {
             <Link href={href("/contact")} className="asc-btn asc-btn-primary">
               <span>{t.finalCta.primaryCta}</span>
               <ArrowIcon />
-            </Link>
-            <Link href={href("/work")} className="asc-btn asc-btn-outline">
-              {t.finalCta.secondaryCta}
             </Link>
           </div>
         </div>

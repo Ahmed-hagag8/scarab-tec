@@ -83,16 +83,11 @@ export function AboutView() {
         description={c.hero.description}
         actions={
           <>
-            <a href="#core-solutions" className="pill-btn group">
+            <Link href={href("/#solutions")} className="pill-btn group">
               <span>{c.hero.primaryCta}</span>
               <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
-            </a>
-            <Link
-              href={href("/contact")}
-              className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
-            >
-              {c.hero.secondaryCta}
             </Link>
+          
           </>
         }
       />
@@ -502,10 +497,7 @@ export function AboutView() {
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-6">
-                <Link href={href("/contact")} className="pill-btn group">
-                  <span>{c.finalCta.primaryCta}</span>
-                  <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
-                </Link>
+               
 
                 <Link
                   href={href("/contact")}

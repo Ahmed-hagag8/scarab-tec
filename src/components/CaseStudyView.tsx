@@ -107,7 +107,9 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             preload
             fetchPriority="high"
             sizes="(max-width: 1440px) 100vw, 1440px"
-            className="object-contain p-10 sm:p-16 lg:p-24"
+            className={`object-contain p-10 sm:p-16 lg:p-24 ${
+              project.lightLogoBg ? "mix-blend-multiply" : ""
+            }`}
           />
         </div>
       </section>
@@ -205,14 +207,24 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                     />
                   </div>
                 ) : (
-                  <div className="relative flex flex-1 items-center overflow-hidden bg-[#06090f]">
+                  <div
+                    className={`relative w-full overflow-hidden ${
+                      project.lightLogoBg
+                        ? "aspect-[16/10] bg-white"
+                        : "aspect-[16/9] bg-[#06090f]"
+                    }`}
+                  >
                     <Image
                       src={item.src}
                       alt={isAr ? item.captionAr : item.caption}
-                      width={1600}
-                      height={1000}
+                      fill
+                      unoptimized
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      className={`${
+                        project.lightLogoBg
+                          ? "object-cover object-top"
+                          : "object-contain"
+                      } transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
                     />
                   </div>
                 )}
