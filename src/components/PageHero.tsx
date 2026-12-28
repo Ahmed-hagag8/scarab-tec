@@ -24,7 +24,7 @@ export function PageHero({
   description,
   actions,
   logoSrc = "/images/scarab-3d-blue.jpg",
-  logoAlt = "Scarab Tec 3D logo",
+  logoAlt = "Scarab Tec (Scarab Tech) — Scarab Technology & Software Solutions",
 }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-white/[0.08] pt-[64px]">

@@ -51,7 +51,7 @@ export function Navbar() {
           <div className="relative h-8 w-8 overflow-hidden">
             <Image
               src="/images/scarab-icon.png"
-              alt="Scarab Tec logo"
+              alt="Scarab Tec (Scarab Tech) — Scarab Technology & Software Solutions"
               fill
               sizes="32px"
               className="object-contain"

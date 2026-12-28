@@ -14,10 +14,12 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";
-  const title = isAr ? "أعمالنا" : "Portfolio";
+  const title = isAr
+    ? "أعمالنا | Scarab Software Solutions"
+    : "Portfolio | Scarab Software Solutions";
   const description = isAr
-    ? "استكشف أبرز الأنظمة والمنصات التي طوّرتها Scarab Tec لعملائها في Sigma-Safe و Sarhan و View-Tech."
-    : "Explore Scarab Tec's portfolio of custom software platforms, enterprise CRM systems, and web applications across Sigma-Safe, Sarhan, and View-Tech.";
+    ? "استكشف أعمال Scarab Tec (Scarab Tech & Scarab Technology) في بناء الحلول البرمجية (Scarab Software Solutions) وأنظمة CRM لمشاريع Sigma-Safe و Sarhan و View-Tech."
+    : "Explore Scarab Software Solutions by Scarab Tec (Scarab Tech & Scarab Technology) — custom web platforms and enterprise CRM systems across Sigma-Safe, Sarhan, and View-Tech.";
 
   return {
     title,

@@ -22,14 +22,30 @@ export async function generateMetadata({
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";
 
+  const title = isAr
+    ? "Scarab Tec (سكاراب تك | Scarab Tech) — حلول برمجية وتكنولوجيا الأعمال"
+    : "Scarab Tec (Scarab Tech) | Scarab Technology & Software Solutions";
+
+  const description = isAr
+    ? "شركة Scarab Tec (سكاراب تك — Scarab Tech & Scarab Technology) تقدم Scarab Software Solutions: تطوير برمجيات مخصصة، منصات SaaS، وأنظمة ERP و CRM في مصر والعالم."
+    : "Scarab Tec (Scarab Tech & Scarab Technology) builds custom Scarab Software Solutions, scalable SaaS platforms, ERP & CRM systems, and AI automation for ambitious businesses.";
+
   return {
-    title: isAr
-      ? "Scarab Tec | نبني حلولاً رقمية ذكية. تدفع أعمالك للأمام."
-      : "Scarab Tec | Engineering Digital Solutions. Empowering Businesses.",
-    description: isAr
-      ? "شركة برمجيات مصرية متخصصة في تطوير الأنظمة المخصصة، ومنصات SaaS، وحلول ERP و CRM، وأتمتة الأعمال بالذكاء الاصطناعي."
-      : "A technology company delivering intelligent software solutions, scalable SaaS platforms, and integrated enterprise systems that help businesses innovate, automate, and grow.",
+    title: { absolute: title },
+    description,
     alternates: buildAlternates(locale, "/"),
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}`,
+      locale: isAr ? "ar_EG" : "en_US",
+      alternateLocale: [isAr ? "en_US" : "ar_EG"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 

@@ -1,14 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/Eyebrow";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function HeroSection() {
-  const { t, href } = useLanguage();
+  const { t } = useLanguage();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 60, damping: 20 });

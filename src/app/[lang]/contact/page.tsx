@@ -21,10 +21,12 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";
-  const title = isAr ? "تواصل معنا" : "Contact Us";
+  const title = isAr
+    ? "تواصل مع Scarab Technology"
+    : "Contact Scarab Technology";
   const description = isAr
-    ? "تواصل مع Scarab Tec في القاهرة أو أونلاين لمشاريع البرمجيات المخصصة ومنصات SaaS وأنظمة ERP و CRM."
-    : "Contact Scarab Tec in Cairo or online worldwide for custom software, SaaS platforms, ERP & CRM systems, and AI business automation.";
+    ? "تواصل مع Scarab Tec (سكاراب تك — Scarab Tech & Scarab Software Solutions) في القاهرة أو أونلاين لمشاريع البرمجيات المخصصة ومنصات SaaS وأنظمة ERP و CRM."
+    : "Contact Scarab Tec (Scarab Tech, Scarab Technology & Scarab Software Solutions) in Cairo or online worldwide for custom software, SaaS platforms, and ERP & CRM systems.";
 
   return {
     title,

@@ -102,7 +102,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
       eyebrow: "WHO WE ARE",
       heading: "Technology built around real business outcomes.",
       paragraphs: [
-        "Scarab Tec is a technology company specializing in custom software development, enterprise solutions, and digital transformation.",
+        "Scarab Tec — Scarab Technology & Software Solutions (also known as Scarab Tech) — is a software engineering company specializing in custom software development, enterprise platforms, and digital transformation.",
         "We combine deep software engineering expertise with practical business understanding to build systems that solve real operational challenges — not just ship code.",
         "From custom business applications to comprehensive ERP and CRM platforms and scalable cloud SaaS products, we help organizations simplify workflows, elevate productivity, and unlock measurable growth.",
       ],
@@ -323,7 +323,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
       eyebrow: "قصتنا",
       heading: "تكنولوجيا مبنية لخدمة الشغل الحقيقي على الأرض.",
       paragraphs: [
-        "Scarab Tec شركة تقنية تركّز على بناء البرمجيات المخصصة، وأنظمة إدارة المؤسسات، ومنصات الويب والموبايل.",
+        "Scarab Tec (سكاراب تك — Scarab Tech & Scarab Technology) هي شركة حلول برمجية (Scarab Software Solutions) تركّز على بناء البرمجيات المخصصة، وأنظمة إدارة المؤسسات، ومنصات الويب والموبايل.",
         "لا نكتب كوداً لمجرد التنفيذ؛ بل ندرس دورة العمل الفعلية داخل شركتك لنبني نظاماً يحل مشاكل التشغيل اليومية ويسهّل حياة فريقك.",
         "سواء كنت تحتاج منصة ويب سريعة ومؤمّنة، أو نظام ERP و CRM متكامل، أو منتج SaaS جاهز للتوسع — نصمم لك الحل الذي يناسب مرحلتك الحالية ويكبر معك.",
       ],

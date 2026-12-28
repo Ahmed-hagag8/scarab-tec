@@ -12,13 +12,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Scarab Tec | Engineering Digital Solutions. Empowering Businesses.",
-    template: "%s — SCARAB TEC",
+    default:
+      "Scarab Tec (Scarab Tech) | Scarab Technology & Software Solutions",
+    template: "%s — Scarab Tec (Scarab Tech)",
   },
-  description: SITE.tagline,
+  description:
+    "Scarab Tec (Scarab Tech & Scarab Technology) delivers intelligent Scarab Software Solutions, custom business software, scalable SaaS platforms, and ERP & CRM systems in Egypt and worldwide.",
   applicationName: SITE.shortName,
   keywords: [
     "Scarab Tec",
+    "Scarab Tech",
+    "Scarab Technology",
+    "Scarab Software Solutions",
+    "Scarab Tec Egypt",
+    "Scarab Tech Cairo",
+    "Scarab Software",
+    "سكاراب تك",
+    "سكاراب تكنولوجي",
+    "سكاراب للحلول البرمجية",
     "software development company Egypt",
     "custom software Cairo",
     "ERP systems Egypt",
@@ -42,9 +53,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["ar_EG"],
     url: SITE.url,
-    siteName: SITE.shortName,
-    title: "Scarab Tec | Engineering Digital Solutions. Empowering Businesses.",
-    description: SITE.tagline,
+    siteName: "Scarab Tec — Scarab Technology & Software Solutions",
+    title:
+      "Scarab Tec (Scarab Tech) | Scarab Technology & Software Solutions",
+    description:
+      "Scarab Tec (Scarab Tech & Scarab Technology) delivers custom Scarab Software Solutions, scalable SaaS platforms, ERP & CRM systems, and AI business automation.",
     images: [
       {
         url: "/images/scarab-3d-blue.jpg",
@@ -56,8 +69,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scarab Tec | Engineering Digital Solutions. Empowering Businesses.",
-    description: SITE.tagline,
+    title:
+      "Scarab Tec (Scarab Tech) | Scarab Technology & Software Solutions",
+    description:
+      "Scarab Tec (Scarab Tech & Scarab Technology) delivers custom Scarab Software Solutions, scalable SaaS platforms, and ERP & CRM systems.",
     images: ["/images/scarab-3d-blue.jpg"],
   },
   robots: {
@@ -72,8 +87,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/images/scarab-icon.png",
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/images/scarab-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+    shortcut: ["/favicon.png"],
   },
 };
 
@@ -84,7 +105,17 @@ const organizationJsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
       name: SITE.shortName,
-      alternateName: SITE.name,
+      legalName: "Scarab Technology & Software Solutions",
+      alternateName: [
+        SITE.name,
+        "Scarab Tech",
+        "Scarab Technology",
+        "Scarab Software Solutions",
+        "Scarab Software",
+        "سكاراب تك",
+        "سكاراب تكنولوجي",
+        "سكاراب للحلول البرمجية",
+      ],
       url: SITE.url,
       logo: {
         "@type": "ImageObject",
@@ -123,6 +154,11 @@ const organizationJsonLd = {
       "@id": `${SITE.url}/#website`,
       url: SITE.url,
       name: SITE.shortName,
+      alternateName: [
+        "Scarab Tech",
+        "Scarab Technology",
+        "Scarab Software Solutions",
+      ],
       description: SITE.tagline,
       publisher: { "@id": `${SITE.url}/#organization` },
       inLanguage: ["en", "ar"],

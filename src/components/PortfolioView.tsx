@@ -9,7 +9,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Cpu } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PROJECTS, type Project } from "@/data/projects";
-import { SITE } from "@/data/site";
 import "@/app/work/portfolio-ascend.css";
 
 const ScarabPlanetCanvas = dynamic(

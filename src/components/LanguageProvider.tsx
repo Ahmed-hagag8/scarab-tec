@@ -177,7 +177,8 @@ const DICTIONARY: Record<Lang, Translations> = {
       tagline:
         "A technology company delivering intelligent software solutions, scalable SaaS platforms, and integrated enterprise systems that help businesses innovate, automate, and grow.",
       slogan: "Engineering Digital Solutions. Empowering Businesses.",
-      rights: "© 2026 Scarab Tec. All rights reserved.",
+      rights:
+        "© 2026 Scarab Tec — Scarab Technology & Software Solutions. All rights reserved.",
     },
     hero: {
       eyebrow: "SCARAB TEC — EST. 2026",
@@ -438,7 +439,8 @@ const DICTIONARY: Record<Lang, Translations> = {
       tagline:
         "شركة برمجيات تبني أنظمة أعمال مخصصة، ومنصات SaaS، وحلول ERP و CRM تساعد الشركات على تنظيم عملياتها والنمو بثبات.",
       slogan: "نبني حلولاً رقمية ذكية.. تدفع أعمالك للأمام.",
-      rights: "© 2026 Scarab Tec. جميع الحقوق محفوظة.",
+      rights:
+        "© 2026 Scarab Tec — Scarab Technology & Software Solutions. جميع الحقوق محفوظة.",
     },
     hero: {
       eyebrow: "SCARAB TEC — تأسست 2026",
