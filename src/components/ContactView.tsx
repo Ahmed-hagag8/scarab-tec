@@ -90,14 +90,14 @@ export function ContactView() {
     },
     {
       icon: Clock,
-      label: isAr ? "ساعات العمل" : "Working Hours",
-      value: isAr ? "الأحد – الخميس · 9ص – 6م" : "Sun – Thu · 9 AM – 6 PM EET",
+      label: isAr ? "مواعيد العمل" : "Working Hours",
+      value: isAr ? "الأحد – الخميس · 9 ص – 6 م" : "Sun – Thu · 9 AM – 6 PM EET",
       ltr: false,
     },
     {
       icon: Zap,
-      label: isAr ? "سرعة الاستجابة" : "Response Time",
-      value: isAr ? "خلال 1–2 يوم عمل" : "Within 1–2 business days",
+      label: isAr ? "مدة الرد" : "Response Time",
+      value: isAr ? "خلال يوم أو يومين عمل" : "Within 1–2 business days",
       ltr: false,
     },
   ];
@@ -107,17 +107,17 @@ export function ContactView() {
         {
           city: "القاهرة، مصر",
           role: "المقر الرئيسي",
-          detail: "مقرنا الرئيسي في القاهرة، ونخدم الشركات في مصر والشرق الأوسط.",
+          detail: "مقرنا في القاهرة، ونتعاون مباشرة مع الشركات في مصر والمنطقة العربية.",
         },
         {
-          city: "رقمي 100%",
+          city: "أونلاين 100%",
           role: "شركة ناشئة تعمل عن بُعد",
-          detail: "فريق هندسي مرن وسريع يعمل عبر الإنترنت بالكامل دون قيود المكاتب التقليدية.",
+          detail: "فريق هندسي مرن يعمل رقمياً بالكامل لسرعة الإنجاز والتواصل المباشر.",
         },
         {
-          city: "عالمياً",
-          role: "تنفيذ مرن عن بُعد",
-          detail: "تسليم منظم بمراحل واضحة وتنسيق يناسب منطقتك الزمنية أينما كنت.",
+          city: "في أي مكان",
+          role: "تنفيذ وتسليم عن بُعد",
+          detail: "نعمل بخطة مراحل واضحة واجتماعات دورية تناسب توقيتك أينما كنت.",
         },
       ]
     : [
@@ -141,24 +141,24 @@ export function ContactView() {
   const faqs = isAr
     ? [
         {
-          q: "كيف نبدأ مشروعاً مع Scarab Tec؟",
-          a: "املأ نموذج استفسار المشروع أعلاه أو راسلنا عبر البريد الإلكتروني. سنراجع التفاصيل ونحدد مكالمة استكشاف سريعة ثم نرسل لك خطة عمل وعرضاً واضحاً.",
+          q: "كيف نبدأ مشروعنا مع Scarab Tec؟",
+          a: "ابعت لنا تفاصيل مشروعك من خلال النموذج بالأسفل أو عبر واتساب والإيميل. نراجع الفكرة، نرتب مكالمة سريعة لفهم كل التفاصيل، ثم نرسل لك عرضاً فنياً ومالياً واضحاً بجدول التنفيذ.",
         },
         {
-          q: "هل تعملون مع الشركات الناشئة أم المؤسسات فقط؟",
-          a: "نعمل مع الشركات الناشئة والمتوسطة والمؤسسات الكبيرة على حد سواء — سواء لبناء منتج SaaS جديد أو تطوير نظام ERP/CRM مخصص.",
+          q: "هل تعملون مع الشركات الناشئة أم الشركات الكبيرة فقط؟",
+          a: "نعمل مع الطرفين — سواء كنت شركة ناشئة تبني أول نسخة من منتجها (MVP)، أو شركة قائمة تحتاج نظام ERP/CRM أو منصة ويب مخصصة لتنظيم شغلها.",
         },
         {
-          q: "كم تستغرق مدة تطوير المشروع؟",
-          a: "تعتمد المدة على النطاق والتعقيد: مواقع الشركات والأنظمة المتوسطة تستغرق عادة من 3 إلى 6 أسابيع، بينما المنصات المؤسسية و SaaS تُنفذ على مراحل واضحة.",
+          q: "كم يستغرق تنفيذ المشروع عادةً؟",
+          a: "يعتمد الوقت على حجم المشروع؛ مواقع ومنصات الشركات تستغرق غالباً من 3 إلى 6 أسابيع، أما أنظمة الإدارة المتكاملة ومنصات SaaS فنقسمها لمراحل تسليم واضحة ومتتابعة.",
         },
         {
-          q: "هل أمتلك الكود المصدري بالكامل؟",
-          a: "نعم، بمجرد إتمام المشروع وتسليمه، تمتلك شركتك حقوق الملكية الكاملة للكود المصدري والبيانات.",
+          q: "هل نمتلك الكود المصدري بالكامل بعد التسليم؟",
+          a: "طبعاً. فور اكتمال المشروع وتسليمه، تكون ملكية الكود المصدري وقواعد البيانات وإعدادات التشغيل بالكامل لشركتك.",
         },
         {
-          q: "هل توفرون دعماً فنياً بعد الإطلاق؟",
-          a: "بالتأكيد. نقدم باقات صيانة وتطوير مستمرة ومراقبة للأداء لضمان استقرار منصتك ونموها.",
+          q: "هل يوجد دعم فني وصيانة بعد الإطلاق؟",
+          a: "أكيد. نوفر متابعة فنية وصيانة مستمرة وتطوير لمميزات جديدة بعد التشغيل لضمان استقرار النظام مع نمو شغلك.",
         },
       ]
     : [
@@ -188,7 +188,7 @@ export function ContactView() {
     <div>
       {/* 1. HERO – LET'S TALK */}
       <PageHero
-        eyebrow={isAr ? "لنتحدث" : "LET'S TALK"}
+        eyebrow={isAr ? "تواصل معنا" : "LET'S TALK"}
         topRight={
           <a
             href={`mailto:${SITE.email}`}
@@ -201,8 +201,8 @@ export function ContactView() {
         title={
           isAr ? (
             <>
-              لنبني مستقبل{" "}
-              <span className="text-brand-gradient">أعمالك معاً.</span>
+              جاهز نبدأ{" "}
+              <span className="text-brand-gradient">مشروعك القادم؟</span>
             </>
           ) : (
             <>
@@ -213,7 +213,7 @@ export function ContactView() {
         }
         description={
           isAr
-            ? "شاركنا فكرة مشروعك أو تحدي أعمالك — سيقوم فريقنا الهندسي بمراجعة طلبك والرد خلال 1 إلى 2 يوم عمل."
+            ? "احكِ لنا عن مشروعك أو النظام الذي تحتاجه شركتك — يراجع فريقنا طلبك ويرد عليك خلال يوم أو يومين عمل بخطوات واضحة."
             : "Tell us about your project, technical challenge, or partnership goal. Our engineering team responds within 1–2 business days."
         }
       />
@@ -222,7 +222,7 @@ export function ContactView() {
       <section className="border-b border-white/[0.08]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-24">
           <Eyebrow>
-            {isAr ? "معلومات التواصل" : "CONTACT INFORMATION"}
+            {isAr ? "قنوات التواصل" : "CONTACT INFORMATION"}
           </Eyebrow>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -378,14 +378,14 @@ export function ContactView() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Eyebrow>
-                {isAr ? "استفسار مشروع" : "PROJECT INQUIRY FORM"}
+                {isAr ? "ابدأ مشروعك" : "PROJECT INQUIRY FORM"}
               </Eyebrow>
               <h2 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[42px]">
-                {isAr ? "أخبرنا عن مشروعك" : "Tell us about your project"}
+                {isAr ? "احكِ لنا عن مشروعك" : "Tell us about your project"}
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-white/62">
                 {isAr
-                  ? "الميزانية والجدول الزمني اختياريان لمساعدتنا في تقديم اقتراح أدق دون تقييد."
+                  ? "تحديد الميزانية والوقت المتوقع اختياري، لكنه يساعدنا نجهز لك تصور وعرض أنسب لاحتياجك."
                   : "Budget and timeline are optional — sharing them helps us prepare a sharper technical proposal."}
               </p>
 
@@ -393,7 +393,7 @@ export function ContactView() {
                 <span className="blue-dot" aria-hidden="true" />
                 <span>
                   {isAr
-                    ? "نستقبل مشاريع وشراكات جديدة"
+                    ? "متاحون لاستقبال مشاريع جديدة"
                     : "Accepting new projects & partnerships"}
                 </span>
               </div>
@@ -461,7 +461,7 @@ export function ContactView() {
               {isAr ? "الأسئلة الشائعة" : "FREQUENTLY ASKED QUESTIONS"}
             </Eyebrow>
             <h2 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[42px]">
-              {isAr ? "إجابات سريعة" : "Common questions"}
+              {isAr ? "أهم الأسئلة المتكررة" : "Common questions"}
             </h2>
           </div>
 

@@ -22,15 +22,15 @@ export function ContactForm() {
 
   const services = isAr
     ? [
-        { value: "Custom Software Development", label: "تطوير البرمجيات المخصصة" },
-        { value: "ERP Solutions", label: "حلول ERP" },
-        { value: "CRM Systems", label: "أنظمة CRM" },
-        { value: "SaaS Platform Development", label: "تطوير منصات SaaS" },
-        { value: "Web Application Development", label: "تطوير تطبيقات الويب" },
-        { value: "Mobile Application Development", label: "تطوير تطبيقات الموبايل" },
-        { value: "AI & Automation", label: "الذكاء الاصطناعي والأتمتة" },
-        { value: "System Integration", label: "تكامل الأنظمة" },
-        { value: "Other", label: "أخرى" },
+        { value: "Custom Software Development", label: "نظام برمجي مخصص" },
+        { value: "ERP Solutions", label: "نظام إدارة موارد (ERP)" },
+        { value: "CRM Systems", label: "نظام إدارة عملاء ومبيعات (CRM)" },
+        { value: "SaaS Platform Development", label: "بناء منصة SaaS" },
+        { value: "Web Application Development", label: "موقع أو منصة ويب" },
+        { value: "Mobile Application Development", label: "تطبيق موبايل (iOS / Android)" },
+        { value: "AI & Automation", label: "ذكاء اصطناعي وأتمتة أعمال" },
+        { value: "System Integration", label: "ربط وتكامل الأنظمة" },
+        { value: "Other", label: "مشروع آخر" },
       ]
     : [
         { value: "Custom Software Development", label: "Custom Software Development" },
@@ -46,11 +46,11 @@ export function ContactForm() {
 
   const budgets = isAr
     ? [
-        { value: "Not Sure Yet", label: "غير محدد بعد" },
-        { value: "50,000 – 150,000 EGP", label: "50,000 – 150,000 جنيه مصري" },
-        { value: "150,000 – 350,000 EGP", label: "150,000 – 350,000 جنيه مصري" },
-        { value: "350,000 – 750,000 EGP", label: "350,000 – 750,000 جنيه مصري" },
-        { value: "750,000+ EGP", label: "أكثر من 750,000 جنيه مصري" },
+        { value: "Not Sure Yet", label: "لم نحدد بعد" },
+        { value: "50,000 – 150,000 EGP", label: "50,000 – 150,000 ج.م" },
+        { value: "150,000 – 350,000 EGP", label: "150,000 – 350,000 ج.م" },
+        { value: "350,000 – 750,000 EGP", label: "350,000 – 750,000 ج.م" },
+        { value: "750,000+ EGP", label: "أكثر من 750,000 ج.م" },
       ]
     : [
         { value: "Not Sure Yet", label: "Not Sure Yet" },
@@ -62,11 +62,11 @@ export function ContactForm() {
 
   const timelines = isAr
     ? [
-        { value: "Immediately", label: "فوراً" },
+        { value: "Immediately", label: "في أقرب وقت" },
         { value: "Within 1 Month", label: "خلال شهر" },
-        { value: "Within 3 Months", label: "خلال 3 أشهر" },
-        { value: "Within 6 Months", label: "خلال 6 أشهر" },
-        { value: "Just Exploring", label: "مجرد استكشاف" },
+        { value: "Within 3 Months", label: "خلال 3 شهور" },
+        { value: "Within 6 Months", label: "خلال 6 شهور" },
+        { value: "Just Exploring", label: "في مرحلة الدراسة" },
       ]
     : [
         { value: "Immediately", label: "Immediately" },
@@ -116,11 +116,11 @@ export function ContactForm() {
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-6 text-[28px] font-semibold tracking-[-0.015em] text-white">
-          {isAr ? "ملخص استفسارك جاهز للإرسال" : "Your project brief is ready"}
+          {isAr ? "تفاصيل مشروعك جاهزة للإرسال" : "Your project brief is ready"}
         </h3>
         <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-white/75">
           {isAr
-            ? `شكراً يا ${fullName}. أرسل تفاصيل طلبك مباشرة إلى فريق Scarab Tec عبر واتساب أو البريد الإلكتروني وسنرد عليك خلال 1 إلى 2 يوم عمل.`
+            ? `أهلاً ${fullName}، جهّزنا ملخص طلبك. اضغط بالأسفل لإرساله مباشرة لفريق Scarab Tec على واتساب أو البريد الإلكتروني وسنرد عليك في أسرع وقت.`
             : `Thank you, ${fullName}. Send your prepared brief directly to Scarab Tec via WhatsApp or Email for the fastest response.`}
         </p>
 
@@ -191,7 +191,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="fullName" className={labelClass}>
-            {isAr ? "الاسم الكامل *" : "Full Name *"}
+            {isAr ? "الاسم بالكامل *" : "Full Name *"}
           </label>
           <input
             id="fullName"
@@ -206,7 +206,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label htmlFor="businessEmail" className={labelClass}>
-            {isAr ? "البريد الإلكتروني للعمل *" : "Business Email *"}
+            {isAr ? "البريد الإلكتروني *" : "Business Email *"}
           </label>
           <input
             id="businessEmail"
@@ -242,7 +242,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label htmlFor="phoneNumber" className={labelClass}>
-            {isAr ? "رقم الهاتف *" : "Phone Number *"}
+            {isAr ? "رقم الموبايل / واتساب *" : "Phone Number *"}
           </label>
           <input
             id="phoneNumber"
@@ -251,7 +251,7 @@ export function ContactForm() {
             dir="ltr"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+20 100 000 0000"
+            placeholder="0102 150 9316"
             className={inputClass}
           />
         </div>
@@ -302,7 +302,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label htmlFor="projectTimeline" className={labelClass}>
-            {isAr ? "الجدول الزمني " : "Project Timeline "}
+            {isAr ? "موعد البدء المتوقع " : "Project Timeline "}
             <span className="text-white/30">
               {isAr ? "(اختياري)" : "(optional)"}
             </span>
@@ -335,7 +335,7 @@ export function ContactForm() {
           onChange={(e) => setDetails(e.target.value)}
           placeholder={
             isAr
-              ? "اشرح لنا أهداف مشروعك، الميزات الرئيسية، وأي أنظمة حالية تحتاج للتكامل معها."
+              ? "احكِ لنا باختصار عن فكرة المشروع، وأهم المميزات المطلوبة، وأي أنظمة حالية ترغب في ربطها."
               : "Tell us about your project goals, core features, and any existing systems you need to integrate."
           }
           className={`${inputClass} resize-none`}
@@ -343,7 +343,7 @@ export function ContactForm() {
       </div>
 
       <button type="submit" className="pill-btn group cursor-pointer">
-        <span>{isAr ? "إرسال استفسار المشروع" : "Send Project Inquiry"}</span>
+        <span>{isAr ? "متابعة وإرسال الطلب" : "Send Project Inquiry"}</span>
         <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
       </button>
     </form>

@@ -37,36 +37,36 @@ export const PROJECTS: Project[] = [
     client: "Sigma-Safe",
     year: "2026",
     discipline: "Security-Hardened Web Platform",
-    disciplineAr: "منصة ويب عالية الأمان",
+    disciplineAr: "منصة ويب مؤمّنة للشركات",
     summary:
       "Bilingual (Arabic RTL / English LTR) web platform for general contracting and fire-fighting, alarm & protection systems — built with Next.js 16, Prisma SQLite, WhatsApp integration, and Docker.",
     summaryAr:
-      "منصة ويب ثنائية اللغة (عربي RTL / إنجليزي LTR) لشركة المقاولات العامة والتوريدات ونظم الإطفاء والإنذار ومكافحة الحريق — مبنية بـ Next.js 16 و Prisma SQLite وربط WhatsApp و Docker.",
+      "منصة رسمية باللغتين العربية والإنجليزية لشركة سيجما سيف للمقاولات العامة وأنظمة الإطفاء والإنذار — مبنية بـ Next.js 16 مع قاعدة بيانات Prisma SQLite وربط فوري بالواتساب ونشر عبر Docker.",
     image: "/images/projects/sigma-safe-logo.jpg",
     gallery: [
       {
         src: "/images/projects/sigma-safe-hero.jpg",
         caption: "Fire-fighting diesel pump & industrial control panel",
-        captionAr: "مضخة الديزل لمكافحة الحريق ولوحة التحكم الصناعية",
+        captionAr: "طلمبة إطفاء حريق ديزل مع لوحة التحكم الصناعية",
       },
       {
         src: "/images/projects/sigma-safe-1.jpg",
         caption: "General contracting & equipment assembly systems",
-        captionAr: "أنظمة المقاولات العامة وتجميع المعدات",
+        captionAr: "توريد وتركيب أنظمة المقاولات ومعدات الإطفاء",
       },
     ],
     overview:
       "Sigma-Safe is a general contracting, public supplies, and fire-fighting, alarm, and protection systems company. Scarab Tec engineered their production web platform (segma-safe.com) with Next.js 16 (Turbopack), React 19, Tailwind CSS v4, Framer Motion, and Prisma ORM (SQLite) — deployed via multi-stage Docker and PM2.",
     overviewAr:
-      "تتخصص Sigma-Safe في المقاولات العامة والتوريدات العمومية ونظم الإطفاء والإنذار ومكافحة الحريق. طورت Scarab Tec منصتها الإنتاجية (segma-safe.com) باستخدام Next.js 16 و React 19 و Tailwind CSS v4 و Framer Motion و Prisma ORM (SQLite) مع نشر عبر Docker و PM2.",
+      "تعمل شركة سيجما سيف في مجال المقاولات العامة والتوريدات وأنظمة مكافحة الحريق والإنذار. طوّر فريق Scarab Tec منصتها الرسمية (segma-safe.com) باستخدام Next.js 16 و React 19 و Tailwind CSS v4 و Prisma ORM مع تشغيل مستقر عبر Docker و PM2.",
     challenge:
       "The company needed a fast, bilingual digital flagship (default Arabic RTL with seamless English LTR switching) capable of capturing real customer inquiries securely while protecting against spam and automated attacks.",
     challengeAr:
-      "احتاجت الشركة إلى منصة رقمية سريعة وثنائية اللغة (العربية افتراضياً RTL مع تبديل سلس للإنجليزية LTR) تستقبل استفسارات العملاء بأمان مع حماية قوية ضد الرسائل المزعجة والهجمات الآلية.",
+      "كانت الشركة بحاجة إلى واجهة رقمية سريعة واحترافية باللغتين العربية والإنجليزية لاستقبال طلبات المقايسات والتوريدات من العملاء مباشرة، مع حماية النماذج من الرسائل المزعجة والسبام.",
     solution:
       "We built a security-hardened full-stack platform with strict CSP/HSTS/X-Frame-Options/Permissions-Policy headers, in-memory rate limiting (5 requests / 10 min per IP), honeypot & submission-timing bot protection, Zod validation, SQLite persistence, a `/api/health` endpoint, and instant WhatsApp inquiry dispatch (with Cloud API support).",
     solutionAr:
-      "بنينا منصة متكاملة عالية الأمان تشمل ترويسات CSP و HSTS وتحديد معدل الطلبات وحقول مصيدة ضد البوتات والتحقق عبر Zod وقاعدة بيانات SQLite ومسار `/api/health` وتحويل الاستفسارات فورياً إلى WhatsApp (مع دعم Cloud API).",
+      "بنينا منصة متكاملة بتأمين مشدد يشمل إعدادات حماية المتصفح (CSP و HSTS)، وتحديد عدد الطلبات لكل مستخدم لمنع السبام، والتحقق الدقيق من البيانات عبر Zod، مع حفظ جميع الطلبات في SQLite وتحويلها فوراً إلى واتساب المبيعات.",
     highlights: [
       "Full bilingual support: Arabic (default RTL) & English (LTR) with zero-flicker switching",
       "Security-hardened: CSP, HSTS, rate limiting, honeypot anti-spam & Zod sanitization",
@@ -75,11 +75,11 @@ export const PROJECTS: Project[] = [
       "Multi-stage Docker & PM2 production deployment live at segma-safe.com",
     ],
     highlightsAr: [
-      "دعم كامل للغتين: العربية (RTL افتراضياً) والإنجليزية (LTR) بدون وميض",
-      "أمان متقدم: ترويسات CSP و HSTS وتحديد معدل الطلبات ومكافحة البوتات عبر Honeypot و Zod",
-      "ربط فوري بـ WhatsApp مع دعم إشعارات WhatsApp Cloud API",
-      "قاعدة بيانات SQLite + Prisma مع مسار `/api/health` لمراقبة الأداء",
-      "نشر إنتاجي عبر Docker و PM2 على segma-safe.com",
+      "واجهة كاملة بالعربية والإنجليزية مع تبديل فوري وسلس بين الاتجاهين",
+      "تأمين متقدم للنماذج والسيرفر ضد السبام والطلبات الوهمية باستخدام CSP و HSTS و Zod",
+      "إرسال طلبات العملاء مباشرة إلى واتساب مع دعم إشعارات WhatsApp Cloud API",
+      "حفظ الطلبات في قاعدة بيانات SQLite + Prisma مع مسار فحص جاهزية السيرفر `/api/health`",
+      "نشر وتشغيل فعلي ومستقر عبر Docker و PM2 على نطاق segma-safe.com",
     ],
     tech: [
       "Next.js 16",
@@ -102,36 +102,36 @@ export const PROJECTS: Project[] = [
     client: "Sarhan Co.",
     year: "2026",
     discipline: "Trilingual Export Platform",
-    disciplineAr: "منصة تصدير ثلاثية اللغات",
+    disciplineAr: "منصة استيراد وتصدير بـ 3 لغات",
     summary:
       "A trilingual (English, Arabic RTL, Chinese) import & export platform for Sarhan Co. featuring interactive shipping quotes, Egyptian flax & linen showcase, dark/light themes, and direct WhatsApp/Email dispatch.",
     summaryAr:
-      "منصة استيراد وتصدير ثلاثية اللغات (الإنجليزية، العربية RTL، الصينية) لشركة Sarhan Co. تتضمن نماذج تسعير الشحن وعرض منتجات الكتان المصري والوضع الداكن/الفاتح والتواصل المباشر.",
+      "منصة استيراد وتصدير بثلاث لغات (العربية، الإنجليزية، والصينية) لشركة سرحان — تضم طلب عروض شحن دولي تفاعلي، وكتالوج لمنتجات الكتان المصري، ووضع ليلي/نهاري، وتواصل مباشر عبر واتساب والبريد.",
     image: "/images/projects/sarhan-logo.png",
     gallery: [
       {
         src: "/images/projects/sarhan-3.jpg",
         caption: "Flax spools on bobbins & export-ready inventory",
-        captionAr: "بكرات الكتان والمخزون الجاهز للتصدير",
+        captionAr: "بكرات خيوط الكتان المصري الجاهزة للتصدير",
       },
       {
         src: "/images/projects/sarhan-1.jpg",
         caption: "Flax export bales prepared for global shipping",
-        captionAr: "بالات الكتان المجهزة للشحن الدولي",
+        captionAr: "بالات الكتان المعبأة والمجهزة للشحن الدولي",
       },
     ],
     overview:
       "Scarab Tec designed and built the official import & export flagship for Sarhan Co. (www.sarhanco.com) using Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and shadcn/ui (Radix). It showcases their signature Egyptian Flax & Linen export commodities alongside global freight inquiry tools.",
     overviewAr:
-      "صممت Scarab Tec وطورت المنصة الرسمية للاستيراد والتصدير لشركة Sarhan Co. (www.sarhanco.com) باستخدام Next.js 16 و TypeScript و Tailwind CSS v4 و shadcn/ui لاستعراض منتجات الكتان المصري وأدوات طلب عروض الشحن الدولي.",
+      "صممنا وطورنا المنصة الرسمية لشركة سرحان للاستيراد والتصدير (www.sarhanco.com) باستخدام Next.js 16 و TypeScript و Tailwind CSS v4 لعرض منتجات الكتان المصري وتسهيل طلبات الشحن والتوريد للعملاء حول العالم.",
     challenge:
       "Serving international buyers across Egypt, the Middle East, Europe, and China required effortless multilingual navigation (including mirrored Arabic RTL), fast quoting for Air/Sea/Express freight, and an executive metallic-gold identity that adapts across dark and light modes.",
     challengeAr:
-      "خدمة العملاء الدوليين عبر مصر والشرق الأوسط وأوروبا والصين تطلبت تجربة سلسة بثلاث لغات (مع عكس كامل للغة العربية RTL) ونظام سريع لطلب عروض الشحن الجوي والبحري والسريع وهوية ذهبية فاخرة متوافقة مع الوضع الداكن والفاتح.",
+      "للتعامل مع مستوردين في مصر وأوروبا والصين والشرق الأوسط، احتاجت الشركة إلى موقع يعمل بثلاث لغات بكفاءة تامة، ويسهّل طلب عروض أسعار الشحن الجوي والبحري والسريع بهوية بصرية فخمة تدعم الوضعين الليلي والنهاري.",
     solution:
       "We engineered a custom `oklch` metallic-gold design system with dark/light theme switching, full i18n across English (LTR), Arabic (RTL), and Chinese (LTR), an interactive ‘Ship For You’ quote modal with 1-click WhatsApp/Email dispatch, a flax & linen product showcase modal, and a floating contact dock.",
     solutionAr:
-      "طورنا نظام تصميم ذهبي باستخدام `oklch` مع التبديل بين الوضع الداكن والفاتح ودعم كامل للغات الإنجليزية والعربية والصينية، ونافذة تسعير شحن تفاعلية بإرسال فوري عبر WhatsApp والبريد، وعرض تفاعلي لمنتجات الكتان مع شريط تواصل عائم.",
+      "بنينا هوية رقمية ذهبية متجاوبة مع الوضع الليلي والنهاري، مع دعم كامل للعربية والإنجليزية والصينية، ونموذج تفاعلي لحساب وطلب الشحن يرسل التفاصيل بضغطة واحدة عبر واتساب أو البريد الإلكتروني، بالإضافة إلى عرض تفصيلي لمنتجات الكتان.",
     highlights: [
       "Full trilingual i18n: English (LTR), العربية (RTL mirroring) & 中文 (LTR)",
       "Interactive ‘Ship For You’ freight quote modal (Air / Sea / Express) with 1-click WhatsApp & Email dispatch",
@@ -140,11 +140,11 @@ export const PROJECTS: Project[] = [
       "Floating frosted-glass contact dock with live status & 1-click number copy",
     ],
     highlightsAr: [
-      "دعم كامل لثلاث لغات: الإنجليزية (LTR) والعربية (RTL) والصينية (LTR)",
-      "نموذج تسعير شحن تفاعلي (جوي / بحري / سريع) مع إرسال فوري عبر WhatsApp والبريد الإلكتروني",
-      "قسم مميز لمنتجات الكتان المصري مع نافذة تفاصيل تفاعلية",
-      "التبديل بين الوضع الداكن والفاتح بهوية بصرية ذهبية معدنية بنظام `oklch`",
-      "شريط تواصل زجاجي عائم مع مؤشر حالة مباشر ونسخ الرقم بنقرة واحدة",
+      "تجربة متكاملة بثلاث لغات: العربية (RTL)، الإنجليزية، والصينية",
+      "نموذج تفاعلي لطلب عروض الشحن (جوي / بحري / سريع) مع إرسال فوري عبر واتساب أو الإيميل",
+      "عرض مخصص لمنتجات الكتان المصري ومواصفات التصدير بنافذة تفاعلية",
+      "تبديل سلس بين الوضع الليلي والنهاري بهوية ذهبية احترافية",
+      "شريط تواصل عائم يوضّح أوقات العمل ويتيح نسخ الرقم أو المراسلة بضغطة واحدة",
     ],
     tech: [
       "Next.js 16",
@@ -164,39 +164,39 @@ export const PROJECTS: Project[] = [
     client: "ViewTec Medical Technology",
     year: "2026",
     discipline: "Full-Stack Medical CRM & FieldOps",
-    disciplineAr: "نظام CRM طبي وإدارة عمليات ميدانية",
+    disciplineAr: "نظام CRM وإدارة عمليات ميدانية طبية",
     summary:
       "Enterprise medical technology management & field operations CRM built with Next.js + Laravel 13 REST API — powering ophthalmic device sales, field engineering, installment billing, analytics, and Voice AI transcription.",
     summaryAr:
-      "نظام مؤسسي لإدارة التكنولوجيا الطبية والعمليات الميدانية مبني بـ Next.js و Laravel 13 REST API — يدير مبيعات أجهزة العيون، والمهندسين الميدانيين، وخطط التقسيط، والتحليلات، وتفريغ الصوت بالذكاء الاصطناعي.",
+      "نظام متكامل لإدارة مبيعات الأجهزة الطبية وفرق الصيانة الميدانية مبني بـ Next.js و Laravel 13 — يغطي الأطباء والمراكز، والزيارات، وحسابات التقسيط والتحصيل، والتقارير، وتسجيل الملاحظات الصوتية بالذكاء الاصطناعي.",
     image: "/images/projects/view-tech-logo-v2.png",
     lightLogoBg: true,
     gallery: [
       {
         src: "/images/projects/view-tech-logo-v2.png",
         caption: "ViewTec Medical Technology primary brand identity",
-        captionAr: "الهوية البصرية الأساسية لشركة ViewTec Medical Technology",
+        captionAr: "الشعار والهوية الرسمية لشركة ViewTec للأجهزة الطبية",
         isLogo: true,
       },
       {
         src: "/images/projects/view-tech-mark.png",
         caption: "ViewTec FieldOps emblem & digital icon system",
-        captionAr: "شعار وأيقونة منصة ViewTec FieldOps الرقمية",
+        captionAr: "أيقونة نظام ViewTec FieldOps لإدارة العمليات",
         isLogo: true,
       },
     ],
     overview:
       "ViewTec FieldOps is a full-stack CRM and field operations platform engineered by Scarab Tec for ophthalmic medical device distribution, clinical demos, hospital client relationships, and field engineering teams across Egypt. It combines a responsive Next.js frontend (viewtec.vercel.app) with a pure Laravel 13 REST API (`/api/v1`) and voice-transcription AI microservice.",
     overviewAr:
-      "منصة ViewTec FieldOps هي نظام CRM وإدارة عمليات ميدانية متكامل طورته Scarab Tec لتوزيع الأجهزة الطبية للعيون والعروض السريرية وإدارة المستشفيات وفرق الهندسة الميدانية. تجمع بين واجهة Next.js سريعة (viewtec.vercel.app) وواجهة Laravel 13 REST API (`/api/v1`) وخدمة تفريغ صوت بالذكاء الاصطناعي.",
+      "طوّرت Scarab Tec نظام ViewTec FieldOps لإدارة شركات توزيع أجهزة طب وجراحة العيون في مصر؛ حيث يربط المبيعات والمهندسين الميدانيين والإدارة في منصة واحدة تجمع بين واجهة Next.js سريعة وخادم Laravel 13 مع ميزة تحويل الملاحظات الصوتية إلى نصوص تلقائياً بالذكاء الاصطناعي.",
     challenge:
       "Field engineers, sales teams, and administrators needed one unified system covering doctors, eye centers, equipment demos, private visits, multi-leg travel expenses, conferences, exact EGP installment plans (1–60 installments), and auditable RBAC permissions — without spreadsheets or floating-point rounding drift.",
     challengeAr:
-      "احتاج المهندسون الميدانيون وفرق المبيعات والإدارة إلى نظام موحد يغطي الأطباء والمراكز الطبية والعروض التجريبية والزيارات ومصاريف التنقل والمؤتمرات وخطط التقسيط الدقيقة (من 1 إلى 60 قسطاً) وصلاحيات RBAC قابلة للتدقيق دون أخطاء حسابية.",
+      "كانت الإدارة بحاجة إلى الاستغناء عن ملفات الإكسل المتفرقة وجمع بيانات الأطباء ومراكز العيون والعروض التجريبية والزيارات ومصاريف السفر وخطط التقسيط (حتى 60 قسطاً) في نظام واحد بصلاحيات دقيقة وحسابات مالية خالية تماماً من فروق التقريب.",
     solution:
       "We architected a decoupled Next.js (App Router, TypeScript) executive dashboard paired with PHP 8.5 / Laravel 13, MySQL 8, Redis, Horizon, Pulse, and Sanctum SPA authentication. Using `brick/math` for `DECIMAL(14,2)` precision, asynchronous XLSX/PDF exports, OpenAPI Scramble docs, permanent Spatie activity logs, and an HMAC-signed Voice AI transcription webhook, ViewTec runs its entire commercial and field operation from one platform.",
     solutionAr:
-      "هندسنا لوحة تحكم تنفيذية بـ Next.js و TypeScript متصلة بخادم PHP 8.5 / Laravel 13 و MySQL 8 و Redis و Horizon و Pulse و Sanctum، مع دقة مالية عبر `brick/math` وتصديرات XLSX/PDF غير متزامنة وتوثيق OpenAPI وسجلات تدقيق دائمة وخدمة تفريغ صوتي بالذكاء الاصطناعي موقّعة بـ HMAC.",
+      "بنينا لوحة تحكم سريعة بـ Next.js متصلة بواجهة برمجية Laravel 13 وقاعدة بيانات MySQL 8 مع Redis و Horizon، واعتمدنا مكتبة `brick/math` لضمان دقة الأقساط والتحصيلات بالجنيه المصري، مع تصدير تقارير Excel و PDF في الخلفية، وسجل مراجعة كامل لكل حركة، وتحويل الملاحظات الصوتية للمناديب إلى نصوص تلقائياً.",
     highlights: [
       "Executive Analytics Dashboard with live SVG charts for revenue, collections, center activity & sales funnel",
       "Full CRM modules: Doctors, Centers, Products, Demos, Visits, Trips, Tasks, Calendar & Conferences",
@@ -206,12 +206,12 @@ export const PROJECTS: Project[] = [
       "Automated XLSX/PDF reporting via Horizon queues, scheduled backups & OpenAPI docs at `/docs/api`",
     ],
     highlightsAr: [
-      "لوحة تحليلات تنفيذية برسوم بيانية تفاعلية للإيرادات والتحصيلات ونشاط المراكز ومسار المبيعات",
-      "وحدات CRM متكاملة: الأطباء، المراكز، المنتجات، العروض، الزيارات، الرحلات، المهام، التقويم، والمؤتمرات",
-      "خطط مبيعات وتقسيط مرنة من 1 إلى 60 قسطاً بدقة مالية `brick/math` وسداد بنقرة واحدة مع توزيع تلقائي للمتبقي",
-      "خدمة تفريغ صوت بالذكاء الاصطناعي موقّعة بـ HMAC مع حذف تلقائي للملفات الصوتية بعد 30 يوماً",
-      "صلاحيات RBAC دقيقة عبر Laravel Sanctum وسلة محذوفات قابلة للاستعادة وسجل تدقيق دائم",
-      "تقارير XLSX/PDF تلقائية عبر Horizon ونسخ احتياطية مجدولة وتوثيق OpenAPI في `/docs/api`",
+      "لوحة مؤشرات للإدارة تعرض المبيعات والتحصيلات ونشاط المراكز الطبية لحظة بلحظة",
+      "أقسام متكاملة لإدارة الأطباء، والمراكز، والأجهزة، والزيارات، ومأموريات السفر، والمهام، والمؤتمرات",
+      "نظام تقسيط مرن من قسط واحد حتى 60 قسطاً بدقة مالية تامة وتسجيل السداد وتوزيع المتبقي بضغطة واحدة",
+      "تحويل التسجيلات الصوتية بعد الزيارات إلى تقارير نصية بالذكاء الاصطناعي مع أرشفة آمنة",
+      "نظام صلاحيات مفصّل لكل دور وظيفي مع سلة محذوفات وسجل مراجعة يحفظ كل تعديل",
+      "استخراج تقارير Excel و PDF في الخلفية عبر Horizon مع نسخ احتياطي مجدول وتوثيق كامل للـ API",
     ],
     tech: [
       "Next.js",

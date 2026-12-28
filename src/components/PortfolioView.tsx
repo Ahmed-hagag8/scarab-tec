@@ -52,9 +52,9 @@ export function PortfolioView() {
 
   const categories: { id: CategoryId; label: string }[] = isAr
     ? [
-        { id: "all", label: "الكل" },
-        { id: "web", label: "منصات الويب" },
-        { id: "enterprise", label: "الأنظمة المؤسسية و CRM" },
+        { id: "all", label: "كل الأعمال" },
+        { id: "web", label: "منصات ومواقع الشركات" },
+        { id: "enterprise", label: "أنظمة الإدارة و CRM" },
       ]
     : [
         { id: "all", label: "All Projects" },
@@ -146,7 +146,7 @@ export function PortfolioView() {
 
           <div className="asc-logos" data-reveal="" style={rdStyle(420)}>
             <p className="asc-logos-label">
-              {isAr ? "مشاريع موثوقة ومنفذة" : "Featured client platforms"}
+              {isAr ? "أنظمة ومنصات بنيناها لعملائنا" : "Featured client platforms"}
             </p>
             <div className="asc-logos-row" dir="ltr">
               {PROJECTS.map((project) => (
@@ -168,10 +168,10 @@ export function PortfolioView() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div data-reveal="">
             <span className="asc-eyebrow">
-              {isAr ? "تصفية المشاريع" : "PROJECT CATEGORIES"}
+              {isAr ? "تصنيف الأعمال" : "PROJECT CATEGORIES"}
             </span>
             <h2 className="text-[clamp(30px,4.4vw,50px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white [text-shadow:0_2px_40px_rgba(0,0,0,0.6)]">
-              {isAr ? "المشاريع المميزة" : "Featured projects"}
+              {isAr ? "أبرز المشاريع المنفّذة" : "Featured projects"}
             </h2>
           </div>
 
@@ -287,10 +287,10 @@ export function PortfolioView() {
       <section className="asc-section" id="case-studies">
         <div className="asc-section-head">
           <span className="asc-eyebrow" data-reveal="">
-            {isAr ? "دراسات الحالة" : "INDIVIDUAL CASE STUDIES"}
+            {isAr ? "تفاصيل المشاريع" : "INDIVIDUAL CASE STUDIES"}
           </span>
           <h2 data-reveal="" style={rdStyle(80)}>
-            {isAr ? "تفاصيل كل منصة" : "Deep dives into every build"}
+            {isAr ? "نظرة قريبة على كل مشروع" : "Deep dives into every build"}
           </h2>
         </div>
 
@@ -374,7 +374,7 @@ export function PortfolioView() {
                       className="asc-btn asc-btn-primary"
                     >
                       <span>
-                        {isAr ? "عرض دراسة الحالة" : "Read case study"}
+                        {isAr ? "تفاصيل المشروع كاملة" : "Read case study"}
                       </span>
                       <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                     </Link>
@@ -401,10 +401,10 @@ export function PortfolioView() {
       <section className="asc-section" id="tech-stack">
         <div className="asc-section-head">
           <span className="asc-eyebrow" data-reveal="">
-            {isAr ? "التقنيات لكل مشروع" : "TECHNOLOGY STACK BY PROJECT"}
+            {isAr ? "التقنيات المستخدمة" : "TECHNOLOGY STACK BY PROJECT"}
           </span>
           <h2 data-reveal="" style={rdStyle(80)}>
-            {isAr ? "البنية التقنية الفعلية" : "Verified stack behind every build"}
+            {isAr ? "التقنيات المشغّلة لكل منصة" : "Verified stack behind every build"}
           </h2>
         </div>
 
@@ -452,7 +452,7 @@ export function PortfolioView() {
                   href={`/work/${project.slug}`}
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#00c2ff] transition-colors hover:text-[#3ce7ff]"
                 >
-                  <span>{isAr ? "تفاصيل المشروع" : "Explore project"}</span>
+                  <span>{isAr ? "استعراض المشروع" : "Explore project"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

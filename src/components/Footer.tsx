@@ -180,7 +180,7 @@ export function Footer() {
           {/* Minimal bottom copyright row */}
           <div className="flex flex-col items-start justify-between gap-2 border-t border-white/[0.06] py-4 text-[12px] text-white/40 sm:flex-row sm:items-center">
             <p>{t.footer.rights}</p>
-            <p dir="ltr">{isAr ? "القاهرة · رقمي 100%" : "Cairo, Egypt · Remote-First"}</p>
+            <p>{isAr ? "القاهرة، مصر · عمل مرن عن بُعد" : "Cairo, Egypt · Remote-First"}</p>
           </div>
         </div>
       </footer>
