@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
@@ -7,21 +6,6 @@ import { LOCALES, isLocale } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const { lang } = await params;
-  const isAr = lang === "ar";
-  return {
-    openGraph: {
-      locale: isAr ? "ar_EG" : "en_US",
-      alternateLocale: [isAr ? "en_US" : "ar_EG"],
-    },
-  };
 }
 
 export default async function LocaleLayout({

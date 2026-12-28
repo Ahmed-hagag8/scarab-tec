@@ -20,6 +20,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  "use cache";
   const { lang, slug } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const isAr = locale === "ar";
