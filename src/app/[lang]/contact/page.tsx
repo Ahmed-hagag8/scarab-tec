@@ -25,8 +25,8 @@ export async function generateMetadata({
     ? "تواصل مع Scarab Technology"
     : "Contact Scarab Technology";
   const description = isAr
-    ? "تواصل مع Scarab Tec (سكاراب تك — Scarab Tech & Scarab Software Solutions) في القاهرة أو أونلاين لمشاريع البرمجيات المخصصة ومنصات SaaS وأنظمة ERP و CRM."
-    : "Contact Scarab Tec (Scarab Tech, Scarab Technology & Scarab Software Solutions) in Cairo or online worldwide for custom software, SaaS platforms, and ERP & CRM systems.";
+    ? "تواصل مع Scarab Tec (سكاراب تك — Scarab Tech) في القاهرة أو أونلاين لمشاريع البرمجيات المخصصة ومنصات SaaS وأنظمة ERP و CRM."
+    : "Contact Scarab Tec (Scarab Tech & Scarab Technology) in Cairo or online for custom software, SaaS platforms, and ERP & CRM systems.";
 
   return {
     title,

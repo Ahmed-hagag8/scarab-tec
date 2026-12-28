@@ -18,8 +18,8 @@ export async function generateMetadata({
     ? "أعمالنا | Scarab Software Solutions"
     : "Portfolio | Scarab Software Solutions";
   const description = isAr
-    ? "استكشف أعمال Scarab Tec (Scarab Tech & Scarab Technology) في بناء الحلول البرمجية (Scarab Software Solutions) وأنظمة CRM لمشاريع Sigma-Safe و Sarhan و View-Tech."
-    : "Explore Scarab Software Solutions by Scarab Tec (Scarab Tech & Scarab Technology) — custom web platforms and enterprise CRM systems across Sigma-Safe, Sarhan, and View-Tech.";
+    ? "استكشف أعمال Scarab Tec (Scarab Tech) في تطوير البرمجيات وأنظمة CRM لمشاريع Sigma-Safe و Sarhan و View-Tech."
+    : "Explore Scarab Software Solutions by Scarab Tec (Scarab Tech) — custom web platforms and CRM systems for Sigma-Safe, Sarhan, and View-Tech.";
 
   return {
     title,

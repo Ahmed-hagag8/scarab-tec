@@ -88,7 +88,7 @@ export function ApproachSection() {
           >
             <Image
               src="/images/scarab-3d-blue.jpg"
-              alt=""
+              alt="Scarab Technology 3D brand symbol"
               fill
               sizes="(max-width: 640px) 460px, (max-width: 1024px) 680px, 860px"
               className="object-contain mix-blend-screen"

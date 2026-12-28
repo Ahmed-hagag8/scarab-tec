@@ -59,7 +59,7 @@ export function HeroSection() {
         >
           <Image
             src="/images/scarab-3d-blue.jpg"
-            alt=""
+            alt="Scarab Tec (Scarab Tech) 3D glowing emblem"
             fill
             preload
             fetchPriority="high"

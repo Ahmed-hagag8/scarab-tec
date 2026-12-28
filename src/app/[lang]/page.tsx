@@ -27,8 +27,8 @@ export async function generateMetadata({
     : "Scarab Tec (Scarab Tech) | Scarab Technology & Software Solutions";
 
   const description = isAr
-    ? "شركة Scarab Tec (سكاراب تك — Scarab Tech & Scarab Technology) تقدم Scarab Software Solutions: تطوير برمجيات مخصصة، منصات SaaS، وأنظمة ERP و CRM في مصر والعالم."
-    : "Scarab Tec (Scarab Tech & Scarab Technology) builds custom Scarab Software Solutions, scalable SaaS platforms, ERP & CRM systems, and AI automation for ambitious businesses.";
+    ? "شركة Scarab Tec (سكاراب تك — Scarab Tech) تقدم حلول Scarab Software Solutions: برمجيات مخصصة، منصات SaaS، وأنظمة ERP و CRM في مصر."
+    : "Scarab Tec (Scarab Tech) & Scarab Technology deliver Scarab Software Solutions: custom software, SaaS platforms, ERP & CRM, and AI automation.";
 
   return {
     title: { absolute: title },
