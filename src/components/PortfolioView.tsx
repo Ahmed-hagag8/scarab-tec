@@ -234,7 +234,7 @@ export function PortfolioView() {
                 >
                   <div
                     className={`absolute inset-0 ${
-                      project.lightLogoBg ? "bg-white/95" : "bg-[#06090f]/75"
+                      project.lightLogoBg ? "bg-white" : "bg-[#06090f]/75"
                     }`}
                   />
                   <Image
@@ -246,11 +246,15 @@ export function PortfolioView() {
                     className="object-contain p-14 transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060f]/95 via-[#04060f]/35 to-[#04060f]/45 transition-opacity duration-500 group-hover:via-[#04060f]/25"
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                      project.lightLogoBg
+                        ? "bg-gradient-to-t from-[#04060f]/90 via-[#04060f]/10 via-30% to-transparent"
+                        : "bg-gradient-to-t from-[#04060f]/95 via-[#04060f]/35 to-[#04060f]/45 group-hover:via-[#04060f]/25"
+                    }`}
                     aria-hidden="true"
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 backdrop-blur-md">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 backdrop-blur-md rtl:tracking-normal">
                       <span
                         className="h-1.5 w-1.5 rounded-full bg-[#3ce7ff] shadow-[0_0_8px_#00c2ff]"
                         aria-hidden="true"

@@ -27,7 +27,7 @@ export function HeroSection() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-[64px] text-center"
+      className="relative flex min-h-screen min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pt-[64px] pb-20 text-center sm:px-6 sm:pb-16"
     >
       {/* Ambient cyan-blue radial glow behind 3D Scarab logo */}
       <div
@@ -94,7 +94,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-[920px] text-[44px] font-semibold leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] sm:text-[68px] lg:text-[92px]"
+          className="mt-7 max-w-[920px] text-[36px] font-semibold leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:text-[64px] lg:text-[92px]"
           style={{ textWrap: "balance" }}
         >
           {t.hero.titleStart}{" "}
@@ -129,7 +129,7 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.9 }}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 sm:bottom-8 sm:flex"
         aria-hidden="true"
       >
         <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/45">

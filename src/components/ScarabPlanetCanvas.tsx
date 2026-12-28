@@ -639,9 +639,26 @@ export function ScarabPlanetCanvas() {
     controls.target.set(0, 0, 0);
 
     // Scene hierarchy
+    const getSizeScale = () => {
+      const w = window.innerWidth;
+      if (w >= 1024) return 1;
+      if (w < 640) return clamp(w / 1000, 0.38, 0.58);
+      return clamp(w / 1024, 0.58, 1);
+    };
+    const getTargetY = (p: number, sizeScale: number) => {
+      const rawY = sample(STOPS_Y, p);
+      if (sizeScale >= 1 || rawY >= 0) return rawY;
+      // Keep the smaller mobile Scarab visible right below the hero pills
+      const mobileHeroY = -2.45;
+      const blend = clamp(sizeScale / 1, 0, 1);
+      return mobileHeroY + (rawY - mobileHeroY) * blend;
+    };
+    const initialSizeScale = getSizeScale();
+    const initialY = getTargetY(0, initialSizeScale);
+
     const worldGroup = new THREE.Group();
-    worldGroup.position.set(STOPS_X[0].v, STOPS_Y[0].v, 0);
-    worldGroup.scale.setScalar(STOPS_S[0].v);
+    worldGroup.position.set(STOPS_X[0].v, initialY, 0);
+    worldGroup.scale.setScalar(STOPS_S[0].v * initialSizeScale);
     scene.add(worldGroup);
 
     const planetGroup = new THREE.Group();
@@ -1076,10 +1093,12 @@ export function ScarabPlanetCanvas() {
     window.addEventListener("resize", onResize);
 
     // Scroll choreography state
+    let footerEl: HTMLElement | null = document.querySelector("footer");
+    let ctaEl: HTMLElement | null = document.getElementById("cta");
     let curP = 0;
     let curX = STOPS_X[0].v;
-    let curY = STOPS_Y[0].v;
-    let curS = STOPS_S[0].v;
+    let curY = initialY;
+    let curS = STOPS_S[0].v * initialSizeScale;
     let spinPhase = 0;
     let entryElapsed = prefersReduced ? ENTRY_DUR : 0;
     let lastTime = performance.now();
@@ -1103,10 +1122,12 @@ export function ScarabPlanetCanvas() {
       curP += (pTarget - curP) * Math.min(1, dt * 4.5);
 
       const sideScale = clamp(window.innerWidth / 1200, 0.5, 1);
+      const sizeScale = getSizeScale();
+      const targetY = getTargetY(curP, sizeScale);
       const k = Math.min(1, dt * 3.2);
       curX += (sample(STOPS_X, curP) * sideScale - curX) * k;
-      curY += (sample(STOPS_Y, curP) - curY) * k;
-      curS += (sample(STOPS_S, curP) - curS) * k;
+      curY += (targetY - curY) * k;
+      curS += (sample(STOPS_S, curP) * sizeScale - curS) * k;
 
       let entryY = 0;
       if (entryElapsed < ENTRY_DUR) {
@@ -1118,6 +1139,25 @@ export function ScarabPlanetCanvas() {
 
       worldGroup.position.set(curX, curY + entryY, 0);
       worldGroup.scale.setScalar(curS);
+
+      // Smoothly fade out the Scarab canvas before it reaches the footer
+      if (!footerEl) footerEl = document.querySelector("footer");
+      if (!ctaEl) ctaEl = document.getElementById("cta");
+      const vh = window.innerHeight || 1;
+      const boundaryTop = footerEl
+        ? footerEl.getBoundingClientRect().top
+        : ctaEl
+          ? ctaEl.getBoundingClientRect().bottom
+          : vh * 2;
+      const fadeStart = vh * 1.45;
+      const fadeEnd = vh * 1.02;
+      const targetOpacity = clamp(
+        (boundaryTop - fadeEnd) / Math.max(fadeStart - fadeEnd, 1),
+        0,
+        1
+      );
+      canvas.style.opacity = targetOpacity.toFixed(3);
+      canvas.style.visibility = targetOpacity <= 0.005 ? "hidden" : "visible";
 
       spinPhase += dt * CONFIG.spin;
       planetGroup.rotation.y =

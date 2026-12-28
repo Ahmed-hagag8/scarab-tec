@@ -30,7 +30,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         topLeft={
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-white rtl:tracking-normal"
           >
             <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
             {t.caseStudy.backToWork}
@@ -63,7 +63,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       <section className="mx-auto max-w-[1440px] px-6 py-12 md:px-10">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40">
+            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.client}
             </div>
             <div className="mt-2 text-[16px] font-medium text-white" dir="ltr">
@@ -71,7 +71,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40">
+            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.year}
             </div>
             <div className="mt-2 text-[16px] font-medium text-white" dir="ltr">
@@ -79,7 +79,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40">
+            <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.discipline}
             </div>
             <div className="mt-2 text-[16px] font-medium text-white">
@@ -218,7 +218,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           className="group mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-6 py-20 transition-colors hover:bg-white/[0.015] md:flex-row md:items-center md:px-10 md:py-28"
         >
           <div>
-            <div className="text-[12px] font-medium tracking-[0.18em] text-[#00c2ff]">
+            <div className="text-[12px] font-medium tracking-[0.18em] text-[#00c2ff] rtl:tracking-normal">
               {t.caseStudy.nextProject}
             </div>
             <div

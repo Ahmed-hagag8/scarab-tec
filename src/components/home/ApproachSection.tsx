@@ -50,7 +50,7 @@ export function ApproachSection() {
 
   return (
     <section ref={containerRef} className="relative h-[220vh]">
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
+      <div className="sticky top-0 flex h-screen h-[100svh] flex-col items-center justify-center overflow-hidden px-5 text-center sm:px-6">
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
@@ -65,7 +65,7 @@ export function ApproachSection() {
           className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
           aria-hidden="true"
         >
-          <div className="relative h-[340px] w-[340px] rounded-full border border-white/[0.08] sm:h-[460px] sm:w-[460px] lg:h-[560px] lg:w-[560px]">
+          <div className="relative h-[280px] w-[280px] rounded-full border border-white/[0.08] sm:h-[460px] sm:w-[460px] lg:h-[560px] lg:w-[560px]">
             <div className="absolute inset-4 rounded-full border border-[#00c2ff]/22" />
             <div className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#3ce7ff] shadow-[0_0_12px_rgba(0,194,255,0.9)]" />
             <div className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-white/60" />
@@ -109,7 +109,7 @@ export function ApproachSection() {
           <Eyebrow centered>{t.approach.eyebrow}</Eyebrow>
 
           <h2
-            className="mt-8 text-[36px] font-semibold leading-[1.12] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] sm:text-[54px] lg:text-[68px]"
+            className="mt-8 text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] rtl:leading-[1.28] rtl:tracking-normal sm:text-[52px] lg:text-[68px]"
             style={{ textWrap: "balance" }}
           >
             {words.map((word, idx) => {

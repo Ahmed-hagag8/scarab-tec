@@ -43,6 +43,7 @@ export const PROJECTS: Project[] = [
     summaryAr:
       "منصة رسمية باللغتين العربية والإنجليزية لشركة سيجما سيف للمقاولات العامة وأنظمة الإطفاء والإنذار — مبنية بـ Next.js 16 مع قاعدة بيانات Prisma SQLite وربط فوري بالواتساب ونشر عبر Docker.",
     image: "/images/projects/sigma-safe-logo.jpg",
+    lightLogoBg: true,
     gallery: [
       {
         src: "/images/projects/sigma-safe-hero.jpg",

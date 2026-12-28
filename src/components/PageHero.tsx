@@ -41,19 +41,19 @@ export function PageHero({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-20 pt-14 md:px-10 md:pb-24 md:pt-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 md:px-10 md:pb-24 md:pt-16">
         {/* Top editorial hairline row */}
-        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-7 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:gap-4 sm:pb-7">
           <div>{topLeft ?? (eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null)}</div>
           {topRight && (
-            <div className="text-[13px] font-medium tracking-[0.14em] text-white/60">
+            <div className="break-all text-[12.5px] font-medium tracking-[0.14em] text-white/60 rtl:tracking-normal sm:text-[13px]">
               {topRight}
             </div>
           )}
         </div>
 
         {/* Open asymmetric split: headline left, 3D Scarab logo right */}
-        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-9 grid grid-cols-1 items-center gap-8 sm:mt-12 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ export function PageHero({
             className="lg:col-span-7"
           >
             <h1
-              className="text-[40px] font-semibold leading-[1.03] tracking-[-0.02em] text-white sm:text-[56px] lg:text-[72px]"
+              className="text-[32px] font-semibold leading-[1.06] tracking-[-0.02em] text-white rtl:leading-[1.2] rtl:tracking-normal sm:text-[52px] lg:text-[72px]"
               style={{ textWrap: "balance" }}
             >
               {title}
@@ -74,7 +74,7 @@ export function PageHero({
             )}
 
             {actions && (
-              <div className="mt-9 flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                 {actions}
               </div>
             )}

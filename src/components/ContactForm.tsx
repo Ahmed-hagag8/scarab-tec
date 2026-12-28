@@ -342,7 +342,7 @@ export function ContactForm() {
         />
       </div>
 
-      <button type="submit" className="pill-btn group cursor-pointer">
+      <button type="submit" className="pill-btn group w-full cursor-pointer sm:w-auto">
         <span>{isAr ? "متابعة وإرسال الطلب" : "Send Project Inquiry"}</span>
         <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
       </button>

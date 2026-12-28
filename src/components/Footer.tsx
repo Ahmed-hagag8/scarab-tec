@@ -86,14 +86,9 @@ export function Footer() {
   return (
     <>
       <footer
-        className="relative z-10 border-t border-white/[0.08]"
-        style={{
-          backgroundColor: "rgba(6, 9, 15, 0.8)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-        }}
+        className="relative z-10 border-t border-white/[0.08] bg-[#06090f]"
       >
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           {/* Main row: Brand + Live Availability CTA + Icon Contacts */}
           <div className="flex flex-col items-start justify-between gap-6 py-8 md:flex-row md:items-center">
             <div className="flex flex-col gap-2">
@@ -123,7 +118,7 @@ export function Footer() {
             </div>
 
             {/* Circular glass icon contacts & socials */}
-            <div className="flex items-center gap-2.5" dir="ltr">
+            <div className="flex flex-wrap items-center gap-2.5" dir="ltr">
               <a
                 href={`mailto:${SITE.email}`}
                 title={SITE.email}
@@ -197,7 +192,7 @@ export function Footer() {
             transition={{ type: "spring", stiffness: 360, damping: 26 }}
             title={isAr ? "العودة للأعلى" : "Back to top"}
             aria-label={isAr ? "العودة للأعلى" : "Back to top"}
-            className="fixed bottom-6 end-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#3ce7ff]/45 bg-[#06090f]/80 text-[#3ce7ff] shadow-[0_12px_32px_rgba(0,0,0,0.55),0_0_24px_rgba(0,194,255,0.28)] backdrop-blur-xl transition-colors hover:border-[#3ce7ff] hover:bg-[#00c2ff]/20 hover:text-white hover:shadow-[0_14px_36px_rgba(0,194,255,0.42)]"
+            className="fixed bottom-4 end-4 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#3ce7ff]/45 bg-[#06090f]/80 text-[#3ce7ff] shadow-[0_12px_32px_rgba(0,0,0,0.55),0_0_24px_rgba(0,194,255,0.28)] backdrop-blur-xl transition-colors hover:border-[#3ce7ff] hover:bg-[#00c2ff]/20 hover:text-white hover:shadow-[0_14px_36px_rgba(0,194,255,0.42)] sm:bottom-6 sm:end-6 sm:h-12 sm:w-12"
           >
             <ArrowUp className="h-5 w-5" />
           </motion.button>

@@ -21,12 +21,36 @@
   z-index: 1;
   color: var(--asc-ink);
   font-family: var(--asc-font);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 html[dir="rtl"] .ascend-portfolio {
   --asc-font: "Cairo", "Clash Display", system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] .asc-eyebrow,
+html[dir="rtl"] .asc-logos-label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir="rtl"] .asc-hero-title {
+  letter-spacing: 0;
+  line-height: 1.2;
+  max-width: 18ch;
+}
+
+html[dir="rtl"] .asc-section-head h2,
+html[dir="rtl"] .asc-showcase-copy h2,
+html[dir="rtl"] .asc-cta-card h2 {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .asc-logo {
+  letter-spacing: 0;
 }
 
 /* Lenis helpers */
@@ -143,12 +167,13 @@ html.lenis body {
 }
 .asc-btn-outline {
   color: var(--asc-ink);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(6, 9, 15, 0.58);
   border-color: var(--asc-line-strong);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .asc-btn-outline:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(6, 9, 15, 0.78);
   transform: translateY(-2px);
 }
 .asc-btn-ghost {
@@ -165,6 +190,7 @@ html.lenis body {
 .asc-hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   padding-top: 64px; /* space for global Scarab Tec Navbar */
@@ -193,6 +219,7 @@ html.lenis body {
   line-height: 1.04;
   letter-spacing: -0.03em;
   max-width: 15ch;
+  text-wrap: balance;
   text-shadow: 0 2px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -595,33 +622,110 @@ html.lenis body {
 }
 
 @media (max-width: 720px) {
+  .asc-hero {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 9, 15, 0.92) 0%,
+      rgba(6, 9, 15, 0.72) 52%,
+      rgba(6, 9, 15, 0.28) 82%,
+      transparent 100%
+    );
+  }
+  .asc-hero-inner {
+    transform: none;
+    padding: 36px 20px 56px;
+  }
+  .asc-hero-title {
+    font-size: clamp(32px, 8.8vw, 46px);
+    line-height: 1.08;
+    max-width: 14ch;
+  }
+  html[dir="rtl"] .asc-hero-title {
+    line-height: 1.24;
+    max-width: 16ch;
+  }
+  .asc-hero-sub {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.62;
+    max-width: 44ch;
+  }
   .asc-section {
     padding: clamp(64px, 16vw, 110px) 20px;
+  }
+  .asc-section-head p {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 560px) {
+  .asc-hero-inner {
+    padding: 28px 18px 48px;
+  }
+  .asc-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 28px;
+    gap: 12px;
+  }
+  .asc-hero-actions .asc-btn {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+  .asc-logos {
+    margin-top: 34px;
+    padding: 0;
+  }
+  .asc-logos-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+  }
+  .asc-logos-row {
+    gap: 10px;
+  }
+  .asc-logo {
+    padding: 10px 18px;
+    font-size: 14px;
+    background: rgba(6, 9, 15, 0.76);
+  }
   .asc-feature-grid {
     grid-template-columns: 1fr;
+  }
+  .asc-card {
+    padding: 22px;
+  }
+  .asc-dashboard {
+    padding: 20px 16px;
   }
   .asc-dash-row {
     grid-template-columns: 90px 1fr;
   }
-  .asc-hero-actions .asc-btn {
-    flex: 1;
-    width: 100%;
-  }
   .asc-cta-card {
     padding: 40px 22px;
+  }
+  .asc-cta-card .asc-hero-actions {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
 @media (max-width: 380px) {
-  .asc-stats {
-    grid-template-columns: 1fr;
+  .asc-hero-title {
+    font-size: 30px;
+  }
+  .asc-logos-row {
+    gap: 8px;
   }
   .asc-logo {
-    font-size: 14px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  .asc-stats {
+    grid-template-columns: 1fr;
   }
 }
 

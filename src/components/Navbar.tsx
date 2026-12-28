@@ -34,11 +34,11 @@ export function Navbar() {
         WebkitBackdropFilter: "blur(14px)",
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 md:px-10">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-10">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-3 transition-opacity hover:opacity-85"
+          className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-85 sm:gap-3"
         >
           <div className="relative h-8 w-8 overflow-hidden">
             <Image

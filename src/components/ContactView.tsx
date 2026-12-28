@@ -237,7 +237,7 @@ export function ContactView() {
                     {card.label}
                   </div>
                   <div
-                    className="mt-1.5 text-[16px] font-semibold text-white"
+                    className="mt-1.5 break-all text-[15px] font-semibold text-white sm:text-[16px]"
                     dir={card.ltr ? "ltr" : undefined}
                   >
                     {card.value}
@@ -343,19 +343,19 @@ export function ContactView() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 aria-hidden="true"
               />
-              <div className="relative z-10 flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff]">
+              <div className="relative z-10 flex min-w-0 items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff]">
                   {copied ? (
                     <Check className="h-5 w-5" />
                   ) : (
                     <Copy className="h-5 w-5" />
                   )}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase rtl:tracking-normal">
                     {isAr ? "نسخ سريع" : "Quick Copy"}
                   </div>
-                  <div className="mt-0.5 text-[15px] font-semibold text-white" dir="ltr">
+                  <div className="mt-0.5 truncate text-[14px] font-semibold text-white sm:text-[15px]" dir="ltr">
                     {copied
                       ? isAr
                         ? "تم نسخ البريد!"

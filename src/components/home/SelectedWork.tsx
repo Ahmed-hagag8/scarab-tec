@@ -44,7 +44,7 @@ export function SelectedWork() {
             <Link
               href={`/work/${project.slug}`}
               className={`group relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] p-5 backdrop-blur-md transition-all duration-500 hover:border-[#00c2ff]/45 ${
-                project.lightLogoBg ? "bg-white/90" : "bg-[#0a0f18]/50"
+                project.lightLogoBg ? "bg-white" : "bg-[#0a0f18]/50"
               }`}
             >
               {/* Centered project logo */}
@@ -58,13 +58,17 @@ export function SelectedWork() {
 
               {/* Subtle dark gradient scrim for crisp legibility */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06090f]/95 via-[#06090f]/35 to-[#06090f]/45 transition-opacity duration-500 group-hover:via-[#06090f]/25"
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                  project.lightLogoBg
+                    ? "bg-gradient-to-t from-[#06090f]/90 via-[#06090f]/10 via-30% to-transparent"
+                    : "bg-gradient-to-t from-[#06090f]/95 via-[#06090f]/35 to-[#06090f]/45 group-hover:via-[#06090f]/25"
+                }`}
                 aria-hidden="true"
               />
 
               {/* Top glassmorphic pill badge + arrow */}
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 backdrop-blur-md rtl:tracking-normal">
                   <span className="blue-dot" aria-hidden="true" />
                   {lang === "ar" ? project.disciplineAr : project.discipline}
                 </span>

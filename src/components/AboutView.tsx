@@ -100,12 +100,12 @@ export function AboutView() {
 
       {/* 2. WHO WE ARE */}
       <section className="border-b border-white/[0.08]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-24 md:px-10 md:py-32 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <Eyebrow>{c.whoWeAre.eyebrow}</Eyebrow>
               <h2
-                className="mt-6 text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[44px]"
+                className="mt-5 text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-white rtl:leading-[1.24] rtl:tracking-normal sm:mt-6 sm:text-[38px] lg:text-[44px]"
                 style={{ textWrap: "balance" }}
               >
                 {c.whoWeAre.heading}
@@ -114,7 +114,7 @@ export function AboutView() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="space-y-6 text-[17px] leading-[1.75] text-white/72 sm:text-[18px]">
+            <div className="space-y-5 text-[15.5px] leading-[1.72] text-white/72 sm:space-y-6 sm:text-[17px] lg:text-[18px]">
               {c.whoWeAre.paragraphs.map((paragraph, i) => (
                 <motion.p
                   key={i}
@@ -162,29 +162,29 @@ export function AboutView() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
           <Eyebrow>{c.missionVision.eyebrow}</Eyebrow>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
             {/* Mission Card */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative overflow-hidden rounded-[24px] border border-white/[0.08] bg-[#0a0f18]/85 p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#00c2ff]/45 sm:p-10"
+              className="group relative overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0a0f18]/85 p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#00c2ff]/45 sm:rounded-[24px] sm:p-8 lg:p-10"
             >
               <div
                 className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-[#00c2ff]/70 via-[#3ce7ff]/40 to-transparent"
                 aria-hidden="true"
               />
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00c2ff]/30 bg-[#00c2ff]/[0.1] text-[#3ce7ff]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#00c2ff]/30 bg-[#00c2ff]/[0.1] text-[#3ce7ff] sm:h-12 sm:w-12">
                 <Target className="h-5 w-5" />
               </div>
-              <h3 className="mt-7 text-[28px] font-semibold tracking-[-0.015em] text-white sm:text-[32px]">
+              <h3 className="mt-6 text-[24px] font-semibold tracking-[-0.015em] text-white rtl:tracking-normal sm:mt-7 sm:text-[28px] lg:text-[32px]">
                 {c.missionVision.missionTitle}
               </h3>
-              <p className="mt-4 text-[16px] leading-[1.7] text-white/70 sm:text-[17px]">
+              <p className="mt-3 text-[15px] leading-[1.7] text-white/70 sm:mt-4 sm:text-[16px] lg:text-[17px]">
                 {c.missionVision.missionBody}
               </p>
             </motion.div>
@@ -199,19 +199,19 @@ export function AboutView() {
                 delay: 0.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative overflow-hidden rounded-[24px] border border-white/[0.08] bg-[#0a0f18]/85 p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#00c2ff]/45 sm:p-10"
+              className="group relative overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0a0f18]/85 p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#00c2ff]/45 sm:rounded-[24px] sm:p-8 lg:p-10"
             >
               <div
                 className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0099ff]/55 to-[#3ce7ff]/70"
                 aria-hidden="true"
               />
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00c2ff]/30 bg-[#00c2ff]/[0.1] text-[#3ce7ff]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#00c2ff]/30 bg-[#00c2ff]/[0.1] text-[#3ce7ff] sm:h-12 sm:w-12">
                 <Compass className="h-5 w-5" />
               </div>
-              <h3 className="mt-7 text-[28px] font-semibold tracking-[-0.015em] text-white sm:text-[32px]">
+              <h3 className="mt-6 text-[24px] font-semibold tracking-[-0.015em] text-white rtl:tracking-normal sm:mt-7 sm:text-[28px] lg:text-[32px]">
                 {c.missionVision.visionTitle}
               </h3>
-              <p className="mt-4 text-[16px] leading-[1.7] text-white/70 sm:text-[17px]">
+              <p className="mt-3 text-[15px] leading-[1.7] text-white/70 sm:mt-4 sm:text-[16px] lg:text-[17px]">
                 {c.missionVision.visionBody}
               </p>
             </motion.div>
@@ -221,18 +221,18 @@ export function AboutView() {
 
       {/* 4. OUR DEVELOPMENT PROCESS (Scroll-Linked 6-Step Timeline) */}
       <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
           <div className="max-w-[720px]">
             <Eyebrow>{c.process.eyebrow}</Eyebrow>
             <h2
-              className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]"
+              className="mt-5 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white rtl:leading-[1.24] rtl:tracking-normal sm:text-[38px] lg:text-[48px]"
               style={{ textWrap: "balance" }}
             >
               {c.process.title}
             </h2>
           </div>
 
-          <div ref={processRef} className="relative mt-16 ps-10 sm:ps-14">
+          <div ref={processRef} className="relative mt-12 ps-10 sm:mt-16 sm:ps-14">
             {/* Static faint track */}
             <div
               className="pointer-events-none absolute top-2 bottom-2 start-[11px] w-px bg-white/[0.08] sm:start-[15px]"
@@ -291,11 +291,11 @@ export function AboutView() {
 
       {/* 7. TECHNOLOGIES WE WORK WITH (Interactive Category Filter Tabs) */}
       <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-6">
             <div>
               <Eyebrow>{c.techStack.eyebrow}</Eyebrow>
-              <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]">
+              <h2 className="mt-5 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white rtl:leading-[1.24] rtl:tracking-normal sm:text-[38px] lg:text-[48px]">
                 {c.techStack.title}
               </h2>
             </div>
@@ -346,7 +346,7 @@ export function AboutView() {
           {/* Animated tech cards grid */}
           <motion.div
             layout
-            className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+            className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6"
             dir="ltr"
           >
             <AnimatePresence mode="popLayout">
@@ -358,13 +358,13 @@ export function AboutView() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="group flex flex-col items-start justify-between rounded-[16px] border border-white/[0.08] bg-[#0a0f18]/75 p-5 transition-colors hover:border-[#00c2ff]/45 hover:bg-[#0b1320]"
+                  className="group flex flex-col items-start justify-between rounded-[16px] border border-white/[0.08] bg-[#0a0f18]/75 p-4 transition-colors hover:border-[#00c2ff]/45 hover:bg-[#0b1320] sm:p-5"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00c2ff]/[0.08] text-[#3ce7ff]">
                     <Cpu className="h-4 w-4" />
                   </div>
-                  <div className="mt-5">
-                    <div className="text-[15px] font-semibold text-white">
+                  <div className="mt-4 w-full sm:mt-5">
+                    <div className="break-words text-[14px] font-semibold text-white sm:text-[15px]">
                       {tech.name}
                     </div>
                     <div className="mt-0.5 text-[11px] text-white/40">
@@ -380,20 +380,20 @@ export function AboutView() {
 
       {/* 8. INDUSTRIES WE SERVE (4x2 Sector Tile Grid) */}
       <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-6">
             <div>
               <Eyebrow>{c.industries.eyebrow}</Eyebrow>
-              <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]">
+              <h2 className="mt-5 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white rtl:leading-[1.24] rtl:tracking-normal sm:text-[38px] lg:text-[48px]">
                 {c.industries.title}
               </h2>
             </div>
-            <p className="max-w-[340px] text-[15px] leading-[1.6] text-white/58 md:text-end">
+            <p className="max-w-[340px] text-[14.5px] leading-[1.6] text-white/58 sm:text-[15px] md:text-end">
               {c.industries.subtitle}
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-3.5 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {c.industries.items.map((sector, idx) => {
               const Icon = INDUSTRY_ICONS[idx % INDUSTRY_ICONS.length];
               return (
@@ -423,7 +423,7 @@ export function AboutView() {
       </section>
 
       {/* 9. OUR COMMITMENT (Centered Editorial Statement) */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] px-6 py-28 text-center md:px-10 md:py-36">
+      <section className="relative overflow-hidden border-b border-white/[0.08] px-4 py-20 text-center sm:px-6 sm:py-28 md:px-10 md:py-36">
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55"
           style={{
@@ -433,7 +433,7 @@ export function AboutView() {
           aria-hidden="true"
         />
         <Layers
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 text-white/[0.02]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 text-white/[0.02] sm:h-[280px] sm:w-[280px]"
           aria-hidden="true"
         />
 
@@ -446,7 +446,7 @@ export function AboutView() {
         >
           <Eyebrow centered>{c.commitment.eyebrow}</Eyebrow>
           <h2
-            className="mt-8 text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[62px]"
+            className="mt-6 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-white rtl:leading-[1.28] rtl:tracking-normal sm:mt-8 sm:text-[44px] lg:text-[62px]"
             style={{ textWrap: "balance" }}
           >
             {c.commitment.titleStart}{" "}
@@ -476,19 +476,19 @@ export function AboutView() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-20 pt-14 md:px-10 md:pb-24 md:pt-20">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-14 md:px-10 md:pb-24 md:pt-20">
           <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-center">
             <Eyebrow>{c.finalCta.eyebrow}</Eyebrow>
             <a
               href={`mailto:${SITE.email}`}
-              className="text-[13px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-[#00c2ff]"
+              className="break-all text-[13px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-[#00c2ff]"
               dir="ltr"
             >
               {SITE.email}
             </a>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-8">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -497,7 +497,7 @@ export function AboutView() {
               className="lg:col-span-7"
             >
               <h2
-                className="text-[40px] font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[72px]"
+                className="text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-white rtl:leading-[1.24] rtl:tracking-normal sm:text-[50px] lg:text-[72px]"
                 style={{ textWrap: "balance" }}
               >
                 {c.finalCta.titleStart}{" "}
