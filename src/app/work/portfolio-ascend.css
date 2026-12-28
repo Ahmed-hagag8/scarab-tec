@@ -656,6 +656,14 @@ html.lenis body {
   .asc-section-head p {
     font-size: 16px;
   }
+  .asc-card,
+  .asc-dashboard,
+  .asc-cta-card,
+  .asc-project-card,
+  .asc-logo {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }
 
 @media (max-width: 560px) {

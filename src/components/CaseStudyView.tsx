@@ -104,7 +104,8 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             src={project.image}
             alt={project.title}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(max-width: 1440px) 100vw, 1440px"
             className="object-contain p-10 sm:p-16 lg:p-24"
           />

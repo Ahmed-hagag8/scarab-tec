@@ -50,9 +50,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  reactStrictMode: true,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion"],
     instantInsights: {
       validationLevel: "manual-warning",
     },
@@ -62,6 +64,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
+    imageSizes: [32, 64, 128, 256, 384],
   },
   turbopack: {
     rules: {

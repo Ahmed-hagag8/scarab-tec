@@ -15,6 +15,6 @@ export const SITE = {
   tagline:
     "A technology company delivering intelligent software solutions, scalable SaaS platforms, and integrated enterprise systems that help businesses innovate, automate, and grow.",
   availability: "Accepting new business inquiries and partnerships",
-  responseTime: "Within two business days",
+  responseTime: "Within 1 working day",
   locations: ["Cairo", "Online"],
 } as const;

@@ -40,11 +40,16 @@ const CODE_TOKENS = [
   "{ }",
 ];
 
+const FONT_SMALL =
+  "500 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const FONT_LARGE =
+  "500 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
 interface CodeParticle {
   x: number;
   y: number;
   text: string;
-  size: number;
+  isSmall: boolean;
   alpha: number;
   speedY: number;
   speedX: number;
@@ -62,33 +67,48 @@ export function CodeFieldCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", {
+      alpha: true,
+      desynchronized: true,
+    });
     if (!ctx) return;
 
     let animationId = 0;
     let width = 0;
     let height = 0;
-    let particles: CodeParticle[] = [];
+    let smallParticles: CodeParticle[] = [];
+    let largeParticles: CodeParticle[] = [];
+    let isInViewport = true;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       width = parent.clientWidth;
       height = parent.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      particles = Array.from({ length: density }, () => {
+      const effectiveCount =
+        width < 768 ? Math.max(18, Math.round(density * 0.55)) : density;
+
+      smallParticles = [];
+      largeParticles = [];
+
+      for (let i = 0; i < effectiveCount; i++) {
         const isSmall = Math.random() > 0.3;
-        return {
+        const p: CodeParticle = {
           x: Math.random() * width,
           y: Math.random() * height,
           text: CODE_TOKENS[Math.floor(Math.random() * CODE_TOKENS.length)],
-          size: isSmall ? 12 : 14,
+          isSmall,
           alpha: isSmall
             ? 0.28 + Math.random() * 0.22
             : 0.38 + Math.random() * 0.24,
@@ -98,18 +118,19 @@ export function CodeFieldCanvas({
           twinklePhase: Math.random() * Math.PI * 2,
           isBlue: Math.random() < 0.42,
         };
-      });
+        if (isSmall) {
+          smallParticles.push(p);
+        } else {
+          largeParticles.push(p);
+        }
+      }
     };
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const drawFrame = (advance: boolean) => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.textBaseline = "middle";
-
-      for (const p of particles) {
+    const drawBucket = (bucket: CodeParticle[], font: string, advance: boolean) => {
+      if (bucket.length === 0) return;
+      ctx.font = font;
+      for (let i = 0; i < bucket.length; i++) {
+        const p = bucket[i];
         if (advance) {
           p.y += p.speedY;
           p.x += p.speedX;
@@ -126,19 +147,38 @@ export function CodeFieldCanvas({
         }
 
         const twinkle = 0.65 + 0.35 * Math.sin(p.twinklePhase);
-        const a = p.alpha * twinkle;
-
-        ctx.font = `500 ${p.size}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
-        ctx.fillStyle = p.isBlue
-          ? `rgba(0, 200, 255, ${a.toFixed(3)})`
-          : `rgba(220, 240, 255, ${a.toFixed(3)})`;
+        ctx.globalAlpha = p.alpha * twinkle;
+        ctx.fillStyle = p.isBlue ? "#00c8ff" : "#dcf0ff";
         ctx.fillText(p.text, Math.round(p.x), Math.round(p.y));
       }
     };
 
+    const drawFrame = (advance: boolean) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.textBaseline = "middle";
+      drawBucket(smallParticles, FONT_SMALL, advance);
+      drawBucket(largeParticles, FONT_LARGE, advance);
+      ctx.globalAlpha = 1;
+    };
+
+    const shouldRun = () => !prefersReduced && !document.hidden && isInViewport;
+
     const loop = () => {
+      if (!shouldRun()) {
+        animationId = 0;
+        return;
+      }
       drawFrame(true);
       animationId = window.requestAnimationFrame(loop);
+    };
+
+    const syncLoop = () => {
+      if (shouldRun()) {
+        if (!animationId) animationId = window.requestAnimationFrame(loop);
+      } else if (animationId) {
+        window.cancelAnimationFrame(animationId);
+        animationId = 0;
+      }
     };
 
     const onResize = () => {
@@ -146,28 +186,30 @@ export function CodeFieldCanvas({
       if (prefersReduced) drawFrame(false);
     };
 
-    const onVisibilityChange = () => {
-      if (prefersReduced) return;
-      if (document.hidden) {
-        window.cancelAnimationFrame(animationId);
-        animationId = 0;
-      } else if (!animationId) {
-        animationId = window.requestAnimationFrame(loop);
-      }
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          isInViewport = entry.isIntersecting;
+        }
+        syncLoop();
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
 
     resize();
     if (prefersReduced) {
       drawFrame(false);
     } else {
-      loop();
+      syncLoop();
     }
 
     window.addEventListener("resize", onResize);
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener("visibilitychange", syncLoop);
     return () => {
+      io.disconnect();
       window.removeEventListener("resize", onResize);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      document.removeEventListener("visibilitychange", syncLoop);
       window.cancelAnimationFrame(animationId);
     };
   }, [density]);

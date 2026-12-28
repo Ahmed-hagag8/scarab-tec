@@ -4,11 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { GammaCorrectionShader } from "three/examples/jsm/shaders/GammaCorrectionShader.js";
-import { CopyShader } from "three/examples/jsm/shaders/CopyShader.js";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 const CONFIG = {
   rimColor: "#c1faff",
@@ -335,11 +331,11 @@ function buildScarabSolid(
   const extrudeBase = (depth: number, bevelThickness: number, bevelSize: number): THREE.ExtrudeGeometryOptions => ({
     depth,
     bevelEnabled: true,
-    bevelSegments: 5,
-    steps: 2,
+    bevelSegments: 3,
+    steps: 1,
     bevelSize,
     bevelThickness,
-    curveSegments: 28,
+    curveSegments: 20,
   });
 
   const addPlate = (
@@ -352,11 +348,9 @@ function buildScarabSolid(
     const geo = new THREE.ExtrudeGeometry(shape, opts);
     geo.translate(0, 0, -((opts.depth ?? 0.2) * 0.5));
     if (domeStrength > 0) applyDomeSculpt(geo, domeStrength, 1.9);
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.z = zOffset;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.layers.set(LAYERS.ENTIRE_SCENE);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.z = zOffset;
+      mesh.layers.set(LAYERS.ENTIRE_SCENE);
     group.add(mesh);
     plateMeshes.push(mesh);
     geometries.push(geo);
@@ -524,25 +518,29 @@ export function ScarabPlanetCanvas() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    let viewportW = window.innerWidth;
+    let viewportH = window.innerHeight;
+    const width = viewportW;
+    const height = viewportH;
 
-    // Renderer (exact Three.js r0.143 WebGL1Renderer setup)
-    const renderer = new THREE.WebGL1Renderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // High-performance WebGL1Renderer setup (capped DPR 1.5, no unused shadow/stencil buffers)
+    const renderer = new THREE.WebGL1Renderer({
+      canvas,
+      antialias: width >= 768,
+      powerPreference: "high-performance",
+      stencil: false,
+    });
+    const getPr = () => Math.min(window.devicePixelRatio || 1, 1.5);
+    renderer.setPixelRatio(getPr());
     renderer.setSize(width, height, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.VSMShadowMap;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x000000);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 200);
     camera.position.set(0, 0, 8);
-    camera.layers.enable(LAYERS.TORUS_SCENE);
-    camera.layers.enable(LAYERS.BLOOM_SCENE);
-    camera.layers.enable(LAYERS.ENTIRE_SCENE);
+    camera.layers.set(LAYERS.ENTIRE_SCENE);
     scene.add(camera);
 
     // Lights
@@ -561,36 +559,11 @@ export function ScarabPlanetCanvas() {
     backLight.layers.set(LAYERS.ENTIRE_SCENE);
     scene.add(backLight);
 
-    // Dummy 1x1 black halo texture so WebGL1 has no unbound sampler warning
-    const haloData = new Uint8Array([0, 0, 0, 255]);
-    const haloTexture = new THREE.DataTexture(haloData, 1, 1, THREE.RGBAFormat);
-    haloTexture.needsUpdate = true;
-
-    // Three composers — exact Ascend pipeline
-    const torusComposer = new EffectComposer(renderer);
-    torusComposer.renderToScreen = false;
-    torusComposer.addPass(new RenderPass(scene, camera));
-    torusComposer.addPass(new ShaderPass(GammaCorrectionShader));
-    torusComposer.addPass(
-      new UnrealBloomPass(new THREE.Vector2(width, height), 0.22, 0.2, 0)
-    );
-    torusComposer.addPass(new ShaderPass(CopyShader));
-
-    const bloomComposer = new EffectComposer(renderer);
-    bloomComposer.renderToScreen = false;
-    bloomComposer.addPass(new RenderPass(scene, camera));
-    bloomComposer.addPass(
-      new UnrealBloomPass(new THREE.Vector2(width, height), 0.5, 0.6, 0)
-    );
-    bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
-
+    // Single streamlined composer — eliminates 2 empty full-screen bloom chains
     const FinalPass = {
       uniforms: {
         iTime: { value: 0 },
         tDiffuse: { value: null },
-        torusTexture: { value: null },
-        bloomTexture: { value: null },
-        haloTexture: { value: haloTexture },
         uBg: { value: hexToVec3(CONFIG.bgColor) },
         uFlameA: { value: hexToVec3(CONFIG.flameColor) },
         uFlameB: { value: hexToVec3(CONFIG.flameColor2) },
@@ -598,7 +571,7 @@ export function ScarabPlanetCanvas() {
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }`,
       fragmentShader: `
-        uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+        uniform float iTime; uniform sampler2D tDiffuse;
         uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt;
         varying vec2 vUv;
         vec3 warp3d(vec3 pos, float t){ float curv=.8,a=1.9,b=0.7; pos*=2.;
@@ -613,30 +586,16 @@ export function ScarabPlanetCanvas() {
           flame *= smoothstep(0.25, 1., abs(uv.y));
           float md = smoothstep(-0.7, 1., -uv.y*uv.x); flame *= md*md;
           vec3 bg = uBg * (1.0 - 0.4 * length(uv));
-          vec3 halo = texture2D(haloTexture, vUv).xyz;
-          gl_FragColor = vec4(bg + flame*uFlameAmt + texture2D(bloomTexture, vUv).xyz + texture2D(torusTexture, vUv).xyz + texture2D(tDiffuse, vUv).xyz + halo, 1.);
+          gl_FragColor = vec4(bg + flame*uFlameAmt + texture2D(tDiffuse, vUv).xyz, 1.);
         }`,
     };
 
     const finalPass = new ShaderPass(FinalPass);
-    finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture;
-    finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
-
     const finalComposer = new EffectComposer(renderer);
+    finalComposer.setPixelRatio(getPr());
+    finalComposer.setSize(width, height);
     finalComposer.addPass(new RenderPass(scene, camera));
     finalComposer.addPass(finalPass);
-
-    // Controls (disabled so pointer/scroll always passes through)
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.enablePan = false;
-    controls.enabled = false;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = CONFIG.autoRotate;
-    controls.minDistance = 3.5;
-    controls.maxDistance = 16;
-    controls.target.set(0, 0, 0);
 
     // Scene hierarchy
     const getSizeScale = () => {
@@ -851,7 +810,7 @@ export function ScarabPlanetCanvas() {
     const cloudMats: THREE.Material[] = [];
 
     for (const cfg of cloudConfigs) {
-      const geo = new THREE.SphereGeometry(CONFIG.planetRadius * cfg.h, 48, 48);
+      const geo = new THREE.SphereGeometry(CONFIG.planetRadius * cfg.h, 32, 32);
       const mat = new THREE.MeshStandardMaterial({
         map: cloudTex,
         transparent: true,
@@ -1073,28 +1032,57 @@ export function ScarabPlanetCanvas() {
     markers.layers.set(LAYERS.ENTIRE_SCENE);
     scarabGroup.add(markers);
 
-    // Resize handler
+    // Cached layout & scroll metrics (zero forced synchronous reflow inside rAF)
+    let footerEl: HTMLElement | null = document.querySelector("footer");
+    let ctaEl: HTMLElement | null = document.getElementById("cta");
+    let cachedMaxScroll = 1;
+    let cachedBoundaryDocTop = viewportH * 3;
+    let cachedScrollY = window.scrollY;
+
+    const measureLayout = () => {
+      viewportW = window.innerWidth;
+      viewportH = window.innerHeight || 1;
+      cachedScrollY = window.scrollY;
+      cachedMaxScroll = Math.max(
+        document.documentElement.scrollHeight - viewportH,
+        1
+      );
+      if (!footerEl) footerEl = document.querySelector("footer");
+      if (!ctaEl) ctaEl = document.getElementById("cta");
+      cachedBoundaryDocTop = footerEl
+        ? footerEl.getBoundingClientRect().top + cachedScrollY
+        : ctaEl
+          ? ctaEl.getBoundingClientRect().bottom + cachedScrollY
+          : cachedMaxScroll + viewportH;
+    };
+    measureLayout();
+
+    const onScroll = () => {
+      cachedScrollY = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const onResize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      measureLayout();
+      const w = viewportW;
+      const h = viewportH;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const pr = Math.min(window.devicePixelRatio || 1, 2);
+      const pr = getPr();
       renderer.setPixelRatio(pr);
       renderer.setSize(w, h, false);
-      torusComposer.setPixelRatio(pr);
-      torusComposer.setSize(w, h);
-      bloomComposer.setPixelRatio(pr);
-      bloomComposer.setSize(w, h);
       finalComposer.setPixelRatio(pr);
       finalComposer.setSize(w, h);
       resVec.set(w, h);
     };
     window.addEventListener("resize", onResize);
 
+    const resizeObserver = new ResizeObserver(() => {
+      measureLayout();
+    });
+    resizeObserver.observe(document.documentElement);
+
     // Scroll choreography state
-    let footerEl: HTMLElement | null = document.querySelector("footer");
-    let ctaEl: HTMLElement | null = document.getElementById("cta");
     let curP = 0;
     let curX = STOPS_X[0].v;
     let curY = initialY;
@@ -1102,6 +1090,8 @@ export function ScarabPlanetCanvas() {
     let spinPhase = 0;
     let entryElapsed = prefersReduced ? ENTRY_DUR : 0;
     let lastTime = performance.now();
+    let lastOpacityStr = "1.000";
+    let lastHidden = false;
     let rafId = 0;
 
     const tick = (now: number) => {
@@ -1114,15 +1104,16 @@ export function ScarabPlanetCanvas() {
       starTime.value += dt;
       markerTime.value += dt;
 
-      const maxScroll = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1
-      );
-      const pTarget = clamp(window.scrollY / maxScroll, 0, 1);
+      const pTarget = clamp(cachedScrollY / cachedMaxScroll, 0, 1);
       curP += (pTarget - curP) * Math.min(1, dt * 4.5);
 
-      const sideScale = clamp(window.innerWidth / 1200, 0.5, 1);
-      const sizeScale = getSizeScale();
+      const sideScale = clamp(viewportW / 1200, 0.5, 1);
+      const sizeScale =
+        viewportW >= 1024
+          ? 1
+          : viewportW < 640
+            ? clamp(viewportW / 1000, 0.38, 0.58)
+            : clamp(viewportW / 1180, 0.62, 0.9);
       const targetY = getTargetY(curP, sizeScale);
       const k = Math.min(1, dt * 3.2);
       curX += (sample(STOPS_X, curP) * sideScale - curX) * k;
@@ -1141,24 +1132,24 @@ export function ScarabPlanetCanvas() {
       worldGroup.scale.setScalar(curS);
 
       // Smoothly fade out the Scarab canvas before it reaches the footer
-      if (!footerEl) footerEl = document.querySelector("footer");
-      if (!ctaEl) ctaEl = document.getElementById("cta");
-      const vh = window.innerHeight || 1;
-      const boundaryTop = footerEl
-        ? footerEl.getBoundingClientRect().top
-        : ctaEl
-          ? ctaEl.getBoundingClientRect().bottom
-          : vh * 2;
-      const fadeStart = vh * 1.45;
-      const fadeEnd = vh * 1.02;
+      const boundaryViewportTop = cachedBoundaryDocTop - cachedScrollY;
+      const fadeStart = viewportH * 1.45;
+      const fadeEnd = viewportH * 1.02;
       const targetOpacity = clamp(
-        (boundaryTop - fadeEnd) / Math.max(fadeStart - fadeEnd, 1),
+        (boundaryViewportTop - fadeEnd) / Math.max(fadeStart - fadeEnd, 1),
         0,
         1
       );
-      canvas.style.opacity = targetOpacity.toFixed(3);
+      const opacityStr = targetOpacity.toFixed(3);
+      if (opacityStr !== lastOpacityStr) {
+        canvas.style.opacity = opacityStr;
+        lastOpacityStr = opacityStr;
+      }
       const isCanvasHidden = targetOpacity <= 0.005;
-      canvas.style.visibility = isCanvasHidden ? "hidden" : "visible";
+      if (isCanvasHidden !== lastHidden) {
+        canvas.style.visibility = isCanvasHidden ? "hidden" : "visible";
+        lastHidden = isCanvasHidden;
+      }
 
       spinPhase += dt * CONFIG.spin;
       planetGroup.rotation.y =
@@ -1170,13 +1161,6 @@ export function ScarabPlanetCanvas() {
 
       if (!isCanvasHidden) {
         glowMesh.quaternion.copy(camera.quaternion);
-        controls.update();
-
-        camera.layers.set(LAYERS.TORUS_SCENE);
-        torusComposer.render();
-        camera.layers.set(LAYERS.BLOOM_SCENE);
-        bloomComposer.render();
-        camera.layers.set(LAYERS.ENTIRE_SCENE);
         finalComposer.render();
       }
     };
@@ -1196,9 +1180,12 @@ export function ScarabPlanetCanvas() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      controls.dispose();
+      finalComposer.renderTarget1.dispose();
+      finalComposer.renderTarget2.dispose();
       scarabGeos.forEach((g) => g.dispose());
       cloudGeos.forEach((g) => g.dispose());
       cloudMats.forEach((m) => m.dispose());
@@ -1207,7 +1194,6 @@ export function ScarabPlanetCanvas() {
       scarabAlbedo.dispose();
       scarabNightLights.dispose();
       cloudTex.dispose();
-      haloTexture.dispose();
       glowGeo.dispose();
       glowMat.dispose();
       atmoGeo.dispose();

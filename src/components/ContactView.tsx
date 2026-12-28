@@ -91,13 +91,13 @@ export function ContactView() {
     {
       icon: Clock,
       label: isAr ? "مواعيد العمل" : "Working Hours",
-      value: isAr ? "الأحد – الخميس · 9 ص – 6 م" : "Sun – Thu · 9 AM – 6 PM EET",
+      value: isAr ? "طوال الأسبوع · 9 ص – 6 م" : "All Week · 9 AM – 6 PM EET",
       ltr: false,
     },
     {
       icon: Zap,
       label: isAr ? "مدة الرد" : "Response Time",
-      value: isAr ? "خلال يوم أو يومين عمل" : "Within 1–2 business days",
+      value: isAr ? "خلال يوم عمل واحد" : "Within 1 working day",
       ltr: false,
     },
   ];
@@ -204,8 +204,8 @@ export function ContactView() {
         }
         description={
           isAr
-            ? "اشرح لنا عن مشروعك أو النظام الذي تحتاجه شركتك — يراجع فريقنا طلبك ويرد عليك خلال يوم أو يومين عمل بخطوات واضحة."
-            : "Tell us about your project, technical challenge, or partnership goal. Our engineering team responds within 1–2 business days."
+            ? "اشرح لنا عن مشروعك أو النظام الذي تحتاجه شركتك — يراجع فريقنا طلبك ويرد عليك خلال يوم عمل واحد بخطوات واضحة."
+            : "Tell us about your project, technical challenge, or partnership goal. Our engineering team responds within 1 working day."
         }
       />
 

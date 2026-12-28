@@ -156,8 +156,8 @@ export function ContactForm() {
         </h3>
         <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-white/75">
           {isAr
-            ? `شكراً يا ${fullName}، وصلت تفاصيل مشروعك إلى بريد فريق Scarab Tec مباشرة وسنرد عليك خلال يوم أو يومين عمل.`
-            : `Thank you, ${fullName}. Your inquiry was delivered directly to our team and we will get back to you within 1–2 business days.`}
+            ? `شكراً يا ${fullName}، وصلت تفاصيل مشروعك إلى بريد فريق Scarab Tec مباشرة وسنرد عليك خلال يوم عمل واحد.`
+            : `Thank you, ${fullName}. Your inquiry was delivered directly to our team and we will get back to you within 1 working day.`}
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 text-[13px] text-white/65 sm:grid-cols-2">

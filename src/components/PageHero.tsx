@@ -102,7 +102,8 @@ export function PageHero({
                 src={logoSrc}
                 alt={logoAlt}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-contain mix-blend-screen"
               />

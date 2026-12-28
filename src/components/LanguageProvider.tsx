@@ -381,7 +381,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       titleStart: "Let’s build the future of your",
       titleAccent: "business.",
       description:
-        "Tell us about your project, goals, or partnership idea. Our team replies within two business days with clear next steps.",
+        "Tell us about your project, goals, or partnership idea. Our team replies within 1 working day with clear next steps.",
       formTitle: "Project inquiry",
       name: "Name",
       namePlaceholder: "Your name",
@@ -397,10 +397,10 @@ const DICTIONARY: Record<Lang, Translations> = {
       submit: "Send inquiry",
       successTitle: "Inquiry received",
       successBody: (name, type, email) =>
-        `Thanks, ${name || "there"}. We’ve logged your ${type.toLowerCase()} inquiry and will reply to ${email} within two business days.`,
+        `Thanks, ${name || "there"}. We’ve logged your ${type.toLowerCase()} inquiry and will reply to ${email} within 1 working day.`,
       sendAnother: "Send another inquiry",
       direct: "Direct",
-      responseLabel: "Response time: Within two business days",
+      responseLabel: "Response time: Within 1 working day",
       locations: "Locations",
       locationList: ["Cairo", "London", "Remote"],
       availability: "Accepting new business inquiries and partnerships",
@@ -639,7 +639,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       titleStart: "جاهز نبدأ",
       titleAccent: "مشروعك القادم؟",
       description:
-        "شاركنا فكرة مشروعك أو التحدي التقني الذي يواجهك، وسيتواصل معك فريقنا خلال يوم أو يومي عمل بخطوات عملية واضحة.",
+        "شاركنا فكرة مشروعك أو التحدي التقني الذي يواجهك، وسيتواصل معك فريقنا خلال يوم عمل واحد بخطوات عملية واضحة.",
       formTitle: "تفاصيل المشروع",
       name: "الاسم",
       namePlaceholder: "الاسم بالكامل",
@@ -655,10 +655,10 @@ const DICTIONARY: Record<Lang, Translations> = {
       submit: "إرسال الطلب",
       successTitle: "وصلتنا رسالتك بنجاح",
       successBody: (name, type, email) =>
-        `أهلاً ${name || "بك"}، استلمنا طلبك بخصوص (${type}) وسنتواصل معك على ${email} خلال يومين عمل كحد أقصى.`,
+        `أهلاً ${name || "بك"}، استلمنا طلبك بخصوص (${type}) وسنتواصل معك على ${email} خلال يوم عمل واحد.`,
       sendAnother: "إرسال طلب جديد",
       direct: "تواصل مباشر",
-      responseLabel: "مدة الرد: خلال 1–2 يوم عمل",
+      responseLabel: "مدة الرد: خلال يوم عمل واحد",
       locations: "التواجد",
       locationList: ["القاهرة", "عن بُعد"],
       availability: "متاحون لاستقبال مشاريع وشراكات جديدة",

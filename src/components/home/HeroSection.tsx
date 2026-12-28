@@ -63,7 +63,8 @@ export function HeroSection() {
             src="/images/scarab-3d-blue.jpg"
             alt=""
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(max-width: 640px) 520px, (max-width: 1024px) 760px, 980px"
             className="object-contain opacity-55 mix-blend-screen"
           />
