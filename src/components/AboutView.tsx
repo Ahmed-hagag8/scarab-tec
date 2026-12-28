@@ -12,13 +12,8 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
   Briefcase,
   Building,
-  Building2,
-  CheckCircle2,
-  Cloud,
-  Code2,
   Compass,
   Cpu,
   Factory,
@@ -27,10 +22,8 @@ import {
   Layers,
   Rocket,
   ShoppingBag,
-  Smartphone,
   Target,
   Truck,
-  Users,
 } from "lucide-react";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PageHero } from "@/components/PageHero";
@@ -38,15 +31,6 @@ import { CodeFieldCanvas } from "@/components/CodeFieldCanvas";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ABOUT_CONTENT } from "@/data/about";
 import { SITE } from "@/data/site";
-
-const SOLUTION_ICONS = [
-  Code2,
-  Building2,
-  Users,
-  Cloud,
-  Smartphone,
-  Bot,
-];
 
 const INDUSTRY_ICONS = [
   HeartPulse,
@@ -235,120 +219,7 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* 4. OUR CORE SOLUTIONS (3x2 Bento Grid) */}
-      <section
-        id="core-solutions"
-        className="scroll-mt-[72px] border-b border-white/[0.08]"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow>{c.coreSolutions.eyebrow}</Eyebrow>
-              <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px] lg:text-[54px]">
-                {c.coreSolutions.title}
-              </h2>
-            </div>
-            <p className="max-w-[360px] text-[15px] leading-[1.6] text-white/60 md:text-end">
-              {c.coreSolutions.subtitle}
-            </p>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {c.coreSolutions.items.map((item, idx) => {
-              const Icon = SOLUTION_ICONS[idx % SOLUTION_ICONS.length];
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: (idx % 3) * 0.06,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="group relative flex min-h-[225px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0a0f18]/80 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:bg-[#0b1320]/90"
-                >
-                  <div
-                    className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00c2ff]/75 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-
-                  <div className="flex items-start justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff] transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span
-                      className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] font-medium tracking-[0.2em] text-[#00c2ff]"
-                      dir="ltr"
-                    >
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div className="mt-9">
-                    <h3 className="text-[21px] font-semibold leading-[1.2] tracking-[-0.015em] text-white sm:text-[23px]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-[1.6] text-white/60 transition-colors group-hover:text-white/80">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. WHY CHOOSE SCARAB TEC (Open Hairline Feature Matrix) */}
-      <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
-          <Eyebrow>{c.whyChoose.eyebrow}</Eyebrow>
-          <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]">
-            {c.whyChoose.title}
-          </h2>
-
-          <div className="mt-14 grid grid-cols-1 gap-x-14 md:grid-cols-2">
-            {c.whyChoose.items.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 0.5,
-                  delay: (idx % 2) * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group relative border-t border-white/[0.08] py-8"
-              >
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ duration: 0.8, delay: 0.08 + idx * 0.04 }}
-                  className="pointer-events-none absolute top-[-1px] start-0 h-[1px] w-full origin-left bg-gradient-to-r from-[#00c2ff]/60 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-100 rtl:origin-right rtl:bg-gradient-to-l"
-                  aria-hidden="true"
-                />
-                <div className="flex items-start gap-4">
-                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#00c2ff]" />
-                  <div>
-                    <h3 className="text-[20px] font-semibold tracking-[-0.01em] text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-white/62">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. OUR DEVELOPMENT PROCESS (Scroll-Linked 6-Step Timeline) */}
+      {/* 4. OUR DEVELOPMENT PROCESS (Scroll-Linked 6-Step Timeline) */}
       <section className="border-b border-white/[0.08]">
         <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32">
           <div className="max-w-[720px]">

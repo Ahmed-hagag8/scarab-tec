@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpRight,
+  Check,
   ChevronDown,
   Clock,
+  Copy,
   Globe2,
   Mail,
   MapPin,
@@ -14,15 +17,60 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { ContactForm } from "@/components/ContactForm";
-import { WhyChooseSection } from "@/components/home/WhyChooseSection";
-import { FinalCta } from "@/components/home/FinalCta";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE } from "@/data/site";
+
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 
 export function ContactView() {
   const { lang } = useLanguage();
   const isAr = lang === "ar";
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const contactCards = [
     {
@@ -35,8 +83,9 @@ export function ContactView() {
     {
       icon: Phone,
       label: isAr ? "الهاتف / واتساب" : "Phone / WhatsApp",
-      value: "+20 100 000 0000",
-      href: "tel:+201000000000",
+      value: SITE.phone,
+      href: SITE.whatsappHref,
+      external: true,
       ltr: true,
     },
     {
@@ -57,35 +106,35 @@ export function ContactView() {
     ? [
         {
           city: "القاهرة، مصر",
-          role: "المقر الرئيسي والهندسة",
-          detail: "نعمل عن قرب مع الشركات في مصر والشرق الأوسط.",
+          role: "المقر الرئيسي",
+          detail: "مقرنا الرئيسي في القاهرة، ونخدم الشركات في مصر والشرق الأوسط.",
         },
         {
-          city: "لندن، المملكة المتحدة",
-          role: "مركز الشراكات",
-          detail: "تنسيق مرن للمشاريع الأوروبية والدولية.",
+          city: "رقمي 100%",
+          role: "شركة ناشئة تعمل عن بُعد",
+          detail: "فريق هندسي مرن وسريع يعمل عبر الإنترنت بالكامل دون قيود المكاتب التقليدية.",
         },
         {
           city: "عالمياً",
-          role: "تنفيذ عن بُعد",
-          detail: "فرق متزامنة تغطي مختلف المناطق الزمنية بكفاءة.",
+          role: "تنفيذ مرن عن بُعد",
+          detail: "تسليم منظم بمراحل واضحة وتنسيق يناسب منطقتك الزمنية أينما كنت.",
         },
       ]
     : [
         {
           city: "Cairo, Egypt",
-          role: "Headquarters & Engineering",
-          detail: "Working closely with businesses across Egypt and the MENA region.",
+          role: "Headquarters",
+          detail: "Headquartered in Cairo, working closely with businesses across Egypt and MENA.",
         },
         {
-          city: "London, UK",
-          role: "Partner Hub",
-          detail: "Seamless collaboration for European and international clients.",
+          city: "100% Online",
+          role: "Remote-First Startup",
+          detail: "A lean, fast-moving engineering team operating digitally with zero office overhead.",
         },
         {
           city: "Worldwide",
-          role: "Remote Delivery",
-          detail: "Distributed engineering aligned with your preferred time zone.",
+          role: "Flexible Global Delivery",
+          detail: "Structured milestones and async updates aligned with your preferred time zone.",
         },
       ];
 
@@ -211,6 +260,8 @@ export function ContactView() {
                   {card.href ? (
                     <a
                       href={card.href}
+                      target={card.external ? "_blank" : undefined}
+                      rel={card.external ? "noopener noreferrer" : undefined}
                       className="group relative block h-full overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/80 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/45"
                     >
                       <div
@@ -227,6 +278,96 @@ export function ContactView() {
                 </motion.div>
               );
             })}
+          </div>
+
+          {/* Modern Social & Quick Copy Strip */}
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <a
+              href={SITE.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff] transition-transform duration-300 group-hover:scale-105">
+                  <InstagramIcon />
+                </div>
+                <div dir="ltr">
+                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">
+                    Instagram
+                  </div>
+                  <div className="mt-0.5 text-[15px] font-semibold text-white">
+                    @scarab_tec1
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="relative z-10 h-4 w-4 text-white/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3ce7ff]" />
+            </a>
+
+            <a
+              href={SITE.socials.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff] transition-transform duration-300 group-hover:scale-105">
+                  <FacebookIcon />
+                </div>
+                <div dir="ltr">
+                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">
+                    Facebook
+                  </div>
+                  <div className="mt-0.5 text-[15px] font-semibold text-white">
+                    Scarab Tec
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="relative z-10 h-4 w-4 text-white/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3ce7ff]" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 text-start backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff]">
+                  {copied ? (
+                    <Check className="h-5 w-5" />
+                  ) : (
+                    <Copy className="h-5 w-5" />
+                  )}
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase rtl:tracking-normal">
+                    {isAr ? "نسخ سريع" : "Quick Copy"}
+                  </div>
+                  <div className="mt-0.5 text-[15px] font-semibold text-white" dir="ltr">
+                    {copied
+                      ? isAr
+                        ? "تم نسخ البريد!"
+                        : "Email copied!"
+                      : SITE.email}
+                  </div>
+                </div>
+              </div>
+              <span className="relative z-10 rounded-full border border-[#00c2ff]/30 bg-[#00c2ff]/[0.08] px-3 py-1 text-[11px] font-semibold text-[#3ce7ff]">
+                {copied ? (isAr ? "تم" : "Done") : isAr ? "نسخ" : "Copy"}
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -265,19 +406,16 @@ export function ContactView() {
         </div>
       </section>
 
-      {/* 4. WHY WORK WITH US */}
-      <WhyChooseSection />
-
-      {/* 5. LOCATION / GLOBAL PRESENCE */}
+      {/* 4. HEADQUARTERS & ONLINE PRESENCE */}
       <section className="border-t border-white/[0.08]">
         <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-28">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <Eyebrow>
-                {isAr ? "الحضور العالمي" : "LOCATION & GLOBAL PRESENCE"}
+                {isAr ? "المقر والعمل عن بُعد" : "HEADQUARTERS & ONLINE PRESENCE"}
               </Eyebrow>
               <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]">
-                {isAr ? "نخدم عملاءنا حول العالم" : "Built locally, delivered globally"}
+                {isAr ? "مقرنا القاهرة، ونخدم عملاءنا حول العالم" : "Based in Cairo, delivering online worldwide"}
               </h2>
             </div>
             <Globe2 className="hidden h-10 w-10 text-[#00c2ff]/60 md:block" aria-hidden="true" />
@@ -315,7 +453,7 @@ export function ContactView() {
         </div>
       </section>
 
-      {/* 6. FREQUENTLY ASKED QUESTIONS */}
+      {/* 5. FREQUENTLY ASKED QUESTIONS */}
       <section className="border-t border-white/[0.08]">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-24 md:px-10 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -369,9 +507,6 @@ export function ContactView() {
           </div>
         </div>
       </section>
-
-      {/* 7. FINAL CTA (+ 8. Footer from layout.tsx) */}
-      <FinalCta />
     </div>
   );
 }

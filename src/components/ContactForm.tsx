@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { SITE } from "@/data/site";
 
 export function ContactForm() {
   const { lang } = useLanguage();
@@ -83,6 +84,26 @@ export function ContactForm() {
   if (submitted) {
     const selectedServiceLabel =
       services.find((s) => s.value === service)?.label ?? service;
+    const summaryText = [
+      `New Project Inquiry — Scarab Tec`,
+      `Name: ${fullName}`,
+      `Email: ${email}`,
+      company ? `Company: ${company}` : null,
+      phone ? `Phone: ${phone}` : null,
+      `Service: ${selectedServiceLabel}`,
+      `Budget: ${budget}`,
+      `Timeline: ${timeline}`,
+      details ? `Details: ${details}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const whatsappUrl = `${SITE.whatsappHref}?text=${encodeURIComponent(
+      summaryText
+    )}`;
+    const mailtoUrl = `mailto:${SITE.email}?subject=${encodeURIComponent(
+      `Project Inquiry: ${selectedServiceLabel} — ${fullName}`
+    )}&body=${encodeURIComponent(summaryText)}`;
 
     return (
       <motion.div
@@ -95,12 +116,12 @@ export function ContactForm() {
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-6 text-[28px] font-semibold tracking-[-0.015em] text-white">
-          {isAr ? "تم استلام استفسار مشروعك بنجاح" : "Project inquiry received"}
+          {isAr ? "ملخص استفسارك جاهز للإرسال" : "Your project brief is ready"}
         </h3>
         <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-white/75">
           {isAr
-            ? `شكراً لتواصلك معنا يا ${fullName}. لقد سجلنا طلبك بخصوص "${selectedServiceLabel}" وسيتواصل معك فريق Scarab Tec عبر ${email} خلال 1 إلى 2 يوم عمل.`
-            : `Thank you, ${fullName}. We’ve logged your inquiry for "${selectedServiceLabel}" and our team will reach out to ${email} within 1–2 business days with clear next steps.`}
+            ? `شكراً يا ${fullName}. أرسل تفاصيل طلبك مباشرة إلى فريق Scarab Tec عبر واتساب أو البريد الإلكتروني وسنرد عليك خلال 1 إلى 2 يوم عمل.`
+            : `Thank you, ${fullName}. Send your prepared brief directly to Scarab Tec via WhatsApp or Email for the fastest response.`}
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 text-[13px] text-white/65 sm:grid-cols-3">
@@ -122,20 +143,37 @@ export function ContactForm() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setFullName("");
-            setEmail("");
-            setCompany("");
-            setPhone("");
-            setDetails("");
-          }}
-          className="pill-btn mt-8 cursor-pointer"
-        >
-          {isAr ? "إرسال استفسار آخر" : "Send another inquiry"}
-        </button>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-btn !border-[#3ce7ff]/60 !bg-[#00c2ff]/20"
+          >
+            <MessageCircle className="h-4 w-4 text-[#3ce7ff]" />
+            <span>{isAr ? "إرسال عبر واتساب" : "Send via WhatsApp"}</span>
+          </a>
+
+          <a href={mailtoUrl} className="pill-btn">
+            <Mail className="h-4 w-4 text-[#3ce7ff]" />
+            <span>{isAr ? "إرسال عبر البريد" : "Send via Email"}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setFullName("");
+              setEmail("");
+              setCompany("");
+              setPhone("");
+              setDetails("");
+            }}
+            className="cursor-pointer px-4 py-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white"
+          >
+            {isAr ? "تعديل البيانات" : "Edit brief"}
+          </button>
+        </div>
       </motion.div>
     );
   }
