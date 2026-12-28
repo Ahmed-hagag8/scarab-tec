@@ -179,9 +179,9 @@ export const PROJECTS: Project[] = [
         captionAr: "لوحة المؤشرات والتحليلات — الإيرادات والتحصيل والزيارات ونتائج العروض",
       },
       {
-        src: "/images/projects/view-tech-admin.png",
-        caption: "Admin Panel — role-based user management, verification & trash restore",
-        captionAr: "لوحة الإدارة — إدارة المستخدمين والصلاحيات والتفعيل وسلة المحذوفات",
+        src: "/images/projects/view-tech-sales.png",
+        caption: "Guided Create Sale & live payment summary — pricing, installments & collections",
+        captionAr: "شاشة تسجيل المبيعات وملخص الدفع المباشر — التسعير والتقسيط والتحصيل",
       },
     ],
     overview:

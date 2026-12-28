@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE } from "@/data/site";
 
 function cleanInput(value: string, maxLen: number): string {
-  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, maxLen);
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+    .trim()
+    .slice(0, maxLen);
 }
 
 export function ContactForm() {
@@ -20,6 +23,8 @@ export function ContactForm() {
   }, []);
 
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -69,31 +74,65 @@ export function ContactForm() {
         { value: "Just Exploring", label: "Just Exploring" },
       ];
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Anti-bot honeypot & instant-post timing check
+    setErrorMsg(null);
+
     if (honeypot.trim().length > 0) return;
     if (Date.now() - mountedAtRef.current < 1200) return;
-    setSubmitted(true);
+
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: cleanInput(fullName, 100),
+          email: cleanInput(email, 160),
+          company: cleanInput(company, 120),
+          phone: cleanInput(phone, 40),
+          service,
+          timeline,
+          details: cleanInput(details, 2000),
+          website_url: honeypot,
+        }),
+      });
+
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(
+          data.error ||
+            (isAr
+              ? "تعذر إرسال الرسالة الآن. يمكنك التواصل معنا عبر واتساب مباشرة."
+              : "Could not send your message right now. Please try WhatsApp instead.")
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        isAr
+          ? "حدث خطأ في الاتصال. حاول مرة أخرى أو راسلنا عبر واتساب."
+          : "Network error. Please try again or reach us directly on WhatsApp."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   if (submitted) {
-    const safeName = cleanInput(fullName, 100);
-    const safeEmail = cleanInput(email, 160);
-    const safeCompany = cleanInput(company, 120);
-    const safePhone = cleanInput(phone, 40);
-    const safeDetails = cleanInput(details, 2000);
     const selectedServiceLabel =
       services.find((s) => s.value === service)?.label ?? service;
     const summaryText = [
       `New Project Inquiry — Scarab Tec`,
-      `Name: ${safeName}`,
-      `Email: ${safeEmail}`,
-      safeCompany ? `Company: ${safeCompany}` : null,
-      safePhone ? `Phone: ${safePhone}` : null,
+      `Name: ${cleanInput(fullName, 100)}`,
+      `Email: ${cleanInput(email, 160)}`,
+      company ? `Company: ${cleanInput(company, 120)}` : null,
+      `Phone: ${cleanInput(phone, 40)}`,
       `Service: ${selectedServiceLabel}`,
       `Timeline: ${timeline}`,
-      safeDetails ? `Details: ${safeDetails}` : null,
+      `Details: ${cleanInput(details, 2000)}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -101,9 +140,6 @@ export function ContactForm() {
     const whatsappUrl = `${SITE.whatsappHref}?text=${encodeURIComponent(
       summaryText
     )}`;
-    const mailtoUrl = `mailto:${SITE.email}?subject=${encodeURIComponent(
-      `Project Inquiry: ${selectedServiceLabel} — ${safeName}`
-    )}&body=${encodeURIComponent(summaryText)}`;
 
     return (
       <motion.div
@@ -116,23 +152,28 @@ export function ContactForm() {
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-6 text-[28px] font-semibold tracking-[-0.015em] text-white">
-          {isAr ? "تفاصيل مشروعك جاهزة للإرسال" : "Your project brief is ready"}
+          {isAr ? "تم إرسال رسالتك بنجاح" : "Message sent successfully"}
         </h3>
         <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-white/75">
           {isAr
-            ? `أهلاً ${fullName}، جهّزنا ملخص طلبك. اضغط بالأسفل لإرساله مباشرة لفريق Scarab Tec على واتساب أو البريد الإلكتروني وسنرد عليك في أسرع وقت.`
-            : `Thank you, ${fullName}. Send your prepared brief directly to Scarab Tec via WhatsApp or Email for the fastest response.`}
+            ? `شكراً يا ${fullName}، وصلت تفاصيل مشروعك إلى بريد فريق Scarab Tec مباشرة وسنرد عليك خلال يوم أو يومين عمل.`
+            : `Thank you, ${fullName}. Your inquiry was delivered directly to our team and we will get back to you within 1–2 business days.`}
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 text-[13px] text-white/65 sm:grid-cols-2">
           <div>
             <div className="text-white/40">{isAr ? "الخدمة" : "Service"}</div>
-            <div className="mt-1 font-medium text-white">{selectedServiceLabel}</div>
+            <div className="mt-1 font-medium text-white">
+              {selectedServiceLabel}
+            </div>
           </div>
           <div>
-            <div className="text-white/40">{isAr ? "موعد التسليم المتوقع " : "Project Delivery Timeline"}</div>
+            <div className="text-white/40">
+              {isAr ? "الجدول الزمني" : "Timeline"}
+            </div>
             <div className="mt-1 font-medium text-white">
-              {timelines.find((item) => item.value === timeline)?.label ?? timeline}
+              {timelines.find((item) => item.value === timeline)?.label ??
+                timeline}
             </div>
           </div>
         </div>
@@ -145,12 +186,7 @@ export function ContactForm() {
             className="pill-btn !border-[#3ce7ff]/60 !bg-[#00c2ff]/20"
           >
             <MessageCircle className="h-4 w-4 text-[#3ce7ff]" />
-            <span>{isAr ? "إرسال عبر واتساب" : "Send via WhatsApp"}</span>
-          </a>
-
-          <a href={mailtoUrl} className="pill-btn">
-            <Mail className="h-4 w-4 text-[#3ce7ff]" />
-            <span>{isAr ? "إرسال عبر البريد" : "Send via Email"}</span>
+            <span>{isAr ? "إرسال عبر واتساب أيضاً" : "Also send on WhatsApp"}</span>
           </a>
 
           <button
@@ -165,7 +201,7 @@ export function ContactForm() {
             }}
             className="cursor-pointer px-4 py-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white"
           >
-            {isAr ? "تعديل البيانات" : "Edit brief"}
+            {isAr ? "إرسال طلب آخر" : "Send another inquiry"}
           </button>
         </div>
       </motion.div>
@@ -180,7 +216,7 @@ export function ContactForm() {
     "w-full rounded-[14px] border border-white/[0.12] bg-[#0a0f18] px-4 py-3.5 text-[15px] text-white outline-none transition-colors focus:border-[#00c2ff]";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Anti-spam honeypot trap */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="website_url">Website</label>
@@ -296,7 +332,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label htmlFor="projectTimeline" className={labelClass}>
-            {isAr ? "موعد التسليم المتوقع " : "Project Delivery Timeline "}
+            {isAr ? "موعد البدء المتوقع " : "Project Timeline "}
             <span className="text-white/30">
               {isAr ? "(اختياري)" : "(optional)"}
             </span>
@@ -316,7 +352,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Row 5: Project Details */}
+      {/* Row 4: Project Details */}
       <div className="space-y-2">
         <label htmlFor="projectDetails" className={labelClass}>
           {isAr ? "تفاصيل المشروع *" : "Project Details *"}
@@ -337,9 +373,31 @@ export function ContactForm() {
         />
       </div>
 
-      <button type="submit" className="pill-btn group w-full cursor-pointer sm:w-auto">
-        <span>{isAr ? "متابعة وإرسال الطلب" : "Send Project Inquiry"}</span>
-        <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
+      {errorMsg && (
+        <div
+          role="alert"
+          className="rounded-[14px] border border-red-400/35 bg-red-500/10 px-4 py-3 text-[13.5px] text-red-200"
+        >
+          {errorMsg}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={sending}
+        className="pill-btn group cursor-pointer disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        {sending ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin text-[#3ce7ff]" />
+            <span>{isAr ? "جارٍ الإرسال..." : "Sending..."}</span>
+          </>
+        ) : (
+          <>
+            <span>{isAr ? "إرسال استفسار المشروع" : "Send Project Inquiry"}</span>
+            <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
+          </>
+        )}
       </button>
     </form>
   );
