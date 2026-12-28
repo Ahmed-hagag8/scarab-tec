@@ -94,10 +94,10 @@ export function SolutionsSection() {
 
         <div className="mt-10 flex justify-end">
           <Link
-            href="/about#core-solutions"
+            href="/work"
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#00c2ff] transition-colors hover:text-[#3ce7ff]"
           >
-            <span>{lang === "ar" ? "تعرّف أكثر على قدراتنا" : "View full capabilities"}</span>
+            <span>{lang === "ar" ? "شاهد مشاريعنا المنفّذة" : "Explore our delivered work"}</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
