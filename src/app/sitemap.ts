@@ -1,0 +1,62 @@
+import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/data/projects";
+import { SITE } from "@/data/site";
+import { LOCALES, localePath } from "@/lib/i18n";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = "2026-12-28";
+
+  const staticPaths: {
+    path: string;
+    changeFrequency: "weekly" | "monthly";
+    priority: number;
+  }[] = [
+    { path: "/", changeFrequency: "weekly", priority: 1 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/work", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/contact", changeFrequency: "monthly", priority: 0.85 },
+  ];
+
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const item of staticPaths) {
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE.url}${localePath(locale, item.path)}`,
+        lastModified,
+        changeFrequency: item.changeFrequency,
+        priority: item.priority,
+        alternates: {
+          languages: {
+            en: `${SITE.url}${localePath("en", item.path)}`,
+            ar: `${SITE.url}${localePath("ar", item.path)}`,
+          },
+        },
+      });
+    }
+  }
+
+  for (const project of PROJECTS) {
+    const path = `/work/${project.slug}`;
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE.url}${localePath(locale, path)}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        images: [
+          `${SITE.url}${project.image}`,
+          ...project.gallery.map((g) => `${SITE.url}${g.src}`),
+        ],
+        alternates: {
+          languages: {
+            en: `${SITE.url}${localePath("en", path)}`,
+            ar: `${SITE.url}${localePath("ar", path)}`,
+          },
+        },
+      });
+    }
+  }
+
+  return entries;
+}

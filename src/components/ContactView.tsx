@@ -189,15 +189,6 @@ export function ContactView() {
       {/* 1. HERO – LET'S TALK */}
       <PageHero
         eyebrow={isAr ? "تواصل معنا" : "LET'S TALK"}
-        topRight={
-          <a
-            href={`mailto:${SITE.email}`}
-            className="transition-colors hover:text-[#00c2ff]"
-            dir="ltr"
-          >
-            {SITE.email}
-          </a>
-        }
         title={
           isAr ? (
             <>
@@ -213,7 +204,7 @@ export function ContactView() {
         }
         description={
           isAr
-            ? "احكِ لنا عن مشروعك أو النظام الذي تحتاجه شركتك — يراجع فريقنا طلبك ويرد عليك خلال يوم أو يومين عمل بخطوات واضحة."
+            ? "اشرح لنا عن مشروعك أو النظام الذي تحتاجه شركتك — يراجع فريقنا طلبك ويرد عليك خلال يوم أو يومين عمل بخطوات واضحة."
             : "Tell us about your project, technical challenge, or partnership goal. Our engineering team responds within 1–2 business days."
         }
       />
@@ -236,11 +227,14 @@ export function ContactView() {
                   <div className="mt-6 text-[12px] font-medium tracking-[0.12em] text-white/45 rtl:tracking-normal">
                     {card.label}
                   </div>
-                  <div
-                    className="mt-1.5 break-all text-[15px] font-semibold text-white sm:text-[16px]"
-                    dir={card.ltr ? "ltr" : undefined}
-                  >
-                    {card.value}
+                  <div className="mt-1.5 break-all text-[15px] font-semibold text-white sm:text-[16px]">
+                    {card.ltr ? (
+                      <span dir="ltr" className="inline-block">
+                        {card.value}
+                      </span>
+                    ) : (
+                      card.value
+                    )}
                   </div>
                 </>
               );
@@ -296,12 +290,14 @@ export function ContactView() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff] transition-transform duration-300 group-hover:scale-105">
                   <InstagramIcon />
                 </div>
-                <div dir="ltr">
-                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">
+                <div className="text-start">
+                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase rtl:tracking-normal">
                     Instagram
                   </div>
                   <div className="mt-0.5 text-[15px] font-semibold text-white">
-                    @scarab_tec1
+                    <span dir="ltr" className="inline-block">
+                      @scarab_tec1
+                    </span>
                   </div>
                 </div>
               </div>
@@ -322,12 +318,14 @@ export function ContactView() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff] transition-transform duration-300 group-hover:scale-105">
                   <FacebookIcon />
                 </div>
-                <div dir="ltr">
-                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">
+                <div className="text-start">
+                  <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase rtl:tracking-normal">
                     Facebook
                   </div>
                   <div className="mt-0.5 text-[15px] font-semibold text-white">
-                    Scarab Tec
+                    <span dir="ltr" className="inline-block">
+                      Scarab Tec
+                    </span>
                   </div>
                 </div>
               </div>
@@ -355,12 +353,18 @@ export function ContactView() {
                   <div className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase rtl:tracking-normal">
                     {isAr ? "نسخ سريع" : "Quick Copy"}
                   </div>
-                  <div className="mt-0.5 truncate text-[14px] font-semibold text-white sm:text-[15px]" dir="ltr">
-                    {copied
-                      ? isAr
-                        ? "تم نسخ البريد!"
-                        : "Email copied!"
-                      : SITE.email}
+                  <div className="mt-0.5 truncate text-[14px] font-semibold text-white sm:text-[15px]">
+                    {copied ? (
+                      isAr ? (
+                        "تم نسخ البريد!"
+                      ) : (
+                        "Email copied!"
+                      )
+                    ) : (
+                      <span dir="ltr" className="inline-block">
+                        {SITE.email}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -381,12 +385,12 @@ export function ContactView() {
                 {isAr ? "ابدأ مشروعك" : "PROJECT INQUIRY FORM"}
               </Eyebrow>
               <h2 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[42px]">
-                {isAr ? "احكِ لنا عن مشروعك" : "Tell us about your project"}
+                {isAr ? "اشرح لنا عن مشروعك" : "Tell us about your project"}
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-white/62">
                 {isAr
-                  ? "تحديد الميزانية والوقت المتوقع اختياري، لكنه يساعدنا نجهز لك تصور وعرض أنسب لاحتياجك."
-                  : "Budget and timeline are optional — sharing them helps us prepare a sharper technical proposal."}
+                  ? "تحديد موعد البدء المتوقع اختياري، لكنه يساعدنا نجهز لك تصور وعرض أنسب لاحتياجك."
+                  : "Sharing your expected timeline is optional, but it helps us prepare a sharper proposal."}
               </p>
 
               <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-[#00c2ff]/25 bg-[#00c2ff]/[0.06] px-4 py-2 text-[13px] text-white/80">

@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function HeroSection() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 60, damping: 20 });
@@ -117,30 +117,12 @@ export function HeroSection() {
           transition={{ duration: 0.85, delay: 0.56, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10"
         >
-          <Link href="/contact" className="pill-btn group">
+          <Link href={href("/contact")} className="pill-btn group">
             <span>{t.hero.primaryCta}</span>
             <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
           </Link>
         </motion.div>
       </div>
-
-      {/* Bottom scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.9 }}
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 sm:bottom-8 sm:flex"
-        aria-hidden="true"
-      >
-        <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/45">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ scaleY: [0.4, 1, 0.4], opacity: [0.35, 0.9, 0.35] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="h-10 w-px origin-top bg-gradient-to-b from-[#00c2ff] to-transparent"
-        />
-      </motion.div>
     </section>
   );
 }

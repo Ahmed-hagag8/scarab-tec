@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import Lenis from "lenis";
@@ -10,11 +11,18 @@ import {
   ArrowUpRight,
   Cpu,
 } from "lucide-react";
-import { ScarabPlanetCanvas } from "@/components/ScarabPlanetCanvas";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PROJECTS, type Project } from "@/data/projects";
 import { SITE } from "@/data/site";
 import "@/app/work/portfolio-ascend.css";
+
+const ScarabPlanetCanvas = dynamic(
+  () =>
+    import("@/components/ScarabPlanetCanvas").then(
+      (mod) => mod.ScarabPlanetCanvas
+    ),
+  { ssr: false }
+);
 
 type CategoryId = "all" | "web" | "enterprise";
 
@@ -46,7 +54,7 @@ function ArrowIcon() {
 }
 
 export function PortfolioView() {
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const isAr = lang === "ar";
   const [activeCat, setActiveCat] = useState<CategoryId>("all");
 
@@ -135,7 +143,7 @@ export function PortfolioView() {
             {t.workPage.description}
           </p>
           <div className="asc-hero-actions" data-reveal="" style={rdStyle(300)}>
-            <Link href="/contact" className="asc-btn asc-btn-primary">
+            <Link href={href("/contact")} className="asc-btn asc-btn-primary">
               <span>{t.workPage.cta}</span>
               <ArrowIcon />
             </Link>
@@ -152,7 +160,7 @@ export function PortfolioView() {
               {PROJECTS.map((project) => (
                 <Link
                   key={project.slug}
-                  href={`/work/${project.slug}`}
+                  href={href(`/work/${project.slug}`)}
                   className="asc-logo"
                 >
                   {project.title}
@@ -273,11 +281,10 @@ export function PortfolioView() {
                       <span>{project.client}</span>
                       <span>{project.year}</span>
                     </div>
-                    <h3
-                      className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-white"
-                      dir="ltr"
-                    >
-                      {project.title}
+                    <h3 className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-white">
+                      <span dir="ltr" className="inline-block">
+                        {project.title}
+                      </span>
                     </h3>
                   </div>
                 </a>
@@ -316,7 +323,7 @@ export function PortfolioView() {
                 {/* Visual column */}
                 <div className={`lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}>
                   <Link
-                    href={`/work/${project.slug}`}
+                    href={href(`/work/${project.slug}`)}
                     className={`group relative block aspect-[16/10] overflow-hidden rounded-[18px] border border-[rgba(150,175,230,0.18)] ${
                       project.lightLogoBg ? "bg-white/95" : "bg-[#04060f]/80"
                     }`}
@@ -346,11 +353,10 @@ export function PortfolioView() {
                     </span>
                   </div>
 
-                  <h3
-                    className="mt-4 text-[30px] font-extrabold tracking-[-0.02em] text-white sm:text-[38px]"
-                    dir="ltr"
-                  >
-                    {project.title}
+                  <h3 className="mt-4 text-[30px] font-extrabold tracking-[-0.02em] text-white sm:text-[38px]">
+                    <span dir="ltr" className="inline-block">
+                      {project.title}
+                    </span>
                   </h3>
 
                   <p className="mt-4 text-[16px] leading-[1.68] text-white/68">
@@ -374,7 +380,7 @@ export function PortfolioView() {
 
                   <div className="mt-8 flex flex-wrap items-center gap-4">
                     <Link
-                      href={`/work/${project.slug}`}
+                      href={href(`/work/${project.slug}`)}
                       className="asc-btn asc-btn-primary"
                     >
                       <span>
@@ -422,11 +428,10 @@ export function PortfolioView() {
             >
               <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-5">
                 <div>
-                  <h3
-                    className="!mb-0 text-[22px] font-bold text-white"
-                    dir="ltr"
-                  >
-                    {project.title}
+                  <h3 className="!mb-0 text-[22px] font-bold text-white">
+                    <span dir="ltr" className="inline-block">
+                      {project.title}
+                    </span>
                   </h3>
                   <p className="mt-1 text-[13px] text-white/50">
                     {isAr ? project.disciplineAr : project.discipline}
@@ -437,13 +442,11 @@ export function PortfolioView() {
                 </div>
               </div>
 
-              <div
-                className="relative z-10 mt-6 flex flex-wrap gap-2"
-                dir="ltr"
-              >
+              <div className="relative z-10 mt-6 flex flex-wrap gap-2">
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
+                    dir="ltr"
                     className="rounded-full border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] px-3 py-1.5 text-[12px] font-medium text-white/90"
                   >
                     {tech}
@@ -453,7 +456,7 @@ export function PortfolioView() {
 
               <div className="relative z-10 mt-auto pt-8">
                 <Link
-                  href={`/work/${project.slug}`}
+                  href={href(`/work/${project.slug}`)}
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#00c2ff] transition-colors hover:text-[#3ce7ff]"
                 >
                   <span>{isAr ? "استعراض المشروع" : "Explore project"}</span>
@@ -481,11 +484,11 @@ export function PortfolioView() {
             {t.finalCta.description}
           </p>
           <div className="asc-hero-actions" data-reveal="" style={rdStyle(300)}>
-            <Link href="/contact" className="asc-btn asc-btn-primary">
+            <Link href={href("/contact")} className="asc-btn asc-btn-primary">
               <span>{t.finalCta.primaryCta}</span>
               <ArrowIcon />
             </Link>
-            <Link href="/work" className="asc-btn asc-btn-outline">
+            <Link href={href("/work")} className="asc-btn asc-btn-outline">
               {t.finalCta.secondaryCta}
             </Link>
           </div>

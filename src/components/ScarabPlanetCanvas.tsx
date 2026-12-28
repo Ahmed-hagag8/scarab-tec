@@ -1157,7 +1157,8 @@ export function ScarabPlanetCanvas() {
         1
       );
       canvas.style.opacity = targetOpacity.toFixed(3);
-      canvas.style.visibility = targetOpacity <= 0.005 ? "hidden" : "visible";
+      const isCanvasHidden = targetOpacity <= 0.005;
+      canvas.style.visibility = isCanvasHidden ? "hidden" : "visible";
 
       spinPhase += dt * CONFIG.spin;
       planetGroup.rotation.y =
@@ -1167,21 +1168,35 @@ export function ScarabPlanetCanvas() {
         c.mesh.rotation.y += dt * c.spin;
       }
 
-      glowMesh.quaternion.copy(camera.quaternion);
-      controls.update();
+      if (!isCanvasHidden) {
+        glowMesh.quaternion.copy(camera.quaternion);
+        controls.update();
 
-      camera.layers.set(LAYERS.TORUS_SCENE);
-      torusComposer.render();
-      camera.layers.set(LAYERS.BLOOM_SCENE);
-      bloomComposer.render();
-      camera.layers.set(LAYERS.ENTIRE_SCENE);
-      finalComposer.render();
+        camera.layers.set(LAYERS.TORUS_SCENE);
+        torusComposer.render();
+        camera.layers.set(LAYERS.BLOOM_SCENE);
+        bloomComposer.render();
+        camera.layers.set(LAYERS.ENTIRE_SCENE);
+        finalComposer.render();
+      }
     };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", onResize);
       controls.dispose();
       scarabGeos.forEach((g) => g.dispose());

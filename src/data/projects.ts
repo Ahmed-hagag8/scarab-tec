@@ -46,14 +46,14 @@ export const PROJECTS: Project[] = [
     lightLogoBg: true,
     gallery: [
       {
-        src: "/images/projects/sigma-safe-hero.jpg",
-        caption: "Fire-fighting diesel pump & industrial control panel",
-        captionAr: "طلمبة إطفاء حريق ديزل مع لوحة التحكم الصناعية",
+        src: "/images/projects/sigma-safe-ui-hero.jpg",
+        caption: "Bilingual Arabic RTL homepage — fire-fighting & alarm systems hero",
+        captionAr: "الصفحة الرئيسية بالعربية — واجهة أنظمة الإطفاء والإنذار",
       },
       {
-        src: "/images/projects/sigma-safe-1.jpg",
-        caption: "General contracting & equipment assembly systems",
-        captionAr: "توريد وتركيب أنظمة المقاولات ومعدات الإطفاء",
+        src: "/images/projects/sigma-safe-ui-services.jpg",
+        caption: "Interactive 8-service catalog — sprinklers, pumps, alarms & safety",
+        captionAr: "دليل الخدمات التفاعلي — الرشاشات والمضخات والإنذار والأمن الصناعي",
       },
     ],
     overview:
@@ -111,14 +111,14 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/sarhan-logo.png",
     gallery: [
       {
-        src: "/images/projects/sarhan-3.jpg",
-        caption: "Flax spools on bobbins & export-ready inventory",
-        captionAr: "بكرات خيوط الكتان المصري الجاهزة للتصدير",
+        src: "/images/projects/sarhan-ui-hero.jpg",
+        caption: "Sarhan Import & Export flagship — dark/light theme & metallic-gold identity",
+        captionAr: "الواجهة الرئيسية لشركة سرحان — هوية ذهبية مع الوضع الليلي والنهاري",
       },
       {
-        src: "/images/projects/sarhan-1.jpg",
-        caption: "Flax export bales prepared for global shipping",
-        captionAr: "بالات الكتان المعبأة والمجهزة للشحن الدولي",
+        src: "/images/projects/sarhan-ui-flax.jpg",
+        caption: "Egyptian Flax Fiber export showcase & inquiry portal",
+        captionAr: "صفحة عرض منتجات الكتان المصري وطلبات التصدير",
       },
     ],
     overview:
@@ -174,16 +174,14 @@ export const PROJECTS: Project[] = [
     lightLogoBg: true,
     gallery: [
       {
-        src: "/images/projects/view-tech-logo-v2.png",
-        caption: "ViewTec Medical Technology primary brand identity",
-        captionAr: "الشعار والهوية الرسمية لشركة ViewTec للأجهزة الطبية",
-        isLogo: true,
+        src: "/images/projects/view-tech-dashboard.png",
+        caption: "Executive Analytics Dashboard — revenue trend, coverage, visits & demo outcomes",
+        captionAr: "لوحة المؤشرات والتحليلات — الإيرادات والتحصيل والزيارات ونتائج العروض",
       },
       {
-        src: "/images/projects/view-tech-mark.png",
-        caption: "ViewTec FieldOps emblem & digital icon system",
-        captionAr: "أيقونة نظام ViewTec FieldOps لإدارة العمليات",
-        isLogo: true,
+        src: "/images/projects/view-tech-admin.png",
+        caption: "Admin Panel — role-based user management, verification & trash restore",
+        captionAr: "لوحة الإدارة — إدارة المستخدمين والصلاحيات والتفعيل وسلة المحذوفات",
       },
     ],
     overview:

@@ -101,22 +101,29 @@ export function CodeFieldCanvas({
       });
     };
 
-    const draw = () => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const drawFrame = (advance: boolean) => {
       ctx.clearRect(0, 0, width, height);
       ctx.textBaseline = "middle";
 
       for (const p of particles) {
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.twinklePhase += p.twinkleSpeed;
+        if (advance) {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.twinklePhase += p.twinkleSpeed;
 
-        if (p.y < -20) {
-          p.y = height + 20;
-          p.x = Math.random() * width;
-          p.text = CODE_TOKENS[Math.floor(Math.random() * CODE_TOKENS.length)];
+          if (p.y < -20) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+            p.text =
+              CODE_TOKENS[Math.floor(Math.random() * CODE_TOKENS.length)];
+          }
+          if (p.x < -40) p.x = width + 40;
+          if (p.x > width + 40) p.x = -40;
         }
-        if (p.x < -40) p.x = width + 40;
-        if (p.x > width + 40) p.x = -40;
 
         const twinkle = 0.65 + 0.35 * Math.sin(p.twinklePhase);
         const a = p.alpha * twinkle;
@@ -125,19 +132,42 @@ export function CodeFieldCanvas({
         ctx.fillStyle = p.isBlue
           ? `rgba(0, 200, 255, ${a.toFixed(3)})`
           : `rgba(220, 240, 255, ${a.toFixed(3)})`;
-        // Snap to integer coordinates for razor-sharp text rendering
         ctx.fillText(p.text, Math.round(p.x), Math.round(p.y));
       }
+    };
 
-      animationId = window.requestAnimationFrame(draw);
+    const loop = () => {
+      drawFrame(true);
+      animationId = window.requestAnimationFrame(loop);
+    };
+
+    const onResize = () => {
+      resize();
+      if (prefersReduced) drawFrame(false);
+    };
+
+    const onVisibilityChange = () => {
+      if (prefersReduced) return;
+      if (document.hidden) {
+        window.cancelAnimationFrame(animationId);
+        animationId = 0;
+      } else if (!animationId) {
+        animationId = window.requestAnimationFrame(loop);
+      }
     };
 
     resize();
-    draw();
+    if (prefersReduced) {
+      drawFrame(false);
+    } else {
+      loop();
+    }
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.cancelAnimationFrame(animationId);
     };
   }, [density]);

@@ -2,43 +2,51 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { switchLocalePath } from "@/lib/i18n";
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { lang, href, t } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, href: "/" },
-    { label: t.nav.about, href: "/about" },
-    { label: t.nav.works, href: "/work" },
-    { label: t.nav.contact, href: "/contact" },
+    { label: t.nav.home, path: "/" },
+    { label: t.nav.about, path: "/about" },
+    { label: t.nav.works, path: "/work" },
+    { label: t.nav.contact, path: "/contact" },
   ];
 
-  const isLinkActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
+  const isLinkActive = (path: string) => {
+    const target = href(path);
+    if (path === "/") return pathname === target || pathname === `${target}/`;
+    return pathname === target || pathname.startsWith(`${target}/`);
+  };
+
+  const handleSwitchLang = (next: "en" | "ar") => {
+    if (next === lang) return;
+    router.push(switchLocalePath(pathname, next));
   };
 
   return (
     <header
       className="fixed top-0 left-0 right-0 z-40 h-[64px] border-b border-white/[0.07]"
       style={{
-        backgroundColor: "rgba(6, 9, 15, 0.76)",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
+        backgroundColor: "rgba(6, 9, 15, 0.42)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-10">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 md:px-10">
         <Link
-          href="/"
+          href={href("/")}
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-85 sm:gap-3"
+          className="inline-flex items-center gap-3 transition-opacity hover:opacity-85"
         >
           <div className="relative h-8 w-8 overflow-hidden">
             <Image
@@ -49,7 +57,10 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="text-[14px] font-semibold tracking-[0.18em] text-white" dir="ltr">
+          <span
+            className="text-[14px] font-semibold tracking-[0.18em] text-white"
+            dir="ltr"
+          >
             SCARAB <span className="text-brand-gradient">TEC</span>
           </span>
         </Link>
@@ -58,15 +69,13 @@ export function Navbar() {
         <div className="hidden items-center gap-8 md:flex">
           <nav className="flex items-center gap-7" aria-label="Main navigation">
             {navLinks.map((link) => {
-              const active = isLinkActive(link.href);
+              const active = isLinkActive(link.path);
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={link.path}
+                  href={href(link.path)}
                   className={`text-[13px] font-medium tracking-[0.06em] transition-colors ${
-                    active
-                      ? "text-[#00c2ff]"
-                      : "text-white/70 hover:text-white"
+                    active ? "text-[#00c2ff]" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -84,7 +93,7 @@ export function Navbar() {
           >
             <button
               type="button"
-              onClick={() => setLang("en")}
+              onClick={() => handleSwitchLang("en")}
               className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] transition-colors ${
                 lang === "en"
                   ? "bg-[#00c2ff]/20 text-[#3ce7ff]"
@@ -96,7 +105,7 @@ export function Navbar() {
             </button>
             <button
               type="button"
-              onClick={() => setLang("ar")}
+              onClick={() => handleSwitchLang("ar")}
               className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] transition-colors ${
                 lang === "ar"
                   ? "bg-[#00c2ff]/20 text-[#3ce7ff]"
@@ -113,7 +122,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            onClick={() => setLang(lang === "en" ? "ar" : "en")}
+            onClick={() => handleSwitchLang(lang === "en" ? "ar" : "en")}
             className="inline-flex h-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-[11px] font-semibold tracking-[0.1em] text-[#3ce7ff]"
             aria-label="Toggle language"
             dir="ltr"
@@ -146,14 +155,16 @@ export function Navbar() {
           >
             <div className="flex flex-col gap-5">
               {navLinks.map((link) => {
-                const active = isLinkActive(link.href);
+                const active = isLinkActive(link.path);
                 return (
                   <Link
-                    key={link.href}
-                    href={link.href}
+                    key={link.path}
+                    href={href(link.path)}
                     onClick={() => setOpen(false)}
                     className={`text-[15px] font-medium transition-colors ${
-                      active ? "text-[#00c2ff]" : "text-white/80 hover:text-white"
+                      active
+                        ? "text-[#00c2ff]"
+                        : "text-white/80 hover:text-white"
                     }`}
                   >
                     {link.label}

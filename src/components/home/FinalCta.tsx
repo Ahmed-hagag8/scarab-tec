@@ -4,12 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { SITE } from "@/data/site";
 import { Eyebrow } from "@/components/Eyebrow";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function FinalCta() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <section className="relative overflow-hidden border-t border-white/[0.08]">
@@ -25,13 +24,6 @@ export function FinalCta() {
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-20 pt-10 md:px-10 md:pb-24 md:pt-14">
         <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-center">
           <Eyebrow>{t.finalCta.eyebrow}</Eyebrow>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="text-[13px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-[#00c2ff]"
-            dir="ltr"
-          >
-            {SITE.email}
-          </a>
         </div>
 
         <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
@@ -57,13 +49,13 @@ export function FinalCta() {
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
-              <Link href="/contact" className="pill-btn group">
+              <Link href={href("/contact")} className="pill-btn group">
                 <span>{t.finalCta.primaryCta}</span>
                 <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
               </Link>
 
               <Link
-                href="/work"
+                href={href("/work")}
                 className="text-[14px] font-medium text-white/60 transition-colors hover:text-white"
               >
                 {t.finalCta.secondaryCta}

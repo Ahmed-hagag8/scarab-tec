@@ -27,7 +27,7 @@
 }
 
 html[dir="rtl"] .ascend-portfolio {
-  --asc-font: "Cairo", "Clash Display", system-ui, -apple-system, sans-serif;
+  --asc-font: var(--font-cairo), "Cairo", "Clash Display", system-ui, -apple-system, sans-serif;
 }
 
 html[dir="rtl"] .asc-eyebrow,

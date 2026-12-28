@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CodeFieldCanvas } from "@/components/CodeFieldCanvas";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
@@ -6,11 +7,31 @@ import { ApproachSection } from "@/components/home/ApproachSection";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { FinalCta } from "@/components/home/FinalCta";
+import { buildAlternates, isLocale, DEFAULT_LOCALE } from "@/lib/i18n";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+  const isAr = locale === "ar";
+
+  return {
+    title: isAr
+      ? "Scarab Tec | نبني حلولاً رقمية ذكية. تدفع أعمالك للأمام."
+      : "Scarab Tec | Engineering Digital Solutions. Empowering Businesses.",
+    description: isAr
+      ? "شركة برمجيات مصرية متخصصة في تطوير الأنظمة المخصصة، ومنصات SaaS، وحلول ERP و CRM، وأتمتة الأعمال بالذكاء الاصطناعي."
+      : "A technology company delivering intelligent software solutions, scalable SaaS platforms, and integrated enterprise systems that help businesses innovate, automate, and grow.",
+    alternates: buildAlternates(locale, "/"),
+  };
+}
 
 export default function HomePage() {
   return (
     <div className="relative">
-      {/* Persistent full-page hero coding background */}
       <div
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         aria-hidden="true"
@@ -25,21 +46,13 @@ export default function HomePage() {
         <CodeFieldCanvas density={72} />
       </div>
 
-      {/* All homepage sections floating above the continuous background */}
       <div className="relative z-10">
-        {/* 1. Hero */}
         <HeroSection />
-        {/* 2. Value Proposition */}
         <ManifestoSection />
-        {/* 3. Our Solutions */}
         <SolutionsSection />
-        {/* The Approach */}
         <ApproachSection />
-        {/* 4. Featured Projects */}
         <SelectedWork />
-        {/* 5. Why Choose Us */}
         <WhyChooseSection />
-        {/* 6. Final CTA (+ Footer from layout.tsx) */}
         <FinalCta />
       </div>
     </div>

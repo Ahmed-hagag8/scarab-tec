@@ -4,7 +4,6 @@ import {
   createContext,
   useContext,
   useEffect,
-  useState,
   type ReactNode,
 } from "react";
 
@@ -594,7 +593,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       titleStart: "جاهز تنقل أعمالك",
       titleAccent: "لمرحلة جديدة؟",
       description:
-        "احكِ لنا عن مشروعك أو النظام الذي تحتاجه شركتك — من المنصات المخصصة إلى أنظمة ERP و CRM وحلول الأتمتة.",
+        "اشرح لنا عن مشروعك أو النظام الذي تحتاجه شركتك — من المنصات المخصصة إلى أنظمة ERP و CRM وحلول الأتمتة.",
       primaryCta: "ابدأ مشروعك",
       secondaryCta: "شاهد أعمالنا",
     },
@@ -652,7 +651,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       projectType: "نوع المشروع",
       message: "تفاصيل المشروع",
       messagePlaceholder:
-        "احكِ لنا باختصار عن فكرة المشروع، والوقت المتوقع، وأهم المميزات المطلوبة.",
+        "اشرح لنا باختصار عن فكرة المشروع، والوقت المتوقع، وأهم المميزات المطلوبة.",
       submit: "إرسال الطلب",
       successTitle: "وصلتنا رسالتك بنجاح",
       successBody: (name, type, email) =>
@@ -692,27 +691,23 @@ interface LanguageContextValue {
   dir: "ltr" | "rtl";
   setLang: (lang: Lang) => void;
   toggleLang: () => void;
+  href: (path: string) => string;
   t: Translations;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+export function LanguageProvider({
+  children,
+  initialLang = "en",
+}: {
+  children: ReactNode;
+  initialLang?: Lang;
+}) {
+  const lang = initialLang;
+  const dir = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("scarab-lang");
-      if (saved === "ar" || saved === "en") {
-        setLangState(saved);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  useEffect(() => {
-    const dir = lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     try {
@@ -720,18 +715,40 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore storage errors
     }
-  }, [lang]);
+  }, [lang, dir]);
 
-  const setLang = (next: Lang) => setLangState(next);
-  const toggleLang = () => setLangState((prev) => (prev === "en" ? "ar" : "en"));
+  const setLang = () => {};
+  const toggleLang = () => {};
+  const href = (path: string) => {
+    if (
+      path.startsWith("http") ||
+      path.startsWith("mailto:") ||
+      path.startsWith("tel:") ||
+      path.startsWith("#")
+    ) {
+      return path;
+    }
+    const clean = path.startsWith("/") ? path : `/${path}`;
+    if (clean === "/") return `/${lang}`;
+    if (
+      clean.startsWith("/en/") ||
+      clean.startsWith("/ar/") ||
+      clean === "/en" ||
+      clean === "/ar"
+    ) {
+      return clean;
+    }
+    return `/${lang}${clean}`;
+  };
 
   return (
     <LanguageContext.Provider
       value={{
         lang,
-        dir: lang === "ar" ? "rtl" : "ltr",
+        dir,
         setLang,
         toggleLang,
+        href,
         t: DICTIONARY[lang],
       }}
     >

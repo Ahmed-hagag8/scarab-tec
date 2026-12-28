@@ -1,22 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE } from "@/data/site";
 
+function cleanInput(value: string, maxLen: number): string {
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, maxLen);
+}
+
 export function ContactForm() {
   const { lang } = useLanguage();
   const isAr = lang === "ar";
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState("Custom Software Development");
-  const [budget, setBudget] = useState("Not Sure Yet");
   const [timeline, setTimeline] = useState("Within 1 Month");
   const [details, setDetails] = useState("");
 
@@ -44,22 +53,6 @@ export function ContactForm() {
         { value: "Other", label: "Other" },
       ];
 
-  const budgets = isAr
-    ? [
-        { value: "Not Sure Yet", label: "لم نحدد بعد" },
-        { value: "50,000 – 150,000 EGP", label: "50,000 – 150,000 ج.م" },
-        { value: "150,000 – 350,000 EGP", label: "150,000 – 350,000 ج.م" },
-        { value: "350,000 – 750,000 EGP", label: "350,000 – 750,000 ج.م" },
-        { value: "750,000+ EGP", label: "أكثر من 750,000 ج.م" },
-      ]
-    : [
-        { value: "Not Sure Yet", label: "Not Sure Yet" },
-        { value: "50,000 – 150,000 EGP", label: "50,000 – 150,000 EGP" },
-        { value: "150,000 – 350,000 EGP", label: "150,000 – 350,000 EGP" },
-        { value: "350,000 – 750,000 EGP", label: "350,000 – 750,000 EGP" },
-        { value: "750,000+ EGP", label: "750,000+ EGP" },
-      ];
-
   const timelines = isAr
     ? [
         { value: "Immediately", label: "في أقرب وقت" },
@@ -78,22 +71,29 @@ export function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Anti-bot honeypot & instant-post timing check
+    if (honeypot.trim().length > 0) return;
+    if (Date.now() - mountedAtRef.current < 1200) return;
     setSubmitted(true);
   };
 
   if (submitted) {
+    const safeName = cleanInput(fullName, 100);
+    const safeEmail = cleanInput(email, 160);
+    const safeCompany = cleanInput(company, 120);
+    const safePhone = cleanInput(phone, 40);
+    const safeDetails = cleanInput(details, 2000);
     const selectedServiceLabel =
       services.find((s) => s.value === service)?.label ?? service;
     const summaryText = [
       `New Project Inquiry — Scarab Tec`,
-      `Name: ${fullName}`,
-      `Email: ${email}`,
-      company ? `Company: ${company}` : null,
-      phone ? `Phone: ${phone}` : null,
+      `Name: ${safeName}`,
+      `Email: ${safeEmail}`,
+      safeCompany ? `Company: ${safeCompany}` : null,
+      safePhone ? `Phone: ${safePhone}` : null,
       `Service: ${selectedServiceLabel}`,
-      `Budget: ${budget}`,
       `Timeline: ${timeline}`,
-      details ? `Details: ${details}` : null,
+      safeDetails ? `Details: ${safeDetails}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -102,7 +102,7 @@ export function ContactForm() {
       summaryText
     )}`;
     const mailtoUrl = `mailto:${SITE.email}?subject=${encodeURIComponent(
-      `Project Inquiry: ${selectedServiceLabel} — ${fullName}`
+      `Project Inquiry: ${selectedServiceLabel} — ${safeName}`
     )}&body=${encodeURIComponent(summaryText)}`;
 
     return (
@@ -124,16 +124,10 @@ export function ContactForm() {
             : `Thank you, ${fullName}. Send your prepared brief directly to Scarab Tec via WhatsApp or Email for the fastest response.`}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 text-[13px] text-white/65 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 text-[13px] text-white/65 sm:grid-cols-2">
           <div>
             <div className="text-white/40">{isAr ? "الخدمة" : "Service"}</div>
             <div className="mt-1 font-medium text-white">{selectedServiceLabel}</div>
-          </div>
-          <div>
-            <div className="text-white/40">{isAr ? "الميزانية" : "Budget"}</div>
-            <div className="mt-1 font-medium text-white" dir="ltr">
-              {budget}
-            </div>
           </div>
           <div>
             <div className="text-white/40">{isAr ? "الجدول الزمني" : "Timeline"}</div>
@@ -186,7 +180,21 @@ export function ContactForm() {
     "w-full rounded-[14px] border border-white/[0.12] bg-[#0a0f18] px-4 py-3.5 text-[15px] text-white outline-none transition-colors focus:border-[#00c2ff]";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
+      {/* Anti-spam honeypot trap */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website_url">Website</label>
+        <input
+          id="website_url"
+          name="website_url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       {/* Row 1: Full Name + Business Email */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="space-y-2">
@@ -197,6 +205,8 @@ export function ContactForm() {
             id="fullName"
             type="text"
             required
+            maxLength={100}
+            autoComplete="name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder={isAr ? "أحمد محمد" : "Your full name"}
@@ -212,6 +222,8 @@ export function ContactForm() {
             id="businessEmail"
             type="email"
             required
+            maxLength={160}
+            autoComplete="email"
             dir="ltr"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -233,6 +245,8 @@ export function ContactForm() {
           <input
             id="companyName"
             type="text"
+            maxLength={120}
+            autoComplete="organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder={isAr ? "اسم الشركة أو المؤسسة" : "Company or organization"}
@@ -248,6 +262,8 @@ export function ContactForm() {
             id="phoneNumber"
             type="tel"
             required
+            maxLength={40}
+            autoComplete="tel"
             dir="ltr"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -257,42 +273,20 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Row 3: Service Required */}
-      <div className="space-y-2">
-        <label htmlFor="serviceRequired" className={labelClass}>
-          {isAr ? "الخدمة المطلوبة *" : "Service Required *"}
-        </label>
-        <select
-          id="serviceRequired"
-          required
-          value={service}
-          onChange={(e) => setService(e.target.value)}
-          className={selectClass}
-        >
-          {services.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Row 4: Project Budget (Optional, EGP) + Project Timeline (Optional) */}
+      {/* Row 3: Service Required + Project Timeline (Optional) */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <label htmlFor="projectBudget" className={labelClass}>
-            {isAr ? "الميزانية المتوقعة (ج.م) " : "Project Budget (EGP) "}
-            <span className="text-white/30">
-              {isAr ? "(اختياري)" : "(optional)"}
-            </span>
+          <label htmlFor="serviceRequired" className={labelClass}>
+            {isAr ? "الخدمة المطلوبة *" : "Service Required *"}
           </label>
           <select
-            id="projectBudget"
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
+            id="serviceRequired"
+            required
+            value={service}
+            onChange={(e) => setService(e.target.value)}
             className={selectClass}
           >
-            {budgets.map((opt) => (
+            {services.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -331,11 +325,12 @@ export function ContactForm() {
           id="projectDetails"
           rows={5}
           required
+          maxLength={2000}
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder={
             isAr
-              ? "احكِ لنا باختصار عن فكرة المشروع، وأهم المميزات المطلوبة، وأي أنظمة حالية ترغب في ربطها."
+              ? "اشرح لنا باختصار عن فكرة المشروع، وأهم المميزات المطلوبة، وأي أنظمة حالية ترغب في ربطها."
               : "Tell us about your project goals, core features, and any existing systems you need to integrate."
           }
           className={`${inputClass} resize-none`}

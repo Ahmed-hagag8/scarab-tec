@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function SelectedWork() {
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
 
   return (
     <section
@@ -42,7 +42,7 @@ export function SelectedWork() {
             }}
           >
             <Link
-              href={`/work/${project.slug}`}
+              href={href(`/work/${project.slug}`)}
               className={`group relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] p-5 backdrop-blur-md transition-all duration-500 hover:border-[#00c2ff]/45 ${
                 project.lightLogoBg ? "bg-white" : "bg-[#0a0f18]/50"
               }`}
@@ -84,8 +84,10 @@ export function SelectedWork() {
                   <span>{project.client}</span>
                   <span>{project.year}</span>
                 </div>
-                <h3 className="mt-1.5 text-[26px] font-semibold leading-[1.1] tracking-[-0.01em] text-white" dir="ltr">
-                  {project.title}
+                <h3 className="mt-1.5 text-[26px] font-semibold leading-[1.1] tracking-[-0.01em] text-white">
+                  <span dir="ltr" className="inline-block">
+                    {project.title}
+                  </span>
                 </h3>
               </div>
             </Link>

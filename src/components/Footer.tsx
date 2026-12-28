@@ -66,7 +66,7 @@ const ICON_BTN_CLASS =
   "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] text-white/75 transition-all hover:-translate-y-0.5 hover:border-[#00c2ff]/55 hover:bg-[#00c2ff]/[0.12] hover:text-[#3ce7ff] hover:shadow-[0_0_20px_rgba(0,194,255,0.28)]";
 
 export function Footer() {
-  const { t, lang } = useLanguage();
+  const { t, lang, href } = useLanguage();
   const isAr = lang === "ar";
   const [showTop, setShowTop] = useState(false);
 
@@ -93,7 +93,7 @@ export function Footer() {
           <div className="flex flex-col items-start justify-between gap-6 py-8 md:flex-row md:items-center">
             <div className="flex flex-col gap-2">
               <Link
-                href="/"
+                href={href("/")}
                 className="inline-flex w-fit items-center gap-3 transition-opacity hover:opacity-85"
               >
                 <div className="relative h-8 w-8 overflow-hidden">

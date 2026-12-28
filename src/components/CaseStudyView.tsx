@@ -14,7 +14,7 @@ interface CaseStudyViewProps {
 }
 
 export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const isAr = lang === "ar";
 
   const discipline = isAr ? project.disciplineAr : project.discipline;
@@ -29,7 +29,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       <PageHero
         topLeft={
           <Link
-            href="/work"
+            href={href("/work")}
             className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-white rtl:tracking-normal"
           >
             <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -66,16 +66,20 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.client}
             </div>
-            <div className="mt-2 text-[16px] font-medium text-white" dir="ltr">
-              {project.client}
+            <div className="mt-2 text-[16px] font-medium text-white">
+              <span dir="ltr" className="inline-block">
+                {project.client}
+              </span>
             </div>
           </div>
           <div>
             <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.year}
             </div>
-            <div className="mt-2 text-[16px] font-medium text-white" dir="ltr">
-              {project.year}
+            <div className="mt-2 text-[16px] font-medium text-white">
+              <span dir="ltr" className="inline-block">
+                {project.year}
+              </span>
             </div>
           </div>
           <div>
@@ -119,11 +123,10 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             className="grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-12 lg:grid-cols-12"
           >
             <div className="lg:col-span-4">
-              <div
-                className="text-[12px] font-medium tracking-[0.24em] text-[#00c2ff]"
-                dir="ltr"
-              >
-                {block.num}
+              <div className="text-[12px] font-medium tracking-[0.24em] text-[#00c2ff]">
+                <span dir="ltr" className="inline-block">
+                  {block.num}
+                </span>
               </div>
               <h2 className="mt-3 text-[28px] font-semibold tracking-[-0.015em] text-white sm:text-[34px]">
                 {block.heading}
@@ -140,10 +143,11 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           <div className="lg:col-span-4">
             <Eyebrow>{t.caseStudy.techStack}</Eyebrow>
           </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-8" dir="ltr">
+          <div className="flex flex-wrap gap-3 lg:col-span-8">
             {project.tech.map((item) => (
               <span
                 key={item}
+                dir="ltr"
                 className="rounded-full border border-[#00c2ff]/25 bg-[#00c2ff]/[0.06] px-4 py-1.5 text-[13px] font-medium text-white/85"
               >
                 {item}
@@ -214,7 +218,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       {/* Next project link */}
       <section className="border-t border-white/[0.08]">
         <Link
-          href={`/work/${nextProject.slug}`}
+          href={href(`/work/${nextProject.slug}`)}
           className="group mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-6 py-20 transition-colors hover:bg-white/[0.015] md:flex-row md:items-center md:px-10 md:py-28"
         >
           <div>

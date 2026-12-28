@@ -25,7 +25,7 @@ const SOLUTION_ICONS = [
 ];
 
 export function SolutionsSection() {
-  const { lang } = useLanguage();
+  const { lang, href } = useLanguage();
   const c = ABOUT_CONTENT[lang].coreSolutions;
 
   return (
@@ -94,7 +94,7 @@ export function SolutionsSection() {
 
         <div className="mt-10 flex justify-end">
           <Link
-            href="/work"
+            href={href("/work")}
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#00c2ff] transition-colors hover:text-[#3ce7ff]"
           >
             <span>{lang === "ar" ? "شاهد مشاريعنا المنفّذة" : "Explore our delivered work"}</span>

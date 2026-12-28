@@ -1,6 +1,7 @@
 export const SITE = {
   name: "SCARAB TEC",
   shortName: "Scarab Tec",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scarab-tec.com",
   slogan: "Engineering Digital Solutions. Empowering Businesses.",
   email: "scarabtech004@gmail.com",
   phone: "0102 150 9316",

@@ -30,7 +30,6 @@ import { PageHero } from "@/components/PageHero";
 import { CodeFieldCanvas } from "@/components/CodeFieldCanvas";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ABOUT_CONTENT } from "@/data/about";
-import { SITE } from "@/data/site";
 
 const INDUSTRY_ICONS = [
   HeartPulse,
@@ -44,7 +43,7 @@ const INDUSTRY_ICONS = [
 ];
 
 export function AboutView() {
-  const { lang } = useLanguage();
+  const { lang, href } = useLanguage();
   const c = ABOUT_CONTENT[lang];
   const [activeTech, setActiveTech] = useState<string>("all");
   const processRef = useRef<HTMLDivElement | null>(null);
@@ -89,7 +88,7 @@ export function AboutView() {
               <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
             </a>
             <Link
-              href="/contact"
+              href={href("/contact")}
               className="text-[14px] font-medium text-white/65 transition-colors hover:text-white"
             >
               {c.hero.secondaryCta}
@@ -135,13 +134,12 @@ export function AboutView() {
             <div className="mt-12 grid grid-cols-3 gap-6 border-t border-white/[0.08] pt-8">
               {c.whoWeAre.highlights.map((h) => (
                 <div key={h.label}>
-                  <div
-                    className="text-[28px] font-semibold tracking-[-0.02em] text-[#00c2ff] sm:text-[36px]"
-                    dir="ltr"
-                  >
-                    {h.value}
+                  <div className="text-[28px] font-semibold tracking-[-0.02em] text-[#00c2ff] sm:text-[36px]">
+                    <span dir="ltr" className="inline-block">
+                      {h.value}
+                    </span>
                   </div>
-                  <div className="mt-1.5 text-[12px] font-medium tracking-[0.06em] text-white/50 sm:text-[13px]">
+                  <div className="mt-1.5 text-[12px] font-medium tracking-[0.06em] text-white/50 sm:text-[13px] rtl:tracking-normal">
                     {h.label}
                   </div>
                 </div>
@@ -479,13 +477,6 @@ export function AboutView() {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-14 md:px-10 md:pb-24 md:pt-20">
           <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-center">
             <Eyebrow>{c.finalCta.eyebrow}</Eyebrow>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="break-all text-[13px] font-medium tracking-[0.14em] text-white/60 transition-colors hover:text-[#00c2ff]"
-              dir="ltr"
-            >
-              {SITE.email}
-            </a>
           </div>
 
           <div className="mt-10 grid grid-cols-1 items-center gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-8">
@@ -511,13 +502,13 @@ export function AboutView() {
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-6">
-                <Link href="/contact" className="pill-btn group">
+                <Link href={href("/contact")} className="pill-btn group">
                   <span>{c.finalCta.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
                 </Link>
 
                 <Link
-                  href="/contact"
+                  href={href("/contact")}
                   className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/65 transition-colors hover:text-white"
                 >
                   <span>{c.finalCta.secondaryCta}</span>
