@@ -27,7 +27,7 @@ export function HeroSection() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pt-[64px] pb-20 text-center sm:px-6 sm:pb-16"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-16 pb-20 text-center sm:px-6 sm:pb-16"
     >
       {/* Ambient cyan-blue radial glow behind 3D Scarab logo */}
       <div
@@ -45,13 +45,13 @@ export function HeroSection() {
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
+        className="pointer-events-none absolute inset-0 z-2 flex items-center justify-center"
         aria-hidden="true"
       >
         <motion.div
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="relative aspect-[16/9] w-[520px] sm:w-[760px] lg:w-[980px]"
+          className="relative aspect-video w-130 sm:w-190 lg:w-245"
           style={{
             maskImage:
               "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.5) 72%, transparent 94%)",
@@ -72,7 +72,7 @@ export function HeroSection() {
 
       {/* Soft center scrim only — leaves outer code tokens sharp */}
       <div
-        className="pointer-events-none absolute inset-0 z-[3]"
+        className="pointer-events-none absolute inset-0 z-3"
         style={{
           background:
             "radial-gradient(ellipse 42% 36% at 50% 50%, rgba(6, 9, 15, 0.38) 0%, rgba(6, 9, 15, 0) 75%)",
@@ -81,7 +81,7 @@ export function HeroSection() {
       />
 
       {/* Foreground copy */}
-      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -94,18 +94,20 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-[920px] text-[36px] font-semibold leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:text-[64px] lg:text-[92px]"
+          className="mt-7 max-w-290 text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:text-[52px] rtl:sm:text-[60px] lg:text-[66px] rtl:lg:text-[84px] xl:text-[74px] rtl:xl:text-[92px]"
           style={{ textWrap: "balance" }}
         >
-          {t.hero.titleStart}{" "}
-          <span className="text-brand-gradient">{t.hero.titleAccent}</span>
+          <span className="block lg:whitespace-nowrap">{t.hero.titleStart}</span>
+          <span className="text-brand-gradient block lg:whitespace-nowrap">
+            {t.hero.titleAccent}
+          </span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-[560px] text-[16px] font-normal leading-[1.55] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:text-[18px]"
+          className="mt-7 max-w-170 text-[15.5px] font-normal leading-[1.6] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:text-[18px]"
           style={{ textWrap: "balance" }}
         >
           {t.hero.description}

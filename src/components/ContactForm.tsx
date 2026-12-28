@@ -130,7 +130,7 @@ export function ContactForm() {
             <div className="mt-1 font-medium text-white">{selectedServiceLabel}</div>
           </div>
           <div>
-            <div className="text-white/40">{isAr ? "الجدول الزمني" : "Timeline"}</div>
+            <div className="text-white/40">{isAr ? "موعد التسليم المتوقع " : "Project Delivery Timeline"}</div>
             <div className="mt-1 font-medium text-white">
               {timelines.find((item) => item.value === timeline)?.label ?? timeline}
             </div>
@@ -296,7 +296,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label htmlFor="projectTimeline" className={labelClass}>
-            {isAr ? "موعد البدء المتوقع " : "Project Timeline "}
+            {isAr ? "موعد التسليم المتوقع " : "Project Delivery Timeline "}
             <span className="text-white/30">
               {isAr ? "(اختياري)" : "(optional)"}
             </span>

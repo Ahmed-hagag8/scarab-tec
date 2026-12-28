@@ -177,36 +177,45 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
 
       {/* Gallery — Platform visuals */}
       <section className="border-t border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 md:px-10">
           <Eyebrow>{t.caseStudy.preview}</Eyebrow>
-          <h2 className="mt-4 text-[32px] font-semibold tracking-[-0.02em] text-white sm:text-[42px]">
+          <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] text-white rtl:tracking-normal sm:text-[36px] lg:text-[42px]">
             {t.caseStudy.platformVisuals}
           </h2>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 md:items-stretch">
             {project.gallery.map((item) => (
               <figure
                 key={item.src}
-                className="group overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]"
+                className="group flex flex-col overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#0a0f18] shadow-[0_12px_40px_-24px_rgba(0,0,0,0.85)] transition-all duration-300 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:shadow-[0_20px_50px_-22px_rgba(0,194,255,0.28)]"
               >
-                <div
-                  className={`relative aspect-[16/10] overflow-hidden ${
-                    item.isLogo && project.lightLogoBg ? "bg-white" : ""
-                  }`}
-                >
-                  <Image
-                    src={item.src}
-                    alt={isAr ? item.captionAr : item.caption}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className={
-                      item.isLogo
-                        ? "object-contain p-10 transition-transform duration-700 ease-out group-hover:scale-105"
-                        : "object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    }
-                  />
-                </div>
-                <figcaption className="border-t border-white/[0.06] px-5 py-4 text-[13px] text-white/60">
+                {item.isLogo ? (
+                  <div
+                    className={`relative aspect-[16/9] w-full overflow-hidden ${
+                      project.lightLogoBg ? "bg-white" : "bg-[#06090f]"
+                    }`}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={isAr ? item.captionAr : item.caption}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-contain p-10 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex flex-1 items-center overflow-hidden bg-[#06090f]">
+                    <Image
+                      src={item.src}
+                      alt={isAr ? item.captionAr : item.caption}
+                      width={1600}
+                      height={1000}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
+                )}
+                <figcaption className="mt-auto border-t border-white/[0.08] bg-[#080d16] px-5 py-4 text-[13.5px] font-medium leading-[1.55] text-white/70 transition-colors group-hover:text-white/90">
                   {isAr ? item.captionAr : item.caption}
                 </figcaption>
               </figure>
