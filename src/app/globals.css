@@ -139,8 +139,8 @@ html[dir="rtl"] [dir="ltr"] {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 48px;
-  padding: 0 28px;
+  min-height: 48px;
+  padding: 10px 24px;
   border-radius: 100px;
   background: rgba(0, 194, 255, 0.08);
   border: 1px solid rgba(0, 194, 255, 0.36);
@@ -148,7 +148,15 @@ html[dir="rtl"] [dir="ltr"] {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
+  text-align: center;
   transition: background-color 240ms ease, border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+
+@media (max-width: 480px) {
+  .pill-btn {
+    padding: 10px 20px;
+    font-size: 13.5px;
+  }
 }
 
 .pill-btn:hover {
