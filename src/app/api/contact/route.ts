@@ -80,10 +80,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL || SITE.email;
+    const stripEnv = (v: string | undefined) =>
+      (v ?? "").trim().replace(/^["']|["']$/g, "");
+
+    const apiKey = stripEnv(process.env.RESEND_API_KEY);
+    const toEmail = stripEnv(process.env.CONTACT_TO_EMAIL) || SITE.email;
     const fromEmail =
-      process.env.RESEND_FROM_EMAIL || "Scarab Tec <onboarding@resend.dev>";
+      stripEnv(process.env.RESEND_FROM_EMAIL) ||
+      "Scarab Tec <onboarding@resend.dev>";
 
     if (!apiKey) {
       return NextResponse.json(
