@@ -194,7 +194,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       titleStart: "Platforms built for",
       titleAccent: "real impact.",
       description:
-        "Explore our deployed software platforms, custom web systems, and full-stack business solutions across Sigma-Safe, Sarhan, and View-Tech.",
+        "Explore our deployed software platforms, custom web systems, and full-stack business solutions.",
       cta: "Start a project",
     },
     manifesto: {
@@ -456,7 +456,7 @@ const DICTIONARY: Record<Lang, Translations> = {
       titleStart: "أنظمة ومنصات",
       titleAccent: "تصنع فرقاً حقيقياً.",
       description:
-        "تعرّف على المنصات والأنظمة التي طورناها لعملائنا في Sigma-Safe و Sarhan و View-Tech — من مواقع الشركات المؤمّنة إلى أنظمة إدارة العمليات والـ CRM.",
+        "تعرّف على المنصات والأنظمة التي طورناها لعملائنا — من مواقع الشركات المؤمّنة إلى أنظمة إدارة العمليات والـ CRM.",
       cta: "ابدأ مشروعك معنا",
     },
     manifesto: {

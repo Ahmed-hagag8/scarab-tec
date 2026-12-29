@@ -1131,13 +1131,13 @@ export function ScarabPlanetCanvas() {
       worldGroup.position.set(curX, curY + entryY, 0);
       worldGroup.scale.setScalar(curS);
 
-      // Smoothly fade out the Scarab canvas before it reaches the footer
+      // Keep the Scarab glowing behind the final CTA, gently dimming only as the footer enters
       const boundaryViewportTop = cachedBoundaryDocTop - cachedScrollY;
-      const fadeStart = viewportH * 1.45;
-      const fadeEnd = viewportH * 1.02;
+      const fadeStart = viewportH * 0.98;
+      const fadeEnd = viewportH * 0.45;
       const targetOpacity = clamp(
         (boundaryViewportTop - fadeEnd) / Math.max(fadeStart - fadeEnd, 1),
-        0,
+        0.22,
         1
       );
       const opacityStr = targetOpacity.toFixed(3);
@@ -1145,10 +1145,9 @@ export function ScarabPlanetCanvas() {
         canvas.style.opacity = opacityStr;
         lastOpacityStr = opacityStr;
       }
-      const isCanvasHidden = targetOpacity <= 0.005;
-      if (isCanvasHidden !== lastHidden) {
-        canvas.style.visibility = isCanvasHidden ? "hidden" : "visible";
-        lastHidden = isCanvasHidden;
+      if (lastHidden) {
+        canvas.style.visibility = "visible";
+        lastHidden = false;
       }
 
       spinPhase += dt * CONFIG.spin;
@@ -1159,10 +1158,8 @@ export function ScarabPlanetCanvas() {
         c.mesh.rotation.y += dt * c.spin;
       }
 
-      if (!isCanvasHidden) {
-        glowMesh.quaternion.copy(camera.quaternion);
-        finalComposer.render();
-      }
+      glowMesh.quaternion.copy(camera.quaternion);
+      finalComposer.render();
     };
 
     const onVisibilityChange = () => {

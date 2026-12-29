@@ -251,7 +251,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "frontend",
           label: "Frontend",
-          items: ["React", "Next.js", "TypeScript", "JavaScript"],
+          items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
         },
         {
           id: "mobile",
@@ -261,7 +261,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "databases",
           label: "Databases",
-          items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite"],
+          items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis"],
         },
         {
           id: "cloud",
@@ -271,7 +271,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "ai",
           label: "AI & Automation",
-          items: ["Python", "AI APIs", "Voice AI", "Machine Learning"],
+          items: ["Python", "AI APIs", "Voice AI", "Machine Learning", "AI Agents"],
         },
       ],
     },
@@ -472,7 +472,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "frontend",
           label: "الواجهات (Frontend)",
-          items: ["React", "Next.js", "TypeScript", "JavaScript"],
+          items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
         },
         {
           id: "mobile",
@@ -482,7 +482,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "databases",
           label: "قواعد البيانات",
-          items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite"],
+          items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis"],
         },
         {
           id: "cloud",
@@ -492,7 +492,7 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
         {
           id: "ai",
           label: "الذكاء الاصطناعي والأتمتة",
-          items: ["Python", "AI APIs", "Voice AI", "Machine Learning"],
+          items: ["Python", "AI APIs", "Voice AI", "Machine Learning", "AI Agents"],
         },
       ],
     },

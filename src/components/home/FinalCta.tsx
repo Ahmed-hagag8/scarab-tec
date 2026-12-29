@@ -21,21 +21,21 @@ export function FinalCta() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-20 pt-10 md:px-10 md:pb-24 md:pt-14">
-        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-center">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 sm:px-6 sm:py-20 md:px-10 md:py-24">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:pb-8">
           <Eyebrow>{t.finalCta.eyebrow}</Eyebrow>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-8 grid grid-cols-1 items-center gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-12 lg:gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <h2
-              className="text-[40px] font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[74px]"
+              className="text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-white rtl:tracking-normal sm:text-[54px] lg:text-[72px]"
               style={{ textWrap: "balance" }}
             >
               {t.finalCta.titleStart}{" "}
@@ -44,12 +44,12 @@ export function FinalCta() {
               </span>
             </h2>
 
-            <p className="mt-7 max-w-[500px] text-[16px] leading-[1.65] text-white/68 sm:text-[18px]">
+            <p className="mt-5 max-w-[500px] text-[15px] leading-[1.65] text-white/68 sm:mt-7 sm:text-[18px]">
               {t.finalCta.description}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
-              <Link href={href("/contact")} className="pill-btn group">
+            <div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-6">
+              <Link href={href("/contact#inquiry-form")} className="pill-btn group">
                 <span>{t.finalCta.primaryCta}</span>
                 <ArrowRight className="h-4 w-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:rotate-180" />
               </Link>

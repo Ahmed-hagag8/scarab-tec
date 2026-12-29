@@ -25,7 +25,7 @@ export function HeroSection() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-16 pb-20 text-center sm:px-6 sm:pb-16"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-14 text-center sm:px-6 sm:pt-16 sm:pb-16"
     >
       {/* Ambient cyan-blue radial glow behind 3D Scarab logo */}
       <div
@@ -49,7 +49,7 @@ export function HeroSection() {
         <motion.div
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="relative aspect-video w-130 sm:w-190 lg:w-245"
+          className="relative aspect-video w-[92vw] max-w-[480px] sm:w-190 sm:max-w-none lg:w-245"
           style={{
             maskImage:
               "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.5) 72%, transparent 94%)",
@@ -90,10 +90,10 @@ export function HeroSection() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-290 text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:text-[52px] rtl:sm:text-[60px] lg:text-[66px] rtl:lg:text-[84px] xl:text-[74px] rtl:xl:text-[92px]"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 max-w-290 text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:mt-7 sm:text-[52px] rtl:sm:text-[60px] lg:text-[66px] rtl:lg:text-[84px] xl:text-[74px] rtl:xl:text-[92px]"
           style={{ textWrap: "balance" }}
         >
           <span className="block lg:whitespace-nowrap">{t.hero.titleStart}</span>
@@ -103,22 +103,14 @@ export function HeroSection() {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-170 text-[15.5px] font-normal leading-[1.6] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:text-[18px]"
+          transition={{ duration: 0.7, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 max-w-170 text-[15px] font-normal leading-[1.62] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:mt-7 sm:text-[18px]"
           style={{ textWrap: "balance" }}
         >
           {t.hero.description}
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.56, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10"
-        >
-        </motion.div>
       </div>
     </section>
   );

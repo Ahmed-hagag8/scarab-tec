@@ -60,8 +60,8 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       />
 
       {/* 3-column metadata row */}
-      <section className="mx-auto max-w-[1440px] px-6 py-12 md:px-10">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+      <section className="mx-auto max-w-[1440px] px-5 py-9 sm:px-6 sm:py-12 md:px-10">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
           <div>
             <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.client}
@@ -94,9 +94,9 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       </section>
 
       {/* Main logo showcase */}
-      <section className="mx-auto max-w-[1440px] px-6 md:px-10">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
         <div
-          className={`relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-white/[0.08] ${
+          className={`relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/[0.08] sm:rounded-[24px] ${
             project.lightLogoBg ? "bg-white" : "bg-[#0a0f18]"
           }`}
         >
@@ -107,7 +107,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             preload
             fetchPriority="high"
             sizes="(max-width: 1440px) 100vw, 1440px"
-            className={`object-contain p-10 sm:p-16 lg:p-24 ${
+            className={`object-contain p-6 sm:p-14 lg:p-24 ${
               project.lightLogoBg ? "mix-blend-multiply" : ""
             }`}
           />
@@ -115,7 +115,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       </section>
 
       {/* Numbered editorial narrative sections */}
-      <section className="mx-auto max-w-[1440px] space-y-20 px-6 py-24 md:px-10 md:py-32">
+      <section className="mx-auto max-w-[1440px] space-y-12 px-5 py-14 sm:space-y-16 sm:px-6 sm:py-20 md:px-10 md:py-28">
         {[
           { num: "01 / 03", heading: t.caseStudy.overview, body: overview },
           { num: "02 / 03", heading: t.caseStudy.challenge, body: challenge },
@@ -123,7 +123,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         ].map((block) => (
           <div
             key={block.num}
-            className="grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-12 lg:grid-cols-12"
+            className="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-8 sm:gap-6 sm:pt-12 lg:grid-cols-12"
           >
             <div className="lg:col-span-4">
               <div className="text-[12px] font-medium tracking-[0.24em] text-[#00c2ff]">
@@ -131,18 +131,18 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                   {block.num}
                 </span>
               </div>
-              <h2 className="mt-3 text-[28px] font-semibold tracking-[-0.015em] text-white sm:text-[34px]">
+              <h2 className="mt-2.5 text-[24px] font-semibold tracking-[-0.015em] text-white sm:mt-3 sm:text-[34px]">
                 {block.heading}
               </h2>
             </div>
-            <p className="max-w-[680px] text-[17px] leading-[1.75] text-white/72 lg:col-span-8 sm:text-[18px]">
+            <p className="max-w-[680px] text-[15.5px] leading-[1.72] text-white/72 sm:text-[18px] sm:leading-[1.75] lg:col-span-8">
               {block.body}
             </p>
           </div>
         ))}
 
         {/* Tech stack */}
-        <div className="grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 border-t border-white/[0.08] pt-8 sm:gap-6 sm:pt-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>{t.caseStudy.techStack}</Eyebrow>
           </div>
@@ -241,20 +241,20 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       <section className="border-t border-white/[0.08]">
         <Link
           href={href(`/work/${nextProject.slug}`)}
-          className="group mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-6 py-20 transition-colors hover:bg-white/[0.015] md:flex-row md:items-center md:px-10 md:py-28"
+          className="group mx-auto flex max-w-[1440px] flex-row items-center justify-between gap-4 px-5 py-14 transition-colors hover:bg-white/[0.015] sm:px-6 sm:py-20 md:px-10 md:py-28"
         >
           <div>
             <div className="text-[12px] font-medium tracking-[0.18em] text-[#00c2ff] rtl:tracking-normal">
               {t.caseStudy.nextProject}
             </div>
             <div
-              className="mt-3 text-[40px] font-semibold tracking-[-0.02em] text-white transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-[56px]"
+              className="mt-2 text-[30px] font-semibold tracking-[-0.02em] text-white transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:mt-3 sm:text-[56px]"
               dir="ltr"
             >
               {nextProject.title}
             </div>
           </div>
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 group-hover:border-[#00c2ff] group-hover:bg-[#00c2ff]/15">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 group-hover:border-[#00c2ff] group-hover:bg-[#00c2ff]/15 sm:h-14 sm:w-14">
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </span>
         </Link>

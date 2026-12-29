@@ -211,12 +211,12 @@ export function ContactView() {
 
       {/* 2. CONTACT INFORMATION */}
       <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-6 sm:py-20 md:px-10 md:py-24">
           <Eyebrow>
             {isAr ? "قنوات التواصل" : "CONTACT INFORMATION"}
           </Eyebrow>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {contactCards.map((card, idx) => {
               const Icon = card.icon;
               const content = (
@@ -242,12 +242,12 @@ export function ContactView() {
               return (
                 <motion.div
                   key={card.label}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.5,
-                    delay: idx * 0.06,
+                    duration: 0.42,
+                    delay: idx * 0.05,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -377,8 +377,11 @@ export function ContactView() {
       </section>
 
       {/* 3. PROJECT INQUIRY FORM */}
-      <section className="border-b border-white/[0.08]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-14 px-6 py-24 md:px-10 md:py-28 lg:grid-cols-12">
+      <section
+        id="inquiry-form"
+        className="scroll-mt-20 border-b border-white/[0.08]"
+      >
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-14 sm:gap-12 sm:px-6 sm:py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Eyebrow>
@@ -412,32 +415,32 @@ export function ContactView() {
 
       {/* 4. HEADQUARTERS & ONLINE PRESENCE */}
       <section className="border-t border-white/[0.08]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-28">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-6 sm:py-20 md:px-10 md:py-28">
+          <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
             <div>
               <Eyebrow>
                 {isAr ? "المقر والعمل عن بُعد" : "HEADQUARTERS & ONLINE PRESENCE"}
               </Eyebrow>
-              <h2 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px]">
+              <h2 className="mt-4 text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-white rtl:tracking-normal sm:mt-5 sm:text-[48px]">
                 {isAr ? "مقرنا القاهرة، ونخدم عملاءنا حول العالم" : "Based in Cairo, delivering online worldwide"}
               </h2>
             </div>
             <Globe2 className="hidden h-10 w-10 text-[#00c2ff]/60 md:block" aria-hidden="true" />
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-9 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-5 md:grid-cols-3">
             {locations.map((loc, idx) => (
               <motion.div
                 key={loc.city}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
-                  duration: 0.55,
-                  delay: idx * 0.08,
+                  duration: 0.45,
+                  delay: idx * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/80 p-7 transition-colors hover:border-[#00c2ff]/40"
+                className="rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/80 p-5 transition-colors hover:border-[#00c2ff]/40 sm:p-7"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00c2ff]/25 bg-[#00c2ff]/[0.08] text-[#3ce7ff]">
                   <MapPin className="h-5 w-5" />
@@ -459,7 +462,7 @@ export function ContactView() {
 
       {/* 5. FREQUENTLY ASKED QUESTIONS */}
       <section className="border-t border-white/[0.08]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-24 md:px-10 md:py-28 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-14 sm:gap-10 sm:px-6 sm:py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <Eyebrow>
               {isAr ? "الأسئلة الشائعة" : "FREQUENTLY ASKED QUESTIONS"}

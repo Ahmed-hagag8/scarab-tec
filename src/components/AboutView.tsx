@@ -500,7 +500,7 @@ export function AboutView() {
                
 
                 <Link
-                  href={href("/contact")}
+                  href={href("/contact#inquiry-form")}
                   className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/65 transition-colors hover:text-white"
                 >
                   <span>{c.finalCta.secondaryCta}</span>

@@ -651,10 +651,22 @@ html.lenis body {
     max-width: 44ch;
   }
   .asc-section {
-    padding: clamp(64px, 16vw, 110px) 20px;
+    padding: clamp(48px, 11vw, 84px) 18px;
+  }
+  .asc-section-head {
+    margin-bottom: 36px;
   }
   .asc-section-head p {
-    font-size: 16px;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  .ascend-portfolio [data-reveal] {
+    transform: translateY(16px);
+    transition: opacity 0.5s cubic-bezier(0.22, 0.7, 0.2, 1),
+      transform 0.5s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .asc-card {
+    padding: 22px;
   }
   .asc-card,
   .asc-dashboard,

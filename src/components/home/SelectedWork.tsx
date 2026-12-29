@@ -14,36 +14,36 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="relative mx-auto max-w-[1440px] scroll-mt-[72px] px-6 py-28 md:px-10 md:py-36"
+      className="relative mx-auto max-w-[1440px] scroll-mt-[72px] px-5 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32"
     >
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
         <div>
           <Eyebrow>{t.selectedWork.eyebrow}</Eyebrow>
-          <h2 className="mt-5 text-[38px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px] lg:text-[56px]">
+          <h2 className="mt-4 text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-white rtl:tracking-normal sm:mt-5 sm:text-[48px] lg:text-[56px]">
             {t.selectedWork.title}
           </h2>
         </div>
-        <p className="max-w-[340px] text-[15px] leading-[1.6] text-white/60 md:text-end">
+        <p className="max-w-[340px] text-[14.5px] leading-[1.6] text-white/60 sm:text-[15px] md:text-end">
           {t.selectedWork.subtitle}
         </p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {PROJECTS.map((project, index) => (
           <motion.div
             key={project.slug}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{
-              duration: 0.65,
-              delay: (index % 3) * 0.08,
+              duration: 0.5,
+              delay: (index % 3) * 0.06,
               ease: [0.16, 1, 0.3, 1],
             }}
           >
             <Link
               href={href(`/work/${project.slug}`)}
-              className={`group relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] p-5 backdrop-blur-md transition-all duration-500 hover:border-[#00c2ff]/45 ${
+              className={`group relative flex h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] p-4 backdrop-blur-md transition-all duration-500 hover:border-[#00c2ff]/45 sm:h-[300px] sm:p-5 ${
                 project.lightLogoBg ? "bg-white" : "bg-[#0a0f18]/50"
               }`}
             >
@@ -53,7 +53,7 @@ export function SelectedWork() {
                 alt={project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-contain p-14 transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-contain p-10 transition-transform duration-700 ease-out group-hover:scale-105 sm:p-14"
               />
 
               {/* Subtle dark gradient scrim for crisp legibility */}

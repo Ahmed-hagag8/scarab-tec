@@ -13,14 +13,13 @@ interface FocusWordProps {
 }
 
 function FocusWord({ word, progress, range }: FocusWordProps) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
-  const blurValue = useTransform(progress, range, [10, 0]);
-  const filter = useTransform(blurValue, (b) => `blur(${b.toFixed(1)}px)`);
+  const opacity = useTransform(progress, range, [0.22, 1]);
+  const y = useTransform(progress, range, [8, 0]);
 
   return (
     <motion.span
-      style={{ opacity, filter }}
-      className="inline-block me-[0.26em] text-white"
+      style={{ opacity, y }}
+      className="inline-block me-[0.26em] text-white will-change-transform"
     >
       {word}
     </motion.span>
@@ -49,7 +48,7 @@ export function ApproachSection() {
   const words = t.approach.words;
 
   return (
-    <section ref={containerRef} className="relative h-[220vh]">
+    <section ref={containerRef} className="relative h-[155vh] sm:h-[195vh] lg:h-[220vh]">
       <div className="sticky top-0 flex h-screen h-[100svh] flex-col items-center justify-center overflow-hidden px-5 text-center sm:px-6">
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
@@ -78,7 +77,7 @@ export function ApproachSection() {
           aria-hidden="true"
         >
           <div
-            className="relative aspect-[16/9] w-[460px] sm:w-[680px] lg:w-[860px]"
+            className="relative aspect-[16/9] w-[88vw] max-w-[420px] sm:w-[680px] sm:max-w-none lg:w-[860px]"
             style={{
               maskImage:
                 "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, transparent 92%)",
@@ -109,7 +108,7 @@ export function ApproachSection() {
           <Eyebrow centered>{t.approach.eyebrow}</Eyebrow>
 
           <h2
-            className="mt-8 text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] rtl:leading-[1.28] rtl:tracking-normal sm:text-[52px] lg:text-[68px]"
+            className="mt-5 text-[27px] font-semibold leading-[1.15] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] rtl:leading-[1.3] rtl:tracking-normal sm:mt-8 sm:text-[52px] lg:text-[68px]"
             style={{ textWrap: "balance" }}
           >
             {words.map((word, idx) => {
@@ -128,7 +127,7 @@ export function ApproachSection() {
 
           <motion.p
             style={{ opacity: subtitleOpacity, y: subtitleY }}
-            className="mx-auto mt-8 max-w-[560px] text-[16px] leading-[1.6] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:text-[18px]"
+            className="mx-auto mt-5 max-w-[560px] text-[15px] leading-[1.62] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:mt-8 sm:text-[18px]"
           >
             {t.approach.subtitle}
           </motion.p>

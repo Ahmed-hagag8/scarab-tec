@@ -223,7 +223,7 @@ export function PortfolioView() {
               >
                 <a
                   href={`#case-study-${project.slug}`}
-                  className="asc-project-card group relative flex h-[300px] flex-col justify-between overflow-hidden p-5"
+                  className="asc-project-card group relative flex h-[245px] flex-col justify-between overflow-hidden p-4 sm:h-[300px] sm:p-5"
                 >
                   <div
                     className={`absolute inset-0 ${
@@ -303,7 +303,7 @@ export function PortfolioView() {
                 id={`case-study-${project.slug}`}
                 data-reveal=""
                 style={rdStyle(idx * 90)}
-                className="asc-dashboard scroll-mt-24 grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12"
+                className="asc-dashboard scroll-mt-24 grid grid-cols-1 items-center gap-6 p-5 sm:gap-10 sm:p-10 lg:grid-cols-12"
               >
                 {/* Visual column */}
                 <div
@@ -477,7 +477,7 @@ export function PortfolioView() {
             {t.finalCta.description}
           </p>
           <div className="asc-hero-actions" data-reveal="" style={rdStyle(300)}>
-            <Link href={href("/contact")} className="asc-btn asc-btn-primary">
+            <Link href={href("/contact#inquiry-form")} className="asc-btn asc-btn-primary">
               <span>{t.finalCta.primaryCta}</span>
               <ArrowIcon />
             </Link>
