@@ -268,11 +268,20 @@ export function AboutView() {
             className="marquee-edge-mask mt-10 space-y-4 overflow-hidden py-1 sm:mt-14 sm:space-y-5"
             dir="ltr"
           >
-            {/* Row 1: LTR */}
+            {/* Row 1: LTR (second copy marked aria-hidden so crawlers/SR only index once) */}
             <div className="marquee-track-ltr flex gap-3 sm:gap-4">
-              {[...techRowOne, ...techRowOne].map((tech, idx) => (
+              {techRowOne.map((tech) => (
                 <div
-                  key={`r1-${tech.name}-${idx}`}
+                  key={`r1-a-${tech.name}`}
+                  className="flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/[0.1] bg-[#0a0f18]/85 px-6 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white/90 transition-colors duration-300 hover:border-[#00c2ff]/55 hover:bg-[#0b1320] hover:text-[#3ce7ff] sm:px-8 sm:py-4 sm:text-[15.5px]"
+                >
+                  {tech.name}
+                </div>
+              ))}
+              {techRowOne.map((tech) => (
+                <div
+                  key={`r1-b-${tech.name}`}
+                  aria-hidden="true"
                   className="flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/[0.1] bg-[#0a0f18]/85 px-6 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white/90 transition-colors duration-300 hover:border-[#00c2ff]/55 hover:bg-[#0b1320] hover:text-[#3ce7ff] sm:px-8 sm:py-4 sm:text-[15.5px]"
                 >
                   {tech.name}
@@ -282,9 +291,18 @@ export function AboutView() {
 
             {/* Row 2: RTL */}
             <div className="marquee-track-rtl flex gap-3 sm:gap-4">
-              {[...techRowTwo, ...techRowTwo].map((tech, idx) => (
+              {techRowTwo.map((tech) => (
                 <div
-                  key={`r2-${tech.name}-${idx}`}
+                  key={`r2-a-${tech.name}`}
+                  className="flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/[0.1] bg-[#0a0f18]/85 px-6 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white/90 transition-colors duration-300 hover:border-[#00c2ff]/55 hover:bg-[#0b1320] hover:text-[#3ce7ff] sm:px-8 sm:py-4 sm:text-[15.5px]"
+                >
+                  {tech.name}
+                </div>
+              ))}
+              {techRowTwo.map((tech) => (
+                <div
+                  key={`r2-b-${tech.name}`}
+                  aria-hidden="true"
                   className="flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/[0.1] bg-[#0a0f18]/85 px-6 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white/90 transition-colors duration-300 hover:border-[#00c2ff]/55 hover:bg-[#0b1320] hover:text-[#3ce7ff] sm:px-8 sm:py-4 sm:text-[15.5px]"
                 >
                   {tech.name}

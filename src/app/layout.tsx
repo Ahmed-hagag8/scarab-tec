@@ -45,9 +45,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.shortName, url: SITE.url }],
   creator: SITE.shortName,
   publisher: SITE.shortName,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -102,7 +99,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE.url}/#organization`,
       name: SITE.shortName,
       legalName: "Scarab Technology & Software Solutions",
@@ -126,12 +123,29 @@ const organizationJsonLd = {
       email: SITE.email,
       telephone: "+201021509316",
       foundingDate: "2026",
+      priceRange: "$$",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Cairo",
         addressCountry: "EG",
       },
       areaServed: ["EG", "MENA", "Worldwide"],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "09:00",
+          closes: "18:00",
+        },
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+201021509316",
@@ -148,6 +162,18 @@ const organizationJsonLd = {
         "Web & Mobile Applications",
         "AI & Business Automation",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Scarab Software Solutions",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Software Development" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Enterprise ERP Systems" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom CRM Platforms" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "SaaS Platform Engineering" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web & Mobile Applications" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI & Business Automation" } },
+        ],
+      },
     },
     {
       "@type": "WebSite",

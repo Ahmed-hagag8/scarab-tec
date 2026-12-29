@@ -265,6 +265,15 @@ export function MissionVisionBook({
       ref={containerRef}
       className="relative h-[300vh] border-b border-white/[0.08] sm:h-[330vh]"
     >
+      {/* Always-readable semantic Mission & Vision copy for search crawlers & screen readers */}
+      <div className="sr-only">
+        <h2>{eyebrow}</h2>
+        <h3>{missionTitle}</h3>
+        <p>{missionBody}</p>
+        <h3>{visionTitle}</h3>
+        <p>{visionBody}</p>
+      </div>
+
       <div className="sticky top-0 flex h-[100svh] isolate flex-col items-center justify-center overflow-hidden px-4 sm:px-6 md:px-10">
         {/* Ambient radial glow behind book */}
         <div

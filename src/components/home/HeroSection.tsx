@@ -100,9 +100,9 @@ export function HeroSection() {
         >
           <span className="block overflow-hidden py-0.5">
             <motion.span
-              initial={{ y: "105%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 1.15, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ y: 24 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1.0, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="block lg:whitespace-nowrap"
             >
               {t.hero.titleStart}
@@ -110,9 +110,9 @@ export function HeroSection() {
           </span>
           <span className="block overflow-hidden py-1">
             <motion.span
-              initial={{ y: "105%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 1.25, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ y: 28 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-brand-gradient-animated block lg:whitespace-nowrap"
             >
               {t.hero.titleAccent}

@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 import { LOCALES, localePath } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = "2026-12-28";
+  const lastModified = new Date();
 
   const staticPaths: {
     path: string;
@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const item of staticPaths) {
+    const enUrl = `${SITE.url}${localePath("en", item.path)}`;
+    const arUrl = `${SITE.url}${localePath("ar", item.path)}`;
     for (const locale of LOCALES) {
       entries.push({
         url: `${SITE.url}${localePath(locale, item.path)}`,
@@ -28,8 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: item.priority,
         alternates: {
           languages: {
-            en: `${SITE.url}${localePath("en", item.path)}`,
-            ar: `${SITE.url}${localePath("ar", item.path)}`,
+            en: enUrl,
+            ar: arUrl,
+            "x-default": enUrl,
           },
         },
       });
@@ -38,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const project of PROJECTS) {
     const path = `/work/${project.slug}`;
+    const enUrl = `${SITE.url}${localePath("en", path)}`;
+    const arUrl = `${SITE.url}${localePath("ar", path)}`;
     for (const locale of LOCALES) {
       entries.push({
         url: `${SITE.url}${localePath(locale, path)}`,
@@ -50,8 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ],
         alternates: {
           languages: {
-            en: `${SITE.url}${localePath("en", path)}`,
-            ar: `${SITE.url}${localePath("ar", path)}`,
+            en: enUrl,
+            ar: arUrl,
+            "x-default": enUrl,
           },
         },
       });
