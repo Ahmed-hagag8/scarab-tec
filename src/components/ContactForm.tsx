@@ -145,7 +145,7 @@ export function ContactForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="rounded-[24px] border border-[#00c2ff]/40 bg-[#00c2ff]/[0.06] p-8 sm:p-12"
       >
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00c2ff]/20 text-[#3ce7ff]">

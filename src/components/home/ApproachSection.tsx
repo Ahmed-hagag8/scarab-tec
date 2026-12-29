@@ -43,6 +43,7 @@ export function ApproachSection() {
   const ringRotate = useTransform(scrollYProgress, [0, 1], [-24, 24]);
   const subtitleOpacity = useTransform(scrollYProgress, [0.62, 0.88], [0, 1]);
   const subtitleY = useTransform(scrollYProgress, [0.62, 0.88], [18, 0]);
+  const headingScale = useTransform(scrollYProgress, [0, 0.65], [0.94, 1]);
 
   const words = t.approach.words;
 
@@ -106,9 +107,9 @@ export function ApproachSection() {
         <div className="relative z-10 mx-auto max-w-[960px]">
           <Eyebrow centered>{t.approach.eyebrow}</Eyebrow>
 
-          <h2
+          <motion.h2
+            style={{ textWrap: "balance", scale: headingScale }}
             className="mt-5 text-[27px] font-semibold leading-[1.15] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] rtl:leading-[1.3] rtl:tracking-normal sm:mt-8 sm:text-[52px] lg:text-[68px]"
-            style={{ textWrap: "balance" }}
           >
             {words.map((word, idx) => {
               const start = 0.05 + (idx / words.length) * 0.56;
@@ -122,7 +123,7 @@ export function ApproachSection() {
                 />
               );
             })}
-          </h2>
+          </motion.h2>
 
           <motion.p
             style={{ opacity: subtitleOpacity, y: subtitleY }}

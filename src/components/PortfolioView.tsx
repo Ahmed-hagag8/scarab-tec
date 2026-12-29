@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import Lenis from "lenis";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Cpu } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PROJECTS, type Project } from "@/data/projects";
@@ -206,77 +206,77 @@ export function PortfolioView() {
           </div>
         </div>
 
-        {/* Filtered Featured Projects Grid */}
-        <motion.div
-          layout
+        {/* Filtered Featured Projects Grid — GPU-only transform/opacity */}
+        <div
+          key={activeCat}
           className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.94, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          {filteredProjects.map((project, idx) => (
+            <motion.div
+              key={project.slug}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.75,
+                delay: idx * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              <a
+                href={`#case-study-${project.slug}`}
+                className="asc-project-card group relative flex h-[245px] flex-col justify-between overflow-hidden p-4 sm:h-[300px] sm:p-5"
               >
-                <a
-                  href={`#case-study-${project.slug}`}
-                  className="asc-project-card group relative flex h-[245px] flex-col justify-between overflow-hidden p-4 sm:h-[300px] sm:p-5"
-                >
+                <div
+                  className={`absolute inset-0 ${
+                    project.lightLogoBg ? "bg-white" : "bg-[#06090f]/75"
+                  }`}
+                />
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-contain p-14 transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                    project.lightLogoBg
+                      ? "bg-gradient-to-t from-[#04060f]/90 via-[#04060f]/10 via-30% to-transparent"
+                      : "bg-gradient-to-t from-[#04060f]/95 via-[#04060f]/35 to-[#04060f]/45 group-hover:via-[#04060f]/25"
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 md:bg-black/45 md:backdrop-blur-md rtl:tracking-normal">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-[#3ce7ff] shadow-[0_0_8px_#00c2ff]"
+                      aria-hidden="true"
+                    />
+                    {isAr ? project.disciplineAr : project.discipline}
+                  </span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/75 transition-all duration-300 group-hover:border-[#00c2ff]/60 group-hover:bg-[#00c2ff]/20 group-hover:text-white md:bg-black/40 md:backdrop-blur-md">
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+                <div className="relative z-10">
                   <div
-                    className={`absolute inset-0 ${
-                      project.lightLogoBg ? "bg-white" : "bg-[#06090f]/75"
-                    }`}
-                  />
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-contain p-14 transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                      project.lightLogoBg
-                        ? "bg-gradient-to-t from-[#04060f]/90 via-[#04060f]/10 via-30% to-transparent"
-                        : "bg-gradient-to-t from-[#04060f]/95 via-[#04060f]/35 to-[#04060f]/45 group-hover:via-[#04060f]/25"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] text-white/85 backdrop-blur-md rtl:tracking-normal">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#3ce7ff] shadow-[0_0_8px_#00c2ff]"
-                        aria-hidden="true"
-                      />
-                      {isAr ? project.disciplineAr : project.discipline}
-                    </span>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white/75 backdrop-blur-md transition-all duration-300 group-hover:border-[#00c2ff]/60 group-hover:bg-[#00c2ff]/20 group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                    className="flex items-center justify-between text-[12px] tracking-[0.08em] text-white/60"
+                    dir="ltr"
+                  >
+                    <span>{project.client}</span>
+                    <span>{project.year}</span>
                   </div>
-                  <div className="relative z-10">
-                    <div
-                      className="flex items-center justify-between text-[12px] tracking-[0.08em] text-white/60"
-                      dir="ltr"
-                    >
-                      <span>{project.client}</span>
-                      <span>{project.year}</span>
-                    </div>
-                    <h3 className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-white">
-                      <span dir="ltr" className="inline-block">
-                        {project.title}
-                      </span>
-                    </h3>
-                  </div>
-                </a>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                  <h3 className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-white">
+                    <span dir="ltr" className="inline-block">
+                      {project.title}
+                    </span>
+                  </h3>
+                </div>
+              </a>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       {/* 4. INDIVIDUAL CASE STUDIES */}

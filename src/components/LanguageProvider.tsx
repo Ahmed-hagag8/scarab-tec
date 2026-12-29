@@ -6,6 +6,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 
 export type Lang = "en" | "ar";
 
@@ -744,18 +745,20 @@ export function LanguageProvider({
   };
 
   return (
-    <LanguageContext.Provider
-      value={{
-        lang,
-        dir,
-        setLang,
-        toggleLang,
-        href,
-        t: DICTIONARY[lang],
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <LanguageContext.Provider
+        value={{
+          lang,
+          dir,
+          setLang,
+          toggleLang,
+          href,
+          t: DICTIONARY[lang],
+        }}
+      >
+        {children}
+      </LanguageContext.Provider>
+    </MotionConfig>
   );
 }
 

@@ -80,6 +80,86 @@ html[dir="rtl"] [dir="ltr"] {
   color: transparent;
 }
 
+/* Kinetic flowing gradient shimmer for hero accent typography */
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-brand-gradient-animated {
+  background: linear-gradient(120deg, #3ce7ff 0%, #00b8ff 30%, #7bf0ff 50%, #0077ff 80%, #3ce7ff 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 12s ease-in-out infinite;
+}
+
+/* Spotlight bento card radial hover glow (mouse only via --mx / --my) */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 194, 255, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 480ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Animated sheen sweep for primary pill buttons */
+.pill-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.pill-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(123, 240, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.pill-btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-brand-gradient-animated {
+    animation: none;
+  }
+  .pill-btn-sheen::after {
+    display: none;
+  }
+}
+
 /* Marquee animation with center-focused edge fade */
 @keyframes marquee-scroll {
   0% {
@@ -99,6 +179,59 @@ html[dir="rtl"] [dir="ltr"] {
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* Dual-direction infinite marquee tracks for tech stack */
+@keyframes marquee-scroll-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-ltr 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-rtl:hover,
+.marquee-track-ltr:hover {
+  animation-play-state: paused;
+}
+
+.marquee-edge-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-rtl,
+  .marquee-track-ltr {
+    animation: none;
+  }
 }
 
 .marquee-mask {

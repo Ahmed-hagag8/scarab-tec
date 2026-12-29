@@ -244,10 +244,10 @@ export function ContactView() {
                   key={card.label}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
+                  viewport={{ once: true, amount: 0.08 }}
                   transition={{
-                    duration: 0.42,
-                    delay: idx * 0.05,
+                    duration: 0.85,
+                    delay: idx * 0.1,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -280,7 +280,7 @@ export function ContactView() {
               href={SITE.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/88 px-6 py-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/95 md:bg-[#0a0f18]/75 md:backdrop-blur-md"
             >
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -308,7 +308,7 @@ export function ContactView() {
               href={SITE.socials.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+              className="group relative flex items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/88 px-6 py-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/95 md:bg-[#0a0f18]/75 md:backdrop-blur-md"
             >
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -335,7 +335,7 @@ export function ContactView() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/75 px-6 py-5 text-start backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/90"
+              className="group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/88 px-6 py-5 text-start transition-all duration-400 hover:-translate-y-0.5 hover:border-[#00c2ff]/50 hover:bg-[#0b1322]/95 md:bg-[#0a0f18]/75 md:backdrop-blur-md"
             >
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(0,194,255,0.1),transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -434,10 +434,10 @@ export function ContactView() {
                 key={loc.city}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.45,
-                  delay: idx * 0.06,
+                  duration: 0.9,
+                  delay: idx * 0.12,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="rounded-[20px] border border-white/[0.08] bg-[#0a0f18]/80 p-5 transition-colors hover:border-[#00c2ff]/40 sm:p-7"
@@ -499,7 +499,7 @@ export function ContactView() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.28, ease: "easeOut" }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
                         <p className="pt-4 text-[15px] leading-[1.7] text-white/68 sm:text-[16px]">

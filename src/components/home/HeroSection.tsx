@@ -84,33 +84,46 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* Foreground copy */}
+      {/* Foreground copy — kinetic curtain mask reveal */}
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.0, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
           <Eyebrow centered>{t.hero.eyebrow}</Eyebrow>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+        <h1
           className="mt-5 max-w-290 text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.92)] rtl:leading-[1.2] rtl:tracking-normal sm:mt-7 sm:text-[52px] rtl:sm:text-[60px] lg:text-[66px] rtl:lg:text-[84px] xl:text-[74px] rtl:xl:text-[92px]"
           style={{ textWrap: "balance" }}
         >
-          <span className="block lg:whitespace-nowrap">{t.hero.titleStart}</span>
-          <span className="text-brand-gradient block lg:whitespace-nowrap">
-            {t.hero.titleAccent}
+          <span className="block overflow-hidden py-0.5">
+            <motion.span
+              initial={{ y: "105%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 1.15, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="block lg:whitespace-nowrap"
+            >
+              {t.hero.titleStart}
+            </motion.span>
           </span>
-        </motion.h1>
+          <span className="block overflow-hidden py-1">
+            <motion.span
+              initial={{ y: "105%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 1.25, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              className="text-brand-gradient-animated block lg:whitespace-nowrap"
+            >
+              {t.hero.titleAccent}
+            </motion.span>
+          </span>
+        </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.1, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
           className="mt-5 max-w-170 text-[15px] font-normal leading-[1.62] text-white/75 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:mt-7 sm:text-[18px]"
           style={{ textWrap: "balance" }}
         >

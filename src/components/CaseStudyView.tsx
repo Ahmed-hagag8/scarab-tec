@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Eyebrow } from "@/components/Eyebrow";
@@ -61,7 +62,13 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
 
       {/* 3-column metadata row */}
       <section className="mx-auto max-w-[1440px] px-5 py-9 sm:px-6 sm:py-12 md:px-10">
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8"
+        >
           <div>
             <div className="text-[11px] font-medium tracking-[0.18em] text-white/40 rtl:tracking-normal">
               {t.caseStudy.client}
@@ -90,12 +97,16 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
               {discipline}
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Main logo showcase */}
       <section className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-        <div
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97, y: 18 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
           className={`relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/[0.08] sm:rounded-[24px] ${
             project.lightLogoBg ? "bg-white" : "bg-[#0a0f18]"
           }`}
@@ -111,7 +122,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
               project.lightLogoBg ? "mix-blend-multiply" : ""
             }`}
           />
-        </div>
+        </motion.div>
       </section>
 
       {/* Numbered editorial narrative sections */}
@@ -120,9 +131,17 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           { num: "01 / 03", heading: t.caseStudy.overview, body: overview },
           { num: "02 / 03", heading: t.caseStudy.challenge, body: challenge },
           { num: "03 / 03", heading: t.caseStudy.solution, body: solution },
-        ].map((block) => (
-          <div
+        ].map((block, idx) => (
+          <motion.div
             key={block.num}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{
+              duration: 0.9,
+              delay: idx * 0.06,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-8 sm:gap-6 sm:pt-12 lg:grid-cols-12"
           >
             <div className="lg:col-span-4">
@@ -138,7 +157,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             <p className="max-w-[680px] text-[15.5px] leading-[1.72] text-white/72 sm:text-[18px] sm:leading-[1.75] lg:col-span-8">
               {block.body}
             </p>
-          </div>
+          </motion.div>
         ))}
 
         {/* Tech stack */}
@@ -187,10 +206,18 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 md:items-stretch">
-            {project.gallery.map((item) => (
-              <figure
+            {project.gallery.map((item, idx) => (
+              <motion.figure
                 key={item.src}
-                className="group flex flex-col overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#0a0f18] shadow-[0_12px_40px_-24px_rgba(0,0,0,0.85)] transition-all duration-300 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:shadow-[0_20px_50px_-22px_rgba(0,194,255,0.28)]"
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.9,
+                  delay: (idx % 2) * 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group flex flex-col overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#0a0f18] shadow-[0_12px_40px_-24px_rgba(0,0,0,0.85)] transition-all duration-400 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:shadow-[0_20px_50px_-22px_rgba(0,194,255,0.28)]"
               >
                 {item.isLogo ? (
                   <div
@@ -231,7 +258,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                 <figcaption className="mt-auto border-t border-white/[0.08] bg-[#080d16] px-5 py-4 text-[13.5px] font-medium leading-[1.55] text-white/70 transition-colors group-hover:text-white/90">
                   {isAr ? item.captionAr : item.caption}
                 </figcaption>
-              </figure>
+              </motion.figure>
             ))}
           </div>
         </div>

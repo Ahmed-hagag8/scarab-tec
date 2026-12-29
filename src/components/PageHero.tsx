@@ -55,9 +55,9 @@ export function PageHero({
         {/* Open asymmetric split: headline left, 3D Scarab logo right */}
         <div className="mt-9 grid grid-cols-1 items-center gap-8 sm:mt-12 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <h1
@@ -84,12 +84,10 @@ export function PageHero({
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.25, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex items-center justify-center lg:col-span-5"
           >
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            <div
               className="relative aspect-[16/9] w-full max-w-[540px]"
               style={{
                 maskImage:
@@ -98,16 +96,22 @@ export function PageHero({
                   "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.45) 74%, transparent 94%)",
               }}
             >
-              <Image
-                src={logoSrc}
-                alt={logoAlt}
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 540px"
-                className="object-contain mix-blend-screen"
-              />
-            </motion.div>
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                className="relative h-full w-full will-change-transform"
+              >
+                <Image
+                  src={logoSrc}
+                  alt={logoAlt}
+                  fill
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  className="object-contain mix-blend-screen"
+                />
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
