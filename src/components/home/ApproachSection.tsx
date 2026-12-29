@@ -14,12 +14,11 @@ interface FocusWordProps {
 
 function FocusWord({ word, progress, range }: FocusWordProps) {
   const opacity = useTransform(progress, range, [0.22, 1]);
-  const y = useTransform(progress, range, [8, 0]);
 
   return (
     <motion.span
-      style={{ opacity, y }}
-      className="inline-block me-[0.26em] text-white will-change-transform"
+      style={{ opacity }}
+      className="inline-block me-[0.26em] text-white"
     >
       {word}
     </motion.span>
@@ -49,7 +48,7 @@ export function ApproachSection() {
 
   return (
     <section ref={containerRef} className="relative h-[155vh] sm:h-[195vh] lg:h-[220vh]">
-      <div className="sticky top-0 flex h-screen h-[100svh] flex-col items-center justify-center overflow-hidden px-5 text-center sm:px-6">
+      <div className="sticky top-0 flex h-[100svh] isolate flex-col items-center justify-center overflow-hidden px-5 text-center sm:px-6">
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{

@@ -54,13 +54,13 @@ export function SolutionsSection() {
                 key={item.title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
                   duration: 0.45,
                   delay: (idx % 3) * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group relative flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#0a0f18]/50 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:bg-[#0b1320]/65 sm:min-h-[220px] sm:rounded-[22px] sm:p-7"
+                className="group relative flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#0a0f18]/85 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00c2ff]/45 hover:bg-[#0b1320]/70 md:bg-[#0a0f18]/50 md:backdrop-blur-md sm:min-h-[220px] sm:rounded-[22px] sm:p-7"
               >
                 <div
                   className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00c2ff]/75 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"

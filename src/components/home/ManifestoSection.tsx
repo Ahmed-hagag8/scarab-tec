@@ -17,7 +17,7 @@ function RevealWord({ text, accent, progress, range }: RevealWordProps) {
   return (
     <motion.span
       style={{ opacity }}
-      className={`inline-block me-[0.26em] transition-colors ${
+      className={`inline-block me-[0.26em] ${
         accent ? "text-[#00c2ff]" : "text-white"
       }`}
     >

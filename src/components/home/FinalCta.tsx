@@ -11,7 +11,7 @@ export function FinalCta() {
   const { t, href } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.08]">
+    <section className="relative isolate overflow-hidden border-t border-white/[0.08]">
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
@@ -30,8 +30,8 @@ export function FinalCta() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <h2
@@ -64,15 +64,13 @@ export function FinalCta() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex items-center justify-center lg:col-span-5"
           >
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            <div
               className="relative aspect-[16/9] w-full max-w-[560px]"
               style={{
                 maskImage:
@@ -81,14 +79,20 @@ export function FinalCta() {
                   "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.45) 74%, transparent 94%)",
               }}
             >
-              <Image
-                src="/images/scarab-3d-blue.jpg"
-                alt="Scarab Tec 3D logo"
-                fill
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="object-contain mix-blend-screen"
-              />
-            </motion.div>
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                className="relative h-full w-full will-change-transform"
+              >
+                <Image
+                  src="/images/scarab-3d-blue.jpg"
+                  alt="Scarab Tec 3D logo"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="object-contain mix-blend-screen"
+                />
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -4,7 +4,6 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
 import { SolutionsSection } from "@/components/home/SolutionsSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
-import { SelectedWork } from "@/components/home/SelectedWork";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { buildAlternates, isLocale, DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
@@ -71,7 +70,6 @@ export default function HomePage() {
         <ManifestoSection />
         <SolutionsSection />
         <ApproachSection />
-        <SelectedWork />
         <WhyChooseSection />
         <FinalCta />
       </div>

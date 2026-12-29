@@ -182,6 +182,17 @@ export function CodeFieldCanvas({
     };
 
     const onResize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const nextWidth = parent.clientWidth;
+      const nextHeight = parent.clientHeight;
+      if (
+        width > 0 &&
+        nextWidth === width &&
+        Math.abs(nextHeight - height) < 160
+      ) {
+        return;
+      }
       resize();
       if (prefersReduced) drawFrame(false);
     };

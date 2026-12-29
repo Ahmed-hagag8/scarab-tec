@@ -24,7 +24,7 @@ export function WhyChooseSection() {
               key={item.title}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
                 duration: 0.45,
                 delay: (idx % 2) * 0.05,
@@ -35,7 +35,7 @@ export function WhyChooseSection() {
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.65, delay: 0.06 + idx * 0.03 }}
                 className="pointer-events-none absolute top-[-1px] start-0 h-[1px] w-full origin-left bg-gradient-to-r from-[#00c2ff]/60 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-100 rtl:origin-right rtl:bg-gradient-to-l"
                 aria-hidden="true"

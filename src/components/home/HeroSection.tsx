@@ -16,7 +16,8 @@ export function HeroSection() {
   const sculptureY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
   const sculptureRotate = useTransform(smoothX, [-0.5, 0.5], [-3, 3]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -24,8 +25,8 @@ export function HeroSection() {
 
   return (
     <section
-      onMouseMove={handleMouseMove}
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-14 text-center sm:px-6 sm:pt-16 sm:pb-16"
+      onPointerMove={handlePointerMove}
+      className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-14 text-center sm:px-6 sm:pt-16 sm:pb-16"
     >
       {/* Ambient cyan-blue radial glow behind 3D Scarab logo */}
       <div
@@ -40,15 +41,13 @@ export function HeroSection() {
       {/* Centered 3D Scarab Tec logo sculpture with pointer parallax */}
       <motion.div
         style={{ x: sculptureX, y: sculptureY, rotate: sculptureRotate }}
-        initial={{ opacity: 0, scale: 0.92 }}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute inset-0 z-2 flex items-center justify-center"
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="pointer-events-none absolute inset-0 z-2 flex items-center justify-center will-change-transform"
         aria-hidden="true"
       >
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="relative aspect-video w-[92vw] max-w-[480px] sm:w-190 sm:max-w-none lg:w-245"
           style={{
             maskImage:
@@ -57,16 +56,22 @@ export function HeroSection() {
               "radial-gradient(ellipse 46% 62% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.5) 72%, transparent 94%)",
           }}
         >
-          <Image
-            src="/images/scarab-3d-blue.jpg"
-            alt="Scarab Tec (Scarab Tech) 3D glowing emblem"
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(max-width: 640px) 520px, (max-width: 1024px) 760px, 980px"
-            className="object-contain opacity-55 mix-blend-screen"
-          />
-        </motion.div>
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+            className="relative h-full w-full will-change-transform"
+          >
+            <Image
+              src="/images/scarab-3d-blue.jpg"
+              alt="Scarab Tec (Scarab Tech) 3D glowing emblem"
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(max-width: 640px) 520px, (max-width: 1024px) 760px, 980px"
+              className="object-contain opacity-55 mix-blend-screen"
+            />
+          </motion.div>
+        </div>
       </motion.div>
 
       {/* Soft center scrim only — leaves outer code tokens sharp */}
