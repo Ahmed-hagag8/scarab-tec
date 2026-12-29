@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { MotionConfig } from "framer-motion";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export type Lang = "en" | "ar";
 
@@ -746,6 +747,7 @@ export function LanguageProvider({
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScroll />
       <LanguageContext.Provider
         value={{
           lang,

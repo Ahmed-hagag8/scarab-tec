@@ -4,7 +4,6 @@ import { useEffect, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import Lenis from "lenis";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Cpu } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -100,23 +99,7 @@ export function PortfolioView() {
 
     targets.forEach((el) => observer.observe(el));
 
-    // Lenis smooth scroll
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
     return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
       observer.disconnect();
     };
   }, []);
