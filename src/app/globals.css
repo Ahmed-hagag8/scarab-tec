@@ -211,6 +211,7 @@ html[dir="rtl"] [dir="ltr"] {
 }
 
 .marquee-edge-mask {
+  contain: layout paint;
   mask-image: linear-gradient(
     to right,
     transparent 0%,

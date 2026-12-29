@@ -348,6 +348,7 @@ export function AboutView() {
                       src="/images/scarab-icon.png"
                       alt="Scarab Tec OS wallpaper"
                       fill
+                      loading="lazy"
                       sizes="300px"
                       className="object-contain drop-shadow-[0_0_38px_rgba(0,194,255,0.65)]"
                     />
@@ -496,14 +497,16 @@ export function AboutView() {
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-6">
-               
-
                 <Link
                   href={href("/contact#inquiry-form")}
-                  className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/65 transition-colors hover:text-white"
+                  className="pill-btn-sheen group relative inline-flex items-center gap-3.5 rounded-full border border-[#3ce7ff]/45 bg-gradient-to-r from-[#00c2ff]/20 via-[#0a1b33]/90 to-[#0077ff]/20 py-2 ps-6 pe-2 text-[14.5px] font-semibold tracking-[0.01em] text-white shadow-[0_12px_36px_-14px_rgba(0,194,255,0.55),inset_0_1px_0_rgba(255,255,255,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3ce7ff]/80 hover:shadow-[0_18px_44px_-12px_rgba(0,194,255,0.72),inset_0_1px_0_rgba(255,255,255,0.28)]"
                 >
-                  <span>{c.finalCta.secondaryCta}</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <span className="relative z-10">
+                    {c.finalCta.secondaryCta}
+                  </span>
+                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#3ce7ff] to-[#0077ff] text-[#04101e] shadow-[0_0_18px_rgba(0,194,255,0.65)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-12 rtl:group-hover:-rotate-12">
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.4] rtl:-scale-x-100" />
+                  </span>
                 </Link>
               </div>
             </motion.div>

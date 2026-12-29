@@ -37,47 +37,61 @@ function PageWriter({
 
   const paraRef = useRef<HTMLParagraphElement | null>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const penElRef = useRef<HTMLSpanElement | null>(null);
+  const lastIdxRef = useRef<number>(-1);
+  const lastVisibleRef = useRef<boolean>(false);
   const [activeIdx, setActiveIdx] = useState<number>(-1);
-  const [penPos, setPenPos] = useState<{
-    x: number;
-    y: number;
-    visible: boolean;
-  }>({ x: 0, y: 0, visible: false });
+
+  const positionPen = (idx: number, visible: boolean) => {
+    const penEl = penElRef.current;
+    if (!penEl) return;
+    if (!visible || idx < 0) {
+      if (lastVisibleRef.current) {
+        penEl.style.opacity = "0";
+        lastVisibleRef.current = false;
+      }
+      return;
+    }
+    const el = wordRefs.current[idx];
+    if (!el) return;
+    const x = Math.round(isRtl ? el.offsetLeft : el.offsetLeft + el.offsetWidth);
+    const y = Math.round(el.offsetTop + el.offsetHeight * 0.55 - 26);
+    penEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    if (!lastVisibleRef.current) {
+      penEl.style.opacity = "1";
+      lastVisibleRef.current = true;
+    }
+  };
 
   useMotionValueEvent(progress, "change", (latest) => {
     if (latest < start - 0.02 || latest > end + 0.02) {
-      setActiveIdx(latest > end + 0.02 ? words.length - 1 : -1);
-      setPenPos((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      const targetIdx = latest > end + 0.02 ? words.length - 1 : -1;
+      if (lastIdxRef.current !== targetIdx) {
+        lastIdxRef.current = targetIdx;
+        setActiveIdx(targetIdx);
+      }
+      positionPen(-1, false);
       return;
     }
 
     const t = Math.max(0, Math.min(1, (latest - start) / (end - start)));
     const idx = Math.min(words.length - 1, Math.floor(t * words.length));
-    setActiveIdx(idx);
-
-    const el = wordRefs.current[idx];
-    if (el) {
-      const x = isRtl ? el.offsetLeft : el.offsetLeft + el.offsetWidth;
-      const y = el.offsetTop + el.offsetHeight * 0.55;
-      setPenPos({ x, y, visible: true });
+    if (lastIdxRef.current !== idx) {
+      lastIdxRef.current = idx;
+      setActiveIdx(idx);
+      positionPen(idx, true);
     }
   });
 
   useEffect(() => {
     const onResize = () => {
-      if (activeIdx < 0 || !penPos.visible) return;
-      const el = wordRefs.current[activeIdx];
-      if (el) {
-        setPenPos({
-          x: isRtl ? el.offsetLeft : el.offsetLeft + el.offsetWidth,
-          y: el.offsetTop + el.offsetHeight * 0.55,
-          visible: true,
-        });
+      if (lastIdxRef.current >= 0 && lastVisibleRef.current) {
+        positionPen(lastIdxRef.current, true);
       }
     };
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
-  }, [activeIdx, isRtl, penPos.visible]);
+  });
 
   return (
     <div
@@ -140,7 +154,7 @@ function PageWriter({
         >
           {words.map((word, idx) => {
             const revealed = idx <= activeIdx;
-            const isWritingNow = idx === activeIdx && penPos.visible;
+            const isWritingNow = idx === activeIdx && activeIdx < words.length - 1;
             return (
               <span
                 key={`${word}-${idx}`}
@@ -156,17 +170,16 @@ function PageWriter({
             );
           })}
 
-          {/* Gliding Scarab Tec logo pen nib */}
+          {/* Gliding Scarab Tec logo pen nib — updated directly via DOM ref for 60fps */}
           <span
+            ref={penElRef}
             aria-hidden="true"
-            className="pointer-events-none absolute z-30 flex items-center transition-[transform,opacity] duration-150 ease-out"
+            className="pointer-events-none absolute z-30 flex items-center transition-[transform,opacity] duration-150 ease-out will-change-transform"
             style={{
               left: 0,
               top: 0,
-              opacity: penPos.visible ? 1 : 0,
-              transform: `translate3d(${Math.round(penPos.x)}px, ${Math.round(
-                penPos.y - 26
-              )}px, 0)`,
+              opacity: 0,
+              transform: "translate3d(0px, 0px, 0)",
             }}
           >
             <span className="relative flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#3ce7ff]/75 bg-[#06090f]/95 shadow-[0_0_22px_rgba(0,194,255,0.85)]">

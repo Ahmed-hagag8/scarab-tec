@@ -83,6 +83,17 @@ function splitLabel(text: string): string[] {
   return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 }
 
+// Precomputed once at module load — zero trigonometry during hover/click re-renders
+const WEDGE_PATHS = WEDGE_ANGLES.map((angle) =>
+  describeWedge(CX, CY, R_INNER, R_OUTER, angle)
+);
+const WEDGE_LABEL_POS = WEDGE_ANGLES.map((angle) =>
+  polar(CX, CY, (R_INNER + R_OUTER) / 2, angle)
+);
+const WEDGE_CONNECTOR_STARTS = WEDGE_ANGLES.map((angle) =>
+  polar(CX, CY, R_OUTER + 4, angle)
+);
+
 export function SolutionsSection() {
   const { lang, href } = useLanguage();
   const c = ABOUT_CONTENT[lang].coreSolutions;
@@ -176,9 +187,8 @@ export function SolutionsSection() {
 
             {/* Connector lines from each wedge outer midpoint to its triangular card */}
             {c.items.slice(0, 6).map((item, idx) => {
-              const angle = WEDGE_ANGLES[idx];
               const layout = CARD_LAYOUT[idx];
-              const start = polar(CX, CY, R_OUTER + 4, angle);
+              const start = WEDGE_CONNECTOR_STARTS[idx];
               const isActive = activeIdx === idx;
               const d = `M ${start.x} ${start.y} L ${layout.elbowX} ${layout.targetY} L ${layout.targetX} ${layout.targetY}`;
 
@@ -212,9 +222,8 @@ export function SolutionsSection() {
 
             {/* 6 Separated Pie/Ring Wedges */}
             {c.items.slice(0, 6).map((item, idx) => {
-              const angle = WEDGE_ANGLES[idx];
               const isActive = activeIdx === idx;
-              const labelPos = polar(CX, CY, (R_INNER + R_OUTER) / 2, angle);
+              const labelPos = WEDGE_LABEL_POS[idx];
               const lines = splitLabel(item.title);
               const shortLines = lines.slice(0, 2);
 
@@ -226,7 +235,7 @@ export function SolutionsSection() {
                   onClick={() => setActiveIdx(idx)}
                 >
                   <path
-                    d={describeWedge(CX, CY, R_INNER, R_OUTER, angle)}
+                    d={WEDGE_PATHS[idx]}
                     fill={isActive ? "url(#wedgeActiveGrad)" : "url(#wedgeIdleGrad)"}
                     stroke={isActive ? "#3ce7ff" : "rgba(0,194,255,0.32)"}
                     strokeWidth={isActive ? 2 : 1.1}
@@ -360,9 +369,8 @@ export function SolutionsSection() {
                 </linearGradient>
               </defs>
               {c.items.slice(0, 6).map((item, idx) => {
-                const angle = WEDGE_ANGLES[idx];
                 const isActive = activeIdx === idx;
-                const labelPos = polar(CX, CY, (R_INNER + R_OUTER) / 2, angle);
+                const labelPos = WEDGE_LABEL_POS[idx];
                 return (
                   <g
                     key={`mw-${item.title}`}
@@ -370,7 +378,7 @@ export function SolutionsSection() {
                     className="cursor-pointer"
                   >
                     <path
-                      d={describeWedge(CX, CY, R_INNER, R_OUTER, angle)}
+                      d={WEDGE_PATHS[idx]}
                       fill={isActive ? "url(#mWedgeActive)" : "#0b1524"}
                       stroke={isActive ? "#3ce7ff" : "rgba(0,194,255,0.34)"}
                       strokeWidth={isActive ? 2.5 : 1.4}
